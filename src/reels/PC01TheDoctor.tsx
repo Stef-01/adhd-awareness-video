@@ -93,7 +93,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={82}>
+        <Beat hard color={T.ink} size={82}>
           A network medical drama put a neurodivergent doctor in the middle of
           it, and never made that the plot.
         </Beat>

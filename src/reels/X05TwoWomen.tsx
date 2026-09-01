@@ -97,7 +97,7 @@ const TheJungle: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={78}>
+        <Beat hard color={T.ink} size={78}>
           Two Australian women, decades apart, on a reality show in South Africa,
           found out they had the same diagnosis.
         </Beat>

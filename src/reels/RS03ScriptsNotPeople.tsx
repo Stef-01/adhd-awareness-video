@@ -79,7 +79,7 @@ const TwoNumbers: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={80}>
+        <Beat hard color={T.ink} size={80}>
           Four point one million prescriptions. Five hundred and thirty thousand
           patients.
         </Beat>

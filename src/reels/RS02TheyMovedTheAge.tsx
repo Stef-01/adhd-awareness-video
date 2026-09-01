@@ -156,7 +156,7 @@ const TheCriterion: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={80}>
+        <Beat hard color={T.ink} size={80}>
           Part of the reason more people are diagnosed is that the rulebook
           changed one number.
         </Beat>

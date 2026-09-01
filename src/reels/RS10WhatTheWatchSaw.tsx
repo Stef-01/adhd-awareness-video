@@ -96,7 +96,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           Almost every ADHD trial measures a questionnaire.
         </Beat>
       </Copy>

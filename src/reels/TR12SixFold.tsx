@@ -126,7 +126,7 @@ const OneNumber: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           The same number proves both things, depending who is holding it.
         </Beat>
       </Copy>

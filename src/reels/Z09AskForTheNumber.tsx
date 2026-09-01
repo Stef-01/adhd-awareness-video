@@ -124,7 +124,7 @@ const TheInvoice: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink}>$500. Or $3,000. Same country, same condition.</Beat>
+        <Beat hard color={T.ink}>$500. Or $3,000. Same country, same condition.</Beat>
         <Sub at={300} color={T.bronze}>
           There is no ADHD-specific Medicare item. That is why the range is this
           wide.

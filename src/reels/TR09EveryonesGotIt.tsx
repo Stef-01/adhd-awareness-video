@@ -148,7 +148,7 @@ const TheComment: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={88}>
+        <Beat hard color={T.ink} size={88}>
           &ldquo;Everyone&rsquo;s got it these days.&rdquo;
         </Beat>
       </Copy>

@@ -134,7 +134,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           One word is being asked to do two completely different jobs.
         </Beat>
       </Copy>

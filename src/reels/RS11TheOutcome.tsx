@@ -74,7 +74,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={86}>
+        <Beat hard color={T.ink} size={86}>
           This field measures what is easy to measure.
         </Beat>
       </Copy>

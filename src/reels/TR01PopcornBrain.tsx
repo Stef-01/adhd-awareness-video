@@ -119,7 +119,7 @@ const TheTimeline: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={92}>
+        <Beat hard color={T.ink} size={92}>
           Popcorn brain is not ADHD.
         </Beat>
         <Sub at={300} color={T.bronze}>

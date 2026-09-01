@@ -109,7 +109,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           Two different problems that feel exactly the same.
         </Beat>
       </Copy>

@@ -89,7 +89,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           The dopamine menu has no ADHD evidence behind it.
         </Beat>
       </Copy>

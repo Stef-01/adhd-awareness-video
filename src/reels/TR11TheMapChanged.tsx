@@ -87,7 +87,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={82}>
+        <Beat hard color={T.ink} size={82}>
           There is no Australian system for this. There are eight.
         </Beat>
       </Copy>

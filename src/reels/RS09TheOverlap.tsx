@@ -78,7 +78,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={82}>
+        <Beat hard color={T.ink} size={82}>
           ADHD and cannabis use disorder share genetic ground.
         </Beat>
       </Copy>

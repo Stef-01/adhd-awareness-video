@@ -84,7 +84,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={88}>
+        <Beat hard color={T.ink} size={88}>
           You cannot detox from a chemical your body makes.
         </Beat>
       </Copy>

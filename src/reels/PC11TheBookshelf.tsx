@@ -75,7 +75,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={82}>
+        <Beat hard color={T.ink} size={82}>
           How to tell a book with a bibliography from one without.
         </Beat>
       </Copy>

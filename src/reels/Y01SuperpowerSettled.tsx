@@ -125,7 +125,7 @@ const SixRooms: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           ADHD is not a superpower. Here is the version that is actually true.
         </Beat>
         <Sub at={300} color={T.bronze}>

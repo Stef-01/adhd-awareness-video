@@ -99,7 +99,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           Every athlete who says it gets told it is a performance drug.
         </Beat>
       </Copy>

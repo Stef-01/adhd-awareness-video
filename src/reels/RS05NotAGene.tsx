@@ -83,7 +83,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={92}>
+        <Beat hard color={T.ink} size={92}>
           There is no ADHD gene.
         </Beat>
         <Sub at={300} color={T.bronze}>

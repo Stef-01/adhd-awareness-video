@@ -74,7 +74,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           Somebody paid for a lot of what you see about this.
         </Beat>
       </Copy>

@@ -97,7 +97,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={88}>
+        <Beat hard color={T.ink} size={88}>
           &ldquo;ADHD paralysis&rdquo; is not a clinical term.
         </Beat>
       </Copy>

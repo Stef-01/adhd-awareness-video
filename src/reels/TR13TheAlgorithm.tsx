@@ -80,7 +80,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={84}>
+        <Beat hard color={T.ink} size={84}>
           The feed is optimising for watch time, not for you.
         </Beat>
       </Copy>

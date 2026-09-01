@@ -129,7 +129,7 @@ const TheSearch: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={80}>
+        <Beat hard color={T.ink} size={80}>
           There is a $2 billion program replacing part of the NDIS for kids.
         </Beat>
         <Sub at={86} color={T.bronze}>

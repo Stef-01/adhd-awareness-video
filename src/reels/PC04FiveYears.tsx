@@ -76,7 +76,7 @@ const Artefact: React.FC = () => {
       </svg>
 
       <Copy>
-        <Beat color={T.ink} size={82}>
+        <Beat hard color={T.ink} size={82}>
           Has ADHD on screen actually got better in five years?
         </Beat>
       </Copy>
