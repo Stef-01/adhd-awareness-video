@@ -175,6 +175,7 @@ import { TR12SixFold } from "./reels/TR12SixFold";
 import { TR01PopcornBrain } from "./reels/TR01PopcornBrain";
 import { PC06WhatScepticsGetRight } from "./reels/PC06WhatScepticsGetRight";
 import { PC05TheQuestionMark } from "./reels/PC05TheQuestionMark";
+import { SC01EveryonesGotIt } from "./reels/SC01EveryonesGotIt";
 import { RS01NatureIssue } from "./reels/RS01NatureIssue";
 import { RS04HormonalStages } from "./reels/RS04HormonalStages";
 import { RS05NotAGene } from "./reels/RS05NotAGene";
@@ -1674,6 +1675,14 @@ export const RemotionRoot: React.FC = () => {
           id="R-PC05-TheQuestionMark"
           component={PC05TheQuestionMark}
           durationInFrames={680}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC01-EveryonesGotIt"
+          component={SC01EveryonesGotIt}
+          durationInFrames={360}
           fps={30}
           width={1080}
           height={1920}

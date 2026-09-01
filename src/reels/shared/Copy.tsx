@@ -69,14 +69,24 @@ export const Copy: React.FC<{
   </div>
 );
 
-/** The hook. One per reel, and it should be the first thing on screen. */
+/**
+ * The hook. One per reel, and it should be the first thing on screen.
+ *
+ * `hard` makes it literally the first thing on screen: no fade, no rise, fully
+ * legible at frame 0. Reels autoplay muted and the opening second is the only
+ * one most viewers give you, so spending it on an 18-frame fade-in is spending
+ * the most valuable moment of the reel on nothing. See docs/adhdme-performance-spec.md,
+ * rule S1. It defaults to false so none of the built library shifts under us.
+ */
 export const Beat: React.FC<{
   children: React.ReactNode;
   color: string;
   at?: number;
   size?: number;
-}> = ({ children, color, at = 0, size = 92 }) => {
+  hard?: boolean;
+}> = ({ children, color, at = 0, size = 92, hard = false }) => {
   const frame = useReelFrame();
+  const motion = hard ? { opacity: 1 } : rise(frame, at, 18, 26);
   return (
     <Interactive.Div
       name="Beat"
@@ -87,7 +97,7 @@ export const Beat: React.FC<{
         lineHeight: 1.0,
         letterSpacing: -3,
         color,
-        ...rise(frame, at, 18, 26),
+        ...motion,
       }}
     >
       {children}

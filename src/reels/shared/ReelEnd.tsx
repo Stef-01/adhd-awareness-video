@@ -22,10 +22,17 @@ export const ReelEnd: React.FC<{
   line: string;
   code?: string;
   signature?: string;
+  /**
+   * Who to send this to. DM sends are the most heavily weighted distribution
+   * signal there is — 3-5x a like — and naming the recipient is the cheapest
+   * way to earn one. See docs/adhdme-performance-spec.md, rule S7.
+   */
+  send?: string;
 }> = ({
   line,
   code = "",
   signature = "If this was you, you are not the only one.",
+  send,
 }) => {
   const frame = useCurrentFrame();
   const w = wayFor(code, 3);
@@ -91,6 +98,28 @@ export const ReelEnd: React.FC<{
       >
         {signature}
       </Interactive.Div>
+
+      {send ? (
+        <Interactive.Div
+          name="Send line"
+          style={{
+            maxWidth: 820,
+            marginTop: 6,
+            fontFamily: grotesk,
+            fontWeight: 700,
+            fontSize: 40,
+            lineHeight: 1.2,
+            color: w.ink,
+            opacity: interpolate(frame, [26, 50], [0, 1], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+              easing: Easing.bezier(0.16, 1, 0.3, 1),
+            }),
+          }}
+        >
+          {send}
+        </Interactive.Div>
+      ) : null}
 
       <Interactive.Div
         name="Resource pill"

@@ -69,7 +69,7 @@ const ORDER = [
   // stable when they are reviewed; NOT in scripts/publish.mjs.
   "E04", "Z12",
   // Slate 2 — RS the evidence desk, PC on screen, TR the feed.
-  "RS02", "TR09", "RS06", "RS07", "RS09", "RS11", "PC04", "PC08", "PC11", "TR06", "TR07", "TR11", "TR13", "TR02", "TR03", "TR04", "TR05", "TR08", "TR10", "TR14", "PC01", "PC02", "PC09", "PC12", "RS01", "RS04", "RS05", "RS10", "RS12", "RS13", "RS14", "RS03", "TR12", "TR01", "PC06", "PC05",
+  "RS02", "TR09", "SC01", "RS06", "RS07", "RS09", "RS11", "PC04", "PC08", "PC11", "TR06", "TR07", "TR11", "TR13", "TR02", "TR03", "TR04", "TR05", "TR08", "TR10", "TR14", "PC01", "PC02", "PC09", "PC12", "RS01", "RS04", "RS05", "RS10", "RS12", "RS13", "RS14", "RS03", "TR12", "TR01", "PC06", "PC05",
   // Series PT — parliamentary testimony. Two-character codes: A-Z are all taken.
   "PT01", "PT02", "PT03", "PT04", "PT05", "PT06", "PT07",
 ];
