@@ -139,6 +139,38 @@ for (const it of REELS) {
   const { scenes } = scenesFor(file);
   // Drop the end card. See the note at the top.
   const slides = scenes.filter((s) => !/end card/i.test(s.name));
+
+  // Series SC has no TransitionSeries at all. A send cut is one screen that
+  // accumulates for twelve seconds and then fades back to its own first frame —
+  // there are no scenes to slice, and the script reporting 27 of them as
+  // FAILED was the script being wrong about what it was looking at.
+  //
+  // They are not carousels. They are single-image posts, and the frame where
+  // everything has arrived and nothing has begun fading is exactly that image.
+  // FADE_FROM is 455 in reel frames, which is 318 in composition frames.
+  if (!slides.length && /SEND_CUT_FRAMES/.test(readFileSync(file, "utf8"))) {
+    const out = join(DEST, "singles");
+    mkdirSync(out, { recursive: true });
+    const target = join(out, `${it.code}.png`);
+    if (!all && existsSync(target)) {
+      skipped += 1;
+      continue;
+    }
+    console.log(`single ${it.code} -> singles/${it.code}.png`);
+    try {
+      execFileSync(
+        "npx",
+        ["remotion", "still", "src/index.ts", it.id, target, "--frame=310",
+         `--timeout=${TIMEOUT}`, "--log=error"],
+        { stdio: "inherit" },
+      );
+      made += 1;
+    } catch {
+      failed.push(it.code);
+    }
+    continue;
+  }
+
   if (!slides.length) {
     failed.push(`${it.code} (no sequences found)`);
     continue;
