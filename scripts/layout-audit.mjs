@@ -132,7 +132,11 @@ const cleanText = (raw) =>
 /** Every `const Name: React.FC` block in a file, with its body. */
 const scenesOf = (src) => {
   const out = [];
-  const re = /^const (\w+): React\.FC[^=]*=/gm;
+  // `export const` counts. It did not until 2026-09, and that silently hid 57
+  // files — every Series PT reel and every film scene lives one-component-per-
+  // file and is exported, so the audit found zero scenes in them and moved on
+  // without saying so.
+  const re = /^(?:export )?const (\w+): React\.FC[^=]*=/gm;
   const starts = [];
   let m;
   while ((m = re.exec(src))) starts.push({ name: m[1], at: m.index });
@@ -162,17 +166,31 @@ const textBlocks = (body) => {
     const weight = num(style, "fontWeight") ?? 400;
     const tracking = num(style, "letterSpacing") ?? 0;
     const right = num(style, "right");
+    const width = num(style, "width");
+    // An absolutely-positioned block with no width shrink-to-fits, so it wraps
+    // at the containing block edge (CANVAS_W - left), not at some assumed
+    // gutter. The old `- 90` invented a second line for NightHook's clock and
+    // reported a collision that does not exist. Text genuinely too wide for the
+    // frame is caught by the off-canvas check below instead of showing up here
+    // as a phantom extra line.
     const maxWidth =
+      width ??
       num(style, "maxWidth") ??
-      (right !== undefined ? CANVAS_W - left - right : CANVAS_W - left - 90);
+      (right !== undefined ? CANVAS_W - left - right : CANVAS_W - left);
     const text = cleanText(inner);
     if (!text) continue;
     const lines = wrapLines(text, maxWidth, fontSize, weight, tracking);
     const height = lines * fontSize * lineHeight;
+    const measured = lines > 1 ? maxWidth : textWidth(text, fontSize, weight, tracking);
     blocks.push({
       name,
       top,
       bottom: top + height,
+      left,
+      // NOT clamped to maxWidth. An explicit width that overhangs the frame, or
+      // a single unbreakable word wider than its box, is exactly what the
+      // off-canvas check below is for — clamping here made that check dead code.
+      right: left + measured,
       lines,
       text,
       fontSize,
@@ -232,6 +250,52 @@ const copyStacks = (body) => {
 const ARTEFACT_TOP = 1020;
 
 /**
+ * SVG text that runs off the side of the canvas.
+ *
+ * svgLabelFits only fires when a label sits inside a rect, so bare full-bleed
+ * type — no card behind it — was invisible to this script. SC01's headline ran
+ * 114px off the right edge and the audit passed clean. The send-cut tier is
+ * built entirely from unparented text, so this check has to exist before that
+ * tier grows past one reel.
+ *
+ * Same measurement model as everything else here: an estimate, tuned wide.
+ */
+const svgTextOnCanvas = (body) => {
+  const problems = [];
+  // Text inside a transformed <g> has its real position set by the translate,
+  // not by its own x — S01 and Z02 both draw at x={0} inside a translate and
+  // are perfectly fine. Resolving arbitrary transforms is out of scope, so
+  // those groups are removed before scanning and simply go unchecked.
+  // Not every scene draws on 0..1080. M02 uses viewBox="-135 20 1350 2400" to
+  // give its figures room to lean past the edge, and judging its labels against
+  // a 0..1080 frame reports a 1px overrun that does not exist.
+  const vb = body.match(/viewBox="(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)"/);
+  const minX = vb ? Number(vb[1]) : 0;
+  const maxX = vb ? Number(vb[1]) + Number(vb[3]) : CANVAS_W;
+  const flat = body.replace(/<g[^>]*transform=[\s\S]*?<\/g>/g, "");
+  for (const m of flat.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)) {
+    const raw = m[0];
+    const size = Number(raw.match(/fontSize=\{(\d+)\}/)?.[1] ?? NaN);
+    const tx = Number(raw.match(/\bx=\{(-?[\d.]+)\}/)?.[1] ?? NaN);
+    if (!Number.isFinite(size) || !Number.isFinite(tx)) continue;
+    const literal = m[1].trim();
+    // Interpolated content cannot be measured, same rule as elsewhere.
+    if (!literal || /[{}]/.test(literal)) continue;
+    const text = cleanText(literal);
+    if (!text) continue;
+    const weight = Number(raw.match(/fontWeight=\{(\d+)\}/)?.[1] ?? 400);
+    const tracking = Number(raw.match(/letterSpacing=\{(-?[\d.]+)\}/)?.[1] ?? 0);
+    const w = textWidth(text, size, weight, tracking);
+    const anchor = /textAnchor="(middle|end)"/.exec(raw)?.[1];
+    const x0 = anchor === "middle" ? tx - w / 2 : anchor === "end" ? tx - w : tx;
+    const x1 = x0 + w;
+    if (x1 > maxX) problems.push({ text, over: Math.round(x1 - maxX), side: "right", size });
+    else if (x0 < minX) problems.push({ text, over: Math.round(minX - x0), side: "left", size });
+  }
+  return problems;
+};
+
+/**
  * SVG labels that do not fit the shape they sit in.
  *
  * The second recurring defect, distinct from text-on-text: a <text> inside a
@@ -256,7 +320,9 @@ const svgLabelFits = (body) => {
       const r = m[0];
       const x = Number(r.match(/\bx=\{(-?[\d.]+)\}/)?.[1] ?? NaN);
       const w = Number(r.match(/\bwidth=\{(-?[\d.]+)\}/)?.[1] ?? NaN);
-      if (Number.isFinite(x) && Number.isFinite(w)) rects.push({ x, w });
+      const y = Number(r.match(/\by=\{(-?[\d.]+)\}/)?.[1] ?? NaN);
+      const h = Number(r.match(/\bheight=\{(-?[\d.]+)\}/)?.[1] ?? NaN);
+      if (Number.isFinite(x) && Number.isFinite(w)) rects.push({ x, w, y, h });
     }
     if (rects.length === 0) continue;
     const texts = [
@@ -284,9 +350,20 @@ const svgLabelFits = (body) => {
       // actually sits within. Without this, a checkbox, a caret bar or an arrow
       // shaft in the same <g> gets treated as the label's container — which is
       // how "referred" was reported as spilling a 14px shape.
+      // ...and only ones it sits within VERTICALLY. SC01's headline at y=840 was
+      // otherwise measured against a card 240px below it, and reported as
+      // spilling a box it is nowhere near.
+      const ty = Number(raw.match(/\by=\{(-?[\d.]+)\}/)?.[1] ?? NaN);
       const box = rects
         .filter((r) => r.w >= size * 3)
         .filter((r) => x0 < r.x + r.w && x1 > r.x)
+        .filter(
+          (r) =>
+            !Number.isFinite(ty) ||
+            !Number.isFinite(r.y) ||
+            !Number.isFinite(r.h) ||
+            (ty >= r.y && ty <= r.y + r.h),
+        )
         .sort((a, b) => b.w - a.w)[0];
       if (!box) continue;
 
@@ -346,12 +423,26 @@ for (const dir of DIRS) {
           const a = blocks[i];
           const b = blocks[j];
           const overlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-          if (overlap > 0 && coexist(a, b)) {
+          // Both axes. Films use side-by-side columns — TwoDoors puts its two
+          // labels on the same baseline at x=92 and x=592 — and a vertical-only
+          // test calls every one of those a collision.
+          const across = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          if (overlap > 0 && across > 0 && coexist(a, b)) {
             errors.push(
               `${where}\n    "${a.name}" [${a.top}–${Math.round(a.bottom)}, ${a.lines} lines] ` +
                 `overlaps "${b.name}" [${b.top}–${Math.round(b.bottom)}] by ${Math.round(overlap)}px`,
             );
           }
+        }
+      }
+
+      // off the right of the canvas
+      for (const b of blocks) {
+        if (b.right > CANVAS_W) {
+          errors.push(
+            `${where}\n    "${b.name}" runs ~${Math.round(b.right - CANVAS_W)}px ` +
+              `off the right of the frame at ${b.fontSize}px.`,
+          );
         }
       }
 
@@ -380,6 +471,14 @@ for (const dir of DIRS) {
         errors.push(
           `${where}\n    label "${p.text}" measures ~${p.w}px in a ${p.box}px shape ` +
             `at ${p.size}px — it will spill. Widen the shape or shorten the label.`,
+        );
+      }
+
+      // bare svg text running off the side of the frame
+      for (const p of svgTextOnCanvas(scene.body)) {
+        errors.push(
+          `${where}\n    "${p.text}" runs ~${p.over}px off the ${p.side} of the frame ` +
+            `at ${p.size}px — no shape behind it to catch it.`,
         );
       }
 
