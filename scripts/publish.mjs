@@ -248,6 +248,8 @@ const REELS = [
   { id: "R-PC06-WhatScepticsGetRight", code: "PC06", slug: "what-the-sceptics-get-right", secs: 22, cover: 300 },
   { id: "R-PC05-TheQuestionMark", code: "PC05", slug: "the-question-mark", secs: 23, cover: 300 },
   { id: "R-SC01-EveryonesGotIt", code: "SC01", slug: "everyones-got-it-these-days", secs: 12, cover: 200 },
+  { id: "R-SC02-TheyMovedTheAge", code: "SC02", slug: "youd-have-known-as-a-kid", secs: 12, cover: 200 },
+  { id: "R-SC03-NotDetoxing", code: "SC03", slug: "dopamine-detox-response", secs: 12, cover: 200 },
   { id: "R-RS01-NatureIssue", code: "RS01", slug: "nature-cleared-an-issue", secs: 22, cover: 290 },
   { id: "R-RS04-HormonalStages", code: "RS04", slug: "ninety-seven-and-a-half-per-cent", secs: 23, cover: 300 },
   { id: "R-RS05-NotAGene", code: "RS05", slug: "there-is-no-adhd-gene", secs: 22, cover: 290 },

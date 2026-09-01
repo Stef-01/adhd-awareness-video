@@ -40,8 +40,27 @@ const NARROW = new Set("iljtfrI().,;:'\"!|[]{}");
 const WIDE = new Set("mwMW@%");
 const CAPS = new Set("ABCDEFGHJKLNOPQRSTUVXYZ0123456789");
 
+/**
+ * The weight bump starts at 500, not 700. Calibrated 1 September 2026 against
+ * real renders: fifteen strings measured off stills with Pillow (ink extent,
+ * first lit pixel to last) and compared to this model's prediction.
+ *
+ * Weight 500 came back consistently narrow — 1.046, 1.050, 1.027, 1.055, 1.006,
+ * 1.020 — because Inter Medium was being priced as Regular, and weight 500 is
+ * every sub, note and citation line in the library. That is exactly how SC03's
+ * source line ran off the right edge with the audit reporting clean.
+ *
+ * 700 and 800 are deliberately left where they were. Their samples disagree
+ * with each other (0.949 to 1.062, depending on whether the string is mostly
+ * digits, caps or lowercase), so the residual error there is content-dependent
+ * rather than weight-dependent, and widening them made the audit over-wrap
+ * published headlines that render fine — Undiagnosed's "1 in 20 Australians"
+ * measures 882px and was being called 930.
+ *
+ * The remaining error is about ±4%. This is an estimate and always was.
+ */
 const advance = (ch, weight) => {
-  const w = weight >= 700 ? 1.045 : 1.0; // bold runs a touch wider
+  const w = weight >= 500 ? 1.045 : 1.0;
   if (ch === " ") return 0.26 * w;
   if (NARROW.has(ch)) return 0.31 * w;
   if (WIDE.has(ch)) return 0.86 * w;

@@ -176,6 +176,8 @@ import { TR01PopcornBrain } from "./reels/TR01PopcornBrain";
 import { PC06WhatScepticsGetRight } from "./reels/PC06WhatScepticsGetRight";
 import { PC05TheQuestionMark } from "./reels/PC05TheQuestionMark";
 import { SC01EveryonesGotIt } from "./reels/SC01EveryonesGotIt";
+import { SC02TheyMovedTheAge } from "./reels/SC02TheyMovedTheAge";
+import { SC03NotDetoxing } from "./reels/SC03NotDetoxing";
 import { RS01NatureIssue } from "./reels/RS01NatureIssue";
 import { RS04HormonalStages } from "./reels/RS04HormonalStages";
 import { RS05NotAGene } from "./reels/RS05NotAGene";
@@ -1682,6 +1684,22 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="R-SC01-EveryonesGotIt"
           component={SC01EveryonesGotIt}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC02-TheyMovedTheAge"
+          component={SC02TheyMovedTheAge}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC03-NotDetoxing"
+          component={SC03NotDetoxing}
           durationInFrames={360}
           fps={30}
           width={1080}
