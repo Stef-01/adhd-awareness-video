@@ -1,9 +1,18 @@
-# ADHDme reel slate 4 — advocacy, community and lived evidence (60)
+# ADHDme reel slate 4 — advocacy, community and lived evidence (100)
 
-**Planned 1 September 2026,** from a teardown of `~/Downloads/ADHD reels recon/`
-— 21 screenshots of three high-performing posts, with their engagement counts
-visible. This slate is built on what those numbers actually say, not on what the
-posts look like.
+**Planned 1 September 2026,** in two passes.
+
+**Pass one (60)** came from a teardown of `~/Downloads/ADHD reels recon/` — 21
+screenshots of three high-performing posts with their engagement counts visible.
+That pass is built on what those numbers say, not on what the posts look like.
+
+**Pass two (40)** came from desk research the same day, and it changed the shape
+of the slate rather than just extending it. Three things turned up that we did
+not know: a quantified evidence base for the whole lived-experience category, a
+reform that has been rolling across every state this year, and a format finding
+that says the thing we do not make is the thing that gets saved. All three are
+written up below, and the sources are listed so the next person does not have to
+take my word for any of it.
 
 ---
 
@@ -102,21 +111,151 @@ a mailing list.
 
 ---
 
+## Pass two · what the research changed
+
+Three findings, in order of how much they cost us to ignore.
+
+### 1 · Somebody already counted the lived experience
+
+**Hudson, Connell, Kurumlian, Fernandes, Bhurawala & Poulton,** *International
+Journal of Environmental Research and Public Health*, January 2026,
+doi:10.3390/ijerph23010123. **480 written submissions** to the Senate inquiry
+from people with lived ADHD experience, thematically analysed and quantified.
+
+This is the single most useful document on the whole slate and we were not using
+it. It converts the entire "lived experience" category from *people say* into
+*480 people said, and here is the count* — which is the difference between a
+sentiment and a finding, and the difference between a reel a sceptic dismisses
+and one they have to argue with.
+
+| What people said was wrong | | What people asked for | |
+|---|---|---|---|
+| Cost | 46% | Affordable ADHD-specific care | 71% |
+| Wait times | 46% | Ongoing support and therapy | 59% |
+| Lack of specialised support | 39% | Sensitive provision for diverse populations | 43% |
+| Insufficient ongoing support | 38% | NDIS recognition | 40% |
+| Diagnostic challenges | 36% | School and workplace support | 34% |
+| Gender bias | 27% | Medicare or financial assistance | 29% |
+| Employment | 19% | | |
+| Education | 18% | | |
+
+Solutions proposed: Medicare-funded psychology and psychiatry **68%**, improved
+provider training **39%**, NDIS recognition as a primary disability **35%**,
+education and workplace support **29%**, better resources **27%**.
+
+**Note what is absent.** Nobody's top ask was awareness. Not one of the ranked
+categories is "more people knowing about it". We have been making an awareness
+argument to an audience that has been asking, in writing, for something else.
+
+This becomes **block four**, and it is the only block on the slate that is
+`[sourced]` on arrival.
+
+### 2 · The reform we have barely covered
+
+Every state changed its ADHD prescribing rules in 2026 and our library has one
+reel about the map being unmaintainable.
+
+- **Queensland** went first — specialist GPs able to initiate and manage ADHD
+  medicines for adults from **1 December 2025**.
+- **NSW** — GP training from **March 2026**; nearly **600 GPs** registered
+  interest; from **June 2026**, endorsed prescribers providing **up to 2,500
+  free assessments** for patients aged 6 and over.
+- **Victoria** — reforms announced February 2026, an initial **150 GPs** in
+  training. **South Australia** March 2026. **Tasmania** May 2026. **Western
+  Australia** targeting an initial group by mid-2026. **ACT** staged from
+  February 2026.
+- And the thing nobody is saying loudly: **there is still no national standard
+  for GP training**, which was a concern raised at the Senate inquiry and is
+  the reason eight jurisdictions are producing eight versions of the same
+  reform.
+
+Meanwhile the cost and wait figures that made the case are on the record:
+adult initial appointment **just over 10 weeks** on average, some waits a year;
+children **19 weeks** on average, some families two years; adult initial
+assessment **over $530** before rebates, total assessment **near $1,400**,
+reaching **almost $4,000** in some cases.
+
+And the shortage has not resolved. **Concerta** modified-release shortage
+extended to the **end of 2026**; **Rubifen LA** to **September 2026**; the TGA
+describes most methylphenidate modified-release shortages as resolving, which
+is not the same as resolved.
+
+This becomes **block five**. It is the most *locally useful* thing we can make
+and it is the most perishable — every reel in it carries a review-by date and
+several will need retiring rather than updating.
+
+### 3 · The format finding, which is uncomfortable
+
+2026 platform data, consistent across sources: **carousels average about twice
+the saves of Reels per impression**, run roughly 10% engagement against Reels'
+6%, and Instagram **re-serves a carousel to anyone who did not swipe to the
+end** — a second impression the reel format does not get. Reels still win reach:
+they go to non-followers, into Explore and across apps.
+
+All three posts in the recon are carousels. Our library is 249 video reels and
+**zero carousels**.
+
+**But here is the part that matters: we are already making carousels and then
+throwing the slides away.** Every reel in this library is silent typographic
+motion built as a `TransitionSeries` of discrete scenes. A scene *is* a slide.
+`publish.mjs` already renders stills. A `scripts/carousel.mjs` that renders one
+still per `TransitionSeries.Sequence` at its settled frame — the same 92%-of-
+scene frame `check-reel.mjs` already computes — would turn any existing reel
+into a carousel with **no new design work and no new copy**.
+
+That is a scripting job of maybe an hour against 249 assets, and on the numbers
+above it is worth more than the next twenty reels. It is not in this slate
+because it is not a reel; it is filed here so it does not get lost.
+
+**The honest counter-argument.** Under about 5,000 followers the advice is to
+lean Reels, because reach is the constraint before saves are. If ADHDme is below
+that, reels remain correct for discovery and carousels are the second move, not
+the first. That is an owner decision and it depends on a follower count I do not
+have.
+
+### Sources for pass two
+
+- [Hudson et al., IJERPH, Jan 2026 — analysis of 480 Senate inquiry submissions](https://pmc.ncbi.nlm.nih.gov/articles/PMC12840765/)
+- [UQ, March 2026 — "Rediscovering 'Me'", Australian women with an adult ADHD diagnosis](https://news.uq.edu.au/2026-03-study-highlights-real-experiences-adhd-diagnosis-adult-women)
+- [McGill, Jardim-Lalor & O'Connor, 2026 — systematic review of lived experiences of adult ADHD diagnosis](https://journals.sagepub.com/doi/10.1177/10870547261455946)
+- [Senate inquiry: 15 recommendations, one fully supported](https://www.adhdaustralia.org.au/federal-government-response-to-adhd-inquiry-falls-short/)
+- [AADPA on the government response](https://aadpa.com.au/aadpa-slams-government-response-to-senate-inquiry-2/)
+- [NSW — GPs to diagnose ADHD from March 2026](https://www.nsw.gov.au/ministerial-releases/reforms-to-enable-gps-to-diagnose-adhd-from-march)
+- [NSW — up to 2,500 free ADHD consultations](https://www.nsw.gov.au/ministerial-releases/gps-to-provide-up-to-2500-free-adhd-consultations)
+- [RACGP — Victorian GPs welcome ADHD reforms](https://www.racgp.org.au/gp-news/media-releases/2026-media-releases/february-2026/victorian-gps-welcome-lifechanging-adhd-reforms)
+- [UOW — a 12-month wait and a $1,400 bill](https://www.uow.edu.au/the-stand/2026/a-12-month-wait-and-a-1400-bill-adhd-diagnosis-in-australia.php)
+- [TGA — methylphenidate shortage](https://www.tga.gov.au/safety/shortages-and-supply-disruptions/medicine-shortages/major-or-ongoing-medicine-shortages/about-shortage-methylphenidate-hydrochloride-products)
+- [Storrito — Instagram carousels vs reels engagement, 2026](https://storrito.com/resources/how-instagram-carousels-beat-reels-for-engagement-in-2026-and-when-to-use-each/)
+- [Rescroll — carousel vs reels 2026, data-backed](https://www.thesecondbrain.io/blog/carousel-vs-reels-2026-which-gets-you-followers)
+
+**Every figure above is second-hand until somebody opens the primary document.**
+The Hudson percentages and the state reform dates in particular need reading at
+source before any reel that quotes them is built. That is what `[needs sourcing]`
+means on the entries below, and several entries carry it despite the numbers
+appearing in this section.
+
+---
+
 ## The three blocks
 
-| Block | Reels | Codes | Job |
-|---|---|---|---|
-| **Advocacy** | 20 | AD01–AD20 | Turn agreement into one specific act |
-| **Community experiences** | 20 | CM01–CM20 | The collective, and the removal of blame |
-| **Lived evidence signals** | 20 | LE01–LE20 | The pattern you live and never counted as evidence |
+| Block | Reels | Codes | Job | Pass |
+|---|---|---|---|---|
+| **Advocacy** | 20 | AD01–AD20 | Turn agreement into one specific act | 1 |
+| **In common** | 20 | CM01–CM20 | The collective, and the removal of blame | 1 |
+| **Lived evidence** | 20 | LE01–LE20 | The pattern you live and never counted as evidence | 1 |
+| **The submissions** | 12 | SV01–SV12 | 480 people wrote it down, and somebody counted | 2 |
+| **The reform** | 16 | RF01–RF16 | The thing that actually changed in 2026 | 2 |
+| **Lived evidence, sourced** | 12 | LE21–LE32 | The same block, with a study behind it | 2 |
 
-Three new two-character codes. `scripts/publish.mjs` needs three lines in the
+Five new two-character codes. `scripts/publish.mjs` needs five lines in the
 `SERIES` map:
 
 ```js
 AD: "advocacy",
 CM: "in-common",
 LE: "lived-evidence",
+SV: "the-submissions",
+RF: "the-reform",
 ```
 
 `CM` is filed as **in-common** rather than "community", because "community
@@ -454,9 +593,228 @@ should be built last, once the other nineteen exist to point at.
 
 ---
 
+## Block four · SV — The submissions (SV01–SV12)
+
+Every reel in this block is one row of Hudson et al. 2026 — 480 written
+submissions to the Senate inquiry, from people with lived experience, counted.
+
+**Why this block is different from everything else we make.** Our lived-
+experience content has always had the same weakness: it is true and it is
+unfalsifiable. This block is lived experience *with a denominator*. "People find
+it expensive" is a sentiment. "Cost was named in 46% of 480 submissions" is a
+finding, and a sceptic has to argue with the paper instead of with you.
+
+**The house rule for the block: the n is always on screen.** 480 appears in
+every reel. It is the whole reason the block exists and it is what makes any
+one of these worth sending into an argument.
+
+**SV01 · Four hundred and eighty people wrote it down** — 22s · *device: counter* · **[needs sourcing]**
+The block's establishing reel. Not a statistic — a stack of documents, counted
+up, all of them public. The turn is that this already happened and nobody read
+it.
+
+**SV02 · Cost and waiting, tied** — 20s · *device: split* · **[needs sourcing]**
+Two bars at exactly 46%, drawn from one constant so they cannot drift apart.
+Same discipline as RS02's two bars: the claim is that they are equal.
+
+**SV03 · Seventy-one per cent asked for the same thing** — 22s · *device: reveal* · **[needs sourcing]**
+Affordable, accessible ADHD-specific care. The single most-requested thing, and
+the least discussed.
+
+**SV04 · Nobody's top ask was awareness** — 22s · *device: inventory* · **[needs sourcing]**
+The ranked list of what people asked for, with the thing that is not on it. The
+most uncomfortable reel on the slate for us specifically, because awareness is
+what our own category mostly sells. Pairs with SC23 and AD09.
+
+**SV05 · Gender bias, named by one in four** — 22s · *device: counter* · ⚕ · **[needs sourcing]**
+27%, unprompted, in written submissions to a parliamentary committee. ⚕ for
+framing — this is a claim about clinical practice and needs care.
+
+**SV06 · The thing sixty-eight per cent proposed** — 22s · *device: artefact* · **[needs sourcing]**
+Medicare-funded psychology and psychiatry. The most common *solution* offered by
+people who had to fund it themselves.
+
+**SV07 · Fifty-nine per cent said the support stops** — 22s · *device: single-shot* · **[needs sourcing]**
+Ongoing support and therapy, second most requested. Cross-reference G06 — the
+post-diagnostic gap, now with a number attached.
+
+**SV08 · Nineteen per cent said work. That is the low number.** — 24s · *device: reverse* · **[needs sourcing]**
+Employment came in below cost, waits and support — and the reel's argument is
+that this is what happens when people have already given up on the workplace as
+somewhere to ask. Speculative reading; the doc comment must say so and the copy
+must not assert it as a finding.
+
+**SV09 · Forty-three per cent asked to be understood** — 22s · *device: inventory* · ▲ · **[needs sourcing]**
+Sensitive service provision for diverse populations. ▲ because the reel is about
+communities this project is not part of; it does not get built without partners
+from them.
+
+**SV10 · Forty per cent said NDIS. Here is the honest answer.** — 24s · *device: split* · ⚕ · **[needs sourcing]**
+The most-requested thing we cannot promise. Cross-reference the ⚕ NDIS idea in
+the performance spec. The reel's job is to be straight, not encouraging.
+
+**SV11 · Eighteen per cent said school** — 20s · *device: counter* · **[needs sourcing]**
+The lowest-ranked problem, from a population whose difficulties mostly started
+at school. Same reading problem as SV08 and the same instruction: name the
+ambiguity on screen.
+
+**SV12 · What four hundred and eighty submissions could not say** — 24s · *device: silence* · **[needs sourcing]**
+Who did not write one. People without the executive function to file a
+submission about not having executive function; people without English; people
+inside institutions. The block's self-critique and its best reel.
+
+---
+
+## Block five · RF — The reform (RF01–RF16)
+
+The thing that actually changed in 2026, state by state. This is the most
+locally useful block on the slate and the most perishable — **every reel carries
+a review-by date in its doc comment, and several will need retiring rather than
+updating.**
+
+**The block-wide rule, inherited from TR11: we do not draw the map.** Five
+secondary sources gave five different maps last time and the situation has moved
+again since. Each reel names what changed, dates it, and points at the primary
+source. Any reel that ends up asserting a current rule for a state we have not
+verified this month does not ship.
+
+**RF01 · Fifteen recommendations. One fully supported.** — 22s · *device: ledger* · **[needs sourcing]**
+The Senate inquiry's report against the government's answer. The block's
+establishing reel and the one most likely to be sent to an MP.
+
+**RF02 · Thirteen months to reply** — 20s · *device: counter* · **[needs sourcing]**
+The gap between the report and the response, as a clock. Nothing else on screen.
+
+**RF03 · The other inquiry got forty-two million** — 24s · *device: split* · **[needs sourcing]**
+The autism inquiry's budget line beside ADHD's. **Handle with real care** — this
+must not read as arguing that autism funding was wrong, and the doc comment
+must carry that instruction in capitals. The comparison is about a government's
+choices, not about two communities competing.
+
+**RF04 · Queensland went first** — 20s · *device: reveal* · **[needs sourcing]**
+1 December 2025, specialist GPs initiating and managing ADHD medicines for
+adults. The reel that establishes this is real and already happening somewhere.
+
+**RF05 · Six hundred GPs put their hand up** — 20s · *device: counter* · **[needs sourcing]**
+NSW interest in the training. A supply-side number, and a hopeful one, which
+this library is short of.
+
+**RF06 · Two thousand five hundred free assessments** — 22s · *device: artefact* · **[needs sourcing]** ⛔ perishable
+From June 2026, age six and over. **Check it is still running before this
+posts** — a reel advertising a closed programme is worse than no reel.
+
+**RF07 · There is still no national standard** — 22s · *device: counter* · **[needs sourcing]**
+Eight jurisdictions, eight training pathways, one condition. The Senate inquiry
+raised it and it is still true. Cross-reference Z01.
+
+**RF08 · What "your GP can now do it" does not mean** — 24s · *device: swap* · **[needs sourcing]**
+The most important reel in the block. Trained GPs, endorsed prescribers, initiate
+versus continue, adults versus children — the distinctions that decide whether
+the reform reaches you. Almost every reader will get this wrong.
+
+**RF09 · Ten weeks, or a year** — 20s · *device: split* · **[needs sourcing]**
+Adult waits: the average beside the tail. The average is the number that gets
+quoted and the tail is the number people live.
+
+**RF10 · Nineteen weeks for a child. Two years for some.** — 20s · *device: split* · **[needs sourcing]**
+The same shape for children. Pairs with F03.
+
+**RF11 · Five hundred and thirty. Then fourteen hundred. Then four thousand.** — 22s · *device: counter* · **[needs sourcing]**
+The cost, escalating on screen. The single most sendable number in the block.
+
+**RF12 · Concerta, until the end of the year** — 20s · *device: artefact* · ⚕ ⛔ perishable
+The shortage as it stands. ⚕ because anything about a specific medicine is, and
+⛔ because this one dates in weeks, not months.
+
+**RF13 · "Resolving" is not "resolved"** — 20s · *device: swap* · ⚕ · **[needs sourcing]**
+One word in a TGA notice, and what it means at a pharmacy counter. Cross-
+reference SC27's refusal to draw a map, for the same reason.
+
+**RF14 · What the pharmacist can actually do** — 22s · *device: inventory* · ⚕ · **[needs sourcing]**
+Aimed at the person standing at a counter being told no. Needs pharmacist review
+before build, not before posting.
+
+**RF15 · What the reform does not fix** — 24s · *device: reverse* · **[needs sourcing]**
+Assessment capacity is not the only bottleneck, and a GP pathway does not create
+psychologists, school support or ongoing care. The block's honesty reel and the
+one that keeps us credible when the reform underdelivers.
+
+**RF16 · Did it reach your postcode?** — 20s · *device: single-shot*
+The block closer, and the only one that asks rather than tells. What to check,
+where to check it, and the instruction to report back. Feeds CM12 if the consent
+process gets built.
+
+---
+
+## Block six · LE21–LE32 — Lived evidence, with a study behind it
+
+Twelve more pattern-cards, and unlike LE01–LE20 these arrive with their ✎ gate
+already half-satisfied. Two sources carry the block:
+
+- **UQ, March 2026 — "Rediscovering 'Me'", a consensual qualitative analysis of
+  Australian women with an adult ADHD diagnosis** (*International Journal for
+  the Advancement of Counselling*). Australian, qualitative, and specifically
+  about the health, education and employment systems these reels describe.
+- **McGill, Jardim-Lalor & O'Connor, 2026 — a systematic review of lived
+  experiences of receiving an ADHD diagnosis in adulthood** (*Journal of
+  Attention Disorders*).
+
+**✎ still applies.** Having a study does not mean the ✗ panel is right. It means
+the pattern is documented; whether our sentence describes somebody's actual week
+is still a question for a person who lives it.
+
+**LE21 · "You seem fine to me"** — 22s · *device: pattern-card* · ✎ ⚕
+Scepticism and resistance from a clinician when the possibility is first raised
+— one of the strongest findings in the UQ study. ⚕ because it describes clinical
+behaviour and must not become an attack on GPs.
+
+**LE22 · It took three appointments to be believed** — 22s · *device: pattern-card* · ✎
+Difficulty accessing specialists, as a sequence rather than a complaint.
+
+**LE23 · Relief is not a solution** — 22s · *device: pattern-card* · ✎
+The UQ finding stated plainly: diagnosis is a relief for many and it does not
+resolve anything by itself. Cross-reference G02 and G05.
+
+**LE24 · The stereotype you had to argue past** — 20s · *device: pattern-card* · ✎
+What people had to disprove before they were assessed. Cross-reference D06.
+
+**LE25 · Rereading your own school reports** — 20s · *device: pattern-card* · ✎
+Cross-reference G08 — that reel has the reframe, this one has the artefact and
+the "what helps" panel.
+
+**LE26 · The self-esteem nobody assessed** — 22s · *device: pattern-card* · ✎ ⚕
+A documented impact that appears in no diagnostic instrument. ⚕ for proximity to
+depression, which the reel must acknowledge and not diagnose.
+
+**LE27 · The physical health nobody connected** — 22s · *device: pattern-card* · ✎ ⚕
+Reported in the UQ study and, separately, in the multimorbidity literature. ⚕
+and **do not put a life-expectancy figure on screen** — the numbers exist, they
+are frightening, and a twelve-second panel is the wrong container for them.
+
+**LE28 · What the education system did** — 22s · *device: pattern-card* · ✎
+Not "school was hard" — the specific mechanisms the study describes.
+
+**LE29 · "I felt like a broken person"** — 22s · *device: silence* · ✎ ⚕
+One phrase from the literature, held. Breaks the block's format on purpose,
+once. ⚕ and the quote must be attributed exactly or cut — the series rule
+applies: **if we cannot produce the quote, we do not make the reel.**
+
+**LE30 · The support that stopped at the diagnosis** — 22s · *device: pattern-card* · ✎
+The post-diagnostic gap, from the patient's side. Cross-reference G06 and SV07.
+
+**LE31 · Masking, and what it cost to keep it up** — 22s · *device: pattern-card* · ✎ ⚕
+Cross-reference M05. This is the adult-women version and it needs the same care.
+
+**LE32 · Rediscovering "me"** — 24s · *device: reveal* · ✎
+The block closer, and the study's own title. The most hopeful reel on the whole
+slate, which is why it goes last and why it has to be earned by the
+thirty-one before it.
+
+---
+
 ## What this slate is actually betting on
 
-The library is 246 reels and it is very good at one thing: being right about
+The library is 249 reels and it is very good at one thing: being right about
 facts, systems and corrections. The recon says the posts that travel furthest do
 something we almost never do, which is tell a person something true about their
 own Tuesday and then take the blame off them for it.
@@ -465,16 +823,54 @@ Those are not opposed. The 10-slide post that got 1,126 sends is *denser and
 more technical* than most of our reels — it just points the technical content at
 the reader's own behaviour and ends by exonerating them.
 
-**Build order, if only part of this gets made:**
+Pass two sharpened that into something more specific, and slightly damning: **we
+have been making an awareness argument to an audience that put in writing, 480
+times, that awareness is not what they are asking for.** Nothing in the ranked
+list of requests is "more people knowing about it". The top of the list is
+affordable care, ongoing support, and being taken seriously by a clinician. Four
+of our twenty-six series are, in effect, awareness.
 
-1. The `pattern-card` component and the green in `theme.ts`, through
-   `contrast-audit.mjs`. Nothing in LE works without it.
-2. **LE01**, **CM01**, **AD04**. One from each block, cheapest to prove.
-3. The consent process, or cut CM12/CM14/CM19/CM20.
-4. The rest of LE as a numbered set, then CM, then AD.
+### Build order
 
-**What would make me wrong.** All three recon posts are from accounts with a
-personal face and a first person. Ours has neither by design. If the exculpation
-line only works in a voice with a person behind it, CM does not transfer and the
-block will underperform quietly. LE01 and CM01 built early are the cheapest way
-to find that out.
+1. **`scripts/carousel.mjs`.** Not a reel, and the highest-value hour on this
+   page. Every reel is already a `TransitionSeries` of discrete scenes; a scene
+   is a slide; `check-reel.mjs` already computes the settled frame per scene.
+   One script turns 249 existing reels into carousels with no new design and no
+   new copy, into a format that gets about twice the saves per impression and
+   gets re-served to anyone who does not swipe to the end. Do this before
+   building anything below it.
+2. **The `pattern-card` component and the green in `theme.ts`.** ✅ Done
+   1 Sep 2026 — `sage` / `sageDeep` / `sageWash` / `emberWash`, through
+   `contrast-audit.mjs`.
+3. **LE01, CM01, AD04.** ✅ Done 1 Sep 2026. One from each pass-one block,
+   cheapest way to prove the shapes.
+4. **SV01 and SV12.** The block-four bookends. SV is the only `[sourced]` block
+   on the slate and the only one where a sceptic has to argue with a paper
+   instead of with us — which makes it the highest-credibility thing here and
+   the cheapest to defend.
+5. **RF08 and RF11.** The two reform reels a real person needs this month: what
+   "your GP can now do it" does not mean, and what it costs. Both perishable,
+   both worth it.
+6. **The consent process**, or cut CM12 / CM14 / CM19 / CM20.
+7. The rest of LE as a numbered set, then SV, then RF, then CM, then AD.
+
+### What would make me wrong
+
+**On the format.** Under about 5,000 followers the platform advice is to lean
+Reels, because reach is the binding constraint before saves are. If ADHDme is
+below that line, the carousel export is the second move rather than the first
+and item 1 above drops down the list. That is an owner decision on a number I do
+not have.
+
+**On the voice.** All three recon posts come from accounts with a personal face
+and a first person. Ours has neither, by design. If the exculpation line only
+works in a voice with a person behind it, CM does not transfer and the block
+underperforms quietly. CM01 is already built, so this is now cheap to find out.
+
+**On the sourcing.** Every figure in the pass-two section is second-hand until
+somebody opens the primary document. The Hudson percentages, the state reform
+dates and the cost and wait figures all need reading at source before any reel
+quoting them ships. Block four is marked `[needs sourcing]` throughout for
+exactly this reason, despite the numbers being on this page — **having a
+citation for a number is not the same as having read the thing it points at**,
+and the X02 episode in slate 1 is what that lesson cost last time.
