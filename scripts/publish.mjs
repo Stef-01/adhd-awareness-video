@@ -252,6 +252,7 @@ const REELS = [
   { id: "R-SC03-NotDetoxing", code: "SC03", slug: "dopamine-detox-response", secs: 12, cover: 200 },
   { id: "R-SC04-ScriptsNotPeople", code: "SC04", slug: "scripts-are-not-people-response", secs: 12, cover: 200 },
   { id: "R-SC05-BothSides", code: "SC05", slug: "overdiagnosed-response", secs: 12, cover: 200 },
+  { id: "R-SC06-NoAdhdGene", code: "SC06", slug: "the-adhd-gene-response", secs: 12, cover: 200 },
   { id: "R-RS01-NatureIssue", code: "RS01", slug: "nature-cleared-an-issue", secs: 22, cover: 290 },
   { id: "R-RS04-HormonalStages", code: "RS04", slug: "ninety-seven-and-a-half-per-cent", secs: 23, cover: 300 },
   { id: "R-RS05-NotAGene", code: "RS05", slug: "there-is-no-adhd-gene", secs: 22, cover: 290 },

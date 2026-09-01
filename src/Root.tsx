@@ -180,6 +180,7 @@ import { SC02TheyMovedTheAge } from "./reels/SC02TheyMovedTheAge";
 import { SC03NotDetoxing } from "./reels/SC03NotDetoxing";
 import { SC04ScriptsNotPeople } from "./reels/SC04ScriptsNotPeople";
 import { SC05BothSides } from "./reels/SC05BothSides";
+import { SC06NoAdhdGene } from "./reels/SC06NoAdhdGene";
 import { RS01NatureIssue } from "./reels/RS01NatureIssue";
 import { RS04HormonalStages } from "./reels/RS04HormonalStages";
 import { RS05NotAGene } from "./reels/RS05NotAGene";
@@ -1718,6 +1719,14 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="R-SC05-BothSides"
           component={SC05BothSides}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC06-NoAdhdGene"
+          component={SC06NoAdhdGene}
           durationInFrames={360}
           fps={30}
           width={1080}
