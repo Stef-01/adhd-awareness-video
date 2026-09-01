@@ -812,6 +812,62 @@ thirty-one before it.
 
 ---
 
+## Build status — 1 September 2026
+
+**94 of 100 built.** Six are not, and all six are held by gates written into
+this document before any of them was attempted.
+
+| Block | Planned | Built | Held |
+|---|---|---|---|
+| AD advocacy | 20 | 19 | AD11 |
+| CM in common | 20 | 16 | CM12, CM14, CM19, CM20 |
+| LE lived evidence | 32 | 32 | — |
+| SV the submissions | 12 | 11 | SV09 |
+| RF the reform | 16 | 16 | — |
+
+**Why the six are held.**
+
+- **CM12, CM14, CM19, CM20** use what real people wrote to us, and **no consent
+  process exists**. A public comment is not a licence. What is needed is an
+  opt-in asked for in the open, a record of who said yes, a default of
+  paraphrase over quotation, and a takedown path that does not require anyone to
+  explain themselves. That is process, not design, and it is not ours to invent
+  unilaterally. The block still has sixteen.
+- **SV09** carries **▲ community sign-off**. Content about communities this
+  project is not part of does not get built first and reviewed afterwards. The
+  right partner is an organisation, not an individual doing us a favour.
+- **AD11** is **⛔** by its own definition — it is only built when a consultation
+  is genuinely open. Building it speculatively guarantees a dead link, and a
+  dead link in an advocacy reel is worse than no reel.
+
+**Three chassis carry the ninety-four:** `LivedEvidenceReel`, `InCommonReel` and
+`BriefReel`, all in `src/reels/shared/SlateFour.tsx`, with five artefact
+variants — bars, rows, steps, stat, ledger. The chassis enforce the spec rather
+than relying on it being remembered: the headline is `hard` so it is legible at
+frame 0, the send line is required, CM cannot put anything after its second
+clause, and LE cannot split its two panels across scenes.
+
+**What is still owed on the built ninety-four.** Every `[needs sourcing]` and
+every ✎ is still outstanding. The reels exist; the verification does not. In
+particular:
+
+- Nothing in block SV has been checked against Hudson et al. at source. Eleven
+  reels quote percentages from a summary of a paper nobody here has opened.
+- Block RF dates fast. RF06 and RF12 must be verified on the day they post or
+  held; RF04, RF05, RF07, RF08 and RF12 carry review dates in their doc
+  comments.
+- **LE29 is ⛔ held inside its own file.** The quote in it is the title of a
+  2025 paper and until somebody confirms it is a participant's words rather than
+  an author's framing, the reel does not publish. The series rule applies: if we
+  cannot produce the quote, we do not make the reel.
+- **RF03 is the most dangerous reel on the slate.** It compares two Senate
+  processes' funding outcomes and it must never read as an argument against
+  autism funding. The instruction is in the file in capitals and the payoff line
+  that disowns that reading is load-bearing. If an edit removes it, the reel
+  comes down.
+
+---
+
 ## What this slate is actually betting on
 
 The library is 249 reels and it is very good at one thing: being right about
