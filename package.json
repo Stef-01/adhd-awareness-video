@@ -7,10 +7,12 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.518",
+    "@remotion/google-fonts": "4.0.518",
+    "@remotion/tailwind-v4": "4.0.518",
+    "@remotion/transitions": "4.0.518",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.518",
-    "@remotion/tailwind-v4": "4.0.518",
     "tailwindcss": "4.0.0"
   },
   "devDependencies": {
@@ -25,7 +27,11 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc && node scripts/contrast-audit.mjs",
+    "verify": "eslint src && tsc && node scripts/contrast-audit.mjs && node scripts/layout-audit.mjs",
+    "check": "node scripts/check-reel.mjs",
+    "publish": "node scripts/publish.mjs",
+    "render": "bash scripts/render-all.sh"
   },
   "sideEffects": [
     "*.css"

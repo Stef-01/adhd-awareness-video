@@ -1,0 +1,435 @@
+// Renders compositions and files them onto the Desktop with consistent names.
+//   node scripts/publish.mjs            -> render anything missing
+//   node scripts/publish.mjs --all      -> re-render everything
+//   node scripts/publish.mjs A01 B04    -> render just these codes
+import { execSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  statSync,
+} from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+
+// Renders land on the Desktop by default, which is where they have always gone.
+// macOS can revoke that at any time though — the Desktop is TCC-protected, and
+// when access lapses Remotion fails with a bare EPERM on its final rename, which
+// looks like a renderer bug and is not one. Override the destination rather than
+// fight it:
+//   ADHDME_OUT=out/library node scripts/publish.mjs
+const DEST = process.env.ADHDME_OUT
+  ? resolve(process.env.ADHDME_OUT)
+  : join(homedir(), "Desktop", "ADHDme-video");
+const SERIES = {
+  A: "recognition",
+  B: "reframe",
+  C: "myth-busting",
+  D: "the-missed-ones",
+  E: "how-it-works",
+  F: "parents",
+  G: "after-diagnosis",
+  O: "work-and-money",
+  P: "school-and-study",
+  Q: "body-and-health",
+  T: "parenting",
+  U: "identity",
+  R: "formats",
+  W: "the-wheel",
+  H: "culture",
+  I: "wellbeing",
+  J: "emotional-labour",
+  K: "relationships",
+  L: "equity",
+  M: "audhd",
+  N: "take-charge",
+  V: "australian-access",
+  S: "the-science",
+  X: "said-it-out-loud",
+  Y: "the-edge",
+  Z: "right-now",
+  // Two-character codes, looked up before the single-letter ones. A-Z were
+  // all spoken for by the time this series existed.
+  PT: "parliamentary-testimony",
+  // Slate 2 — see docs/adhdme-reel-slate-2.md. Perishable by design; every
+  // reel in these three carries a review-by date in its doc comment.
+  RS: "the-evidence-desk",
+  PC: "on-screen",
+  TR: "the-feed",
+};
+
+const FILMS = [
+  { id: "AdhdAwareness", code: "FILM-01", slug: "signs-of-adhd-in-children", secs: 60, cover: 250 },
+  { id: "AdhdAdult", code: "FILM-02", slug: "adult-adhd-twice-exceptional", secs: 75, cover: 420 },
+  { id: "AdhdReel", code: "FILM-03", slug: "outreach-do-you-recognise-this", secs: 45, cover: 110 },
+  { id: "AdhdGp", code: "FILM-04", slug: "why-adhd-literate-care-matters", secs: 60, cover: 130 },
+  // The journey. Cover frame 2480 is the tailoring: her own words as the filter,
+  // the listings underneath, and the one price on the one she opened.
+  { id: "AdhdNgo", code: "FILM-05", slug: "for-ngos-what-adhdme-does", secs: 120, cover: 2180 },
+];
+
+const REELS = [
+  { id: "R-A01-Reheat", code: "A01", slug: "the-fourth-reheat", secs: 17, cover: 100 },
+  { id: "R-A03-ReplyLater", code: "A03", slug: "you-wrote-it-in-your-head", secs: 20, cover: 110 },
+  { id: "R-I04-HabitStack", code: "I04", slug: "cant-habit-stack-out-of-it", secs: 19, cover: 118 },
+  { id: "R-J03-Sorry", code: "J03", slug: "the-pre-emptive-sorry", secs: 19, cover: 118 },
+  { id: "R-Q01-FourForty", code: "Q01", slug: "its-440-and-everything-is-annoying", secs: 22, cover: 150 },
+  { id: "R-U04-TheKid", code: "U06", slug: "the-kid-who-kept-getting-told-off", secs: 22, cover: 300 },
+  { id: "R-R20-Unread", code: "R20", slug: "twelve-thousand-unread", secs: 22, cover: 150 },
+  { id: "R-R27-Subscriptions", code: "R27", slug: "five-things-youre-still-paying-for", secs: 23, cover: 150 },
+  { id: "R-R17-Notes", code: "R17", slug: "four-hundred-and-twelve-notes", secs: 22, cover: 150 },
+  { id: "R-R52-DoomPile", code: "R52", slug: "the-chair", secs: 23, cover: 150 },
+  { id: "R-R23-Predictive", code: "R23", slug: "your-keyboards-top-three", secs: 22, cover: 140 },
+  { id: "R-R34-Review", code: "R34", slug: "five-performance-reviews", secs: 23, cover: 150 },
+  { id: "R-R12-Wrapped2026", code: "R12", slug: "your-2026-wrapped", secs: 22, cover: 150 },
+  { id: "R-R32-Terms", code: "R32", slug: "terms-of-staying-undiagnosed", secs: 23, cover: 280 },
+  { id: "R-R48-FiveGuesses", code: "R48", slug: "five-guesses", secs: 23, cover: 300 },
+  { id: "R-R07-WheelParent", code: "R07", slug: "spin-the-wheel-school-run", secs: 23, cover: 260 },
+  { id: "R-R08-WheelWork", code: "R08", slug: "spin-the-wheel-work", secs: 23, cover: 260 },
+  { id: "R-R09-WheelWomen", code: "R09", slug: "spin-the-wheel-appointments", secs: 23, cover: 260 },
+  { id: "R-R11-WheelGood", code: "R11", slug: "spin-the-wheel-the-good-one", secs: 23, cover: 260 },
+  { id: "R-R24-Reviews", code: "R05", slug: "your-reviews-are-in", secs: 24, cover: 240 },
+  { id: "R-R52-Fridge", code: "R06", slug: "the-mouldy-fridge", secs: 23, cover: 150 },
+  { id: "R-W01-Wheel", code: "W01", slug: "spin-the-wheel", secs: 23, cover: 260 },
+  { id: "R-U04-Wrapped", code: "U04", slug: "your-1998-wrapped", secs: 22, cover: 150 },
+  { id: "R-A06-Search", code: "A06", slug: "the-2am-search-history", secs: 23, cover: 300 },
+  { id: "R-I06-Forecast", code: "I06", slug: "todays-executive-function-forecast", secs: 22, cover: 150 },
+  { id: "R-O07-AdhdTax", code: "O07", slug: "the-adhd-tax", secs: 20, cover: 140 },
+  { id: "R-P01-SmartKid", code: "P01", slug: "the-smart-kid-who-couldnt-study", secs: 20, cover: 140 },
+  { id: "R-T02-Temper", code: "T02", slug: "the-temper-you-hate", secs: 20, cover: 150 },
+  { id: "R-U01-WhoAmI", code: "U01", slug: "who-am-i-without-the-coping", secs: 20, cover: 220 },
+  { id: "R-G01-Grief", code: "G01", slug: "the-grief-nobody-mentions", secs: 21, cover: 260 },
+  { id: "R-O01-ThreeYears", code: "O01", slug: "three-years-then-the-wall", secs: 20, cover: 130 },
+  { id: "R-O02-Interview", code: "O02", slug: "brilliant-in-the-interview", secs: 21, cover: 130 },
+  { id: "R-T03-Mirror", code: "T03", slug: "your-childs-assessment-is-a-mirror", secs: 21, cover: 240 },
+  { id: "R-C04-OnlineReal", code: "C04", slug: "online-assessment-is-real", secs: 22, cover: 250 },
+  { id: "R-E02-WhyThree", code: "E02", slug: "why-two-or-three-consults", secs: 21, cover: 130 },
+  { id: "R-B03-Drawer", code: "B03", slug: "out-of-sight-genuinely-gone", secs: 20, cover: 130 },
+  { id: "R-C03-Overdiagnosed", code: "C03", slug: "its-overdiagnosed", secs: 20, cover: 240 },
+  { id: "R-I02-Sleep", code: "I02", slug: "sleep-is-not-discipline", secs: 19, cover: 118 },
+  { id: "R-N05-DesignTheRoom", code: "N05", slug: "design-the-room", secs: 20, cover: 110 },
+  { id: "R-N01-MoreThanAWord", code: "N01", slug: "more-than-a-word", secs: 20, cover: 200 },
+  { id: "R-N03-Externalise", code: "N03", slug: "externalise-everything", secs: 20, cover: 220 },
+  { id: "R-N08-StopDoing", code: "N08", slug: "what-you-get-to-stop", secs: 21, cover: 100 },
+  { id: "R-M01-Both", code: "M01", slug: "some-people-are-both", secs: 19, cover: 118 },
+  { id: "R-A02-Tabs", code: "A02", slug: "forty-one-tabs", secs: 17, cover: 112 },
+  { id: "R-B01-Activation", code: "B01", slug: "it-isnt-laziness", secs: 19, cover: 112 },
+  { id: "R-B04-Rest", code: "B04", slug: "why-rest-doesnt-work", secs: 20, cover: 112 },
+  { id: "R-C01-Narcolepsy", code: "C01", slug: "everyones-a-bit-adhd", secs: 17, cover: 88 },
+  { id: "R-H05-PraisedThenPunished", code: "H05", slug: "praised-then-punished", secs: 21, cover: 140 },
+  { id: "R-K05-TwoOfYou", code: "K05", slug: "two-of-you-in-one-house", secs: 21, cover: 130 },
+  { id: "R-N04-BodyDoubling", code: "N04", slug: "body-doubling", secs: 20, cover: 110 },
+  { id: "R-O03-AdminCliff", code: "O03", slug: "the-admin-cliff", secs: 21, cover: 150 },
+  { id: "R-T01-SchoolMorning", code: "T01", slug: "parenting-with-an-undiagnosed-brain", secs: 21, cover: 130 },
+  { id: "R-U03-TellingYourParents", code: "U03", slug: "telling-your-parents", secs: 20, cover: 100 },
+  { id: "R-S03-NotInTheCriteria", code: "S03", slug: "bigger-than-working-memory", secs: 20, cover: 210 },
+  { id: "R-S14-EmptyShelf", code: "S14", slug: "nobody-funded-the-question", secs: 23, cover: 120 },
+  { id: "R-Y10-SmallestStep", code: "Y10", slug: "the-first-physical-movement", secs: 18, cover: 110 },
+  { id: "R-S01-TheBirthday", code: "S01", slug: "your-birthday-changes-your-odds", secs: 21, cover: 170 },
+  { id: "R-Y09-TheSpinner", code: "Y09", slug: "movement-helps-the-spinner-doesnt", secs: 22, cover: 150 },
+  { id: "R-O04-TellingWork", code: "O04", slug: "telling-work", secs: 19, cover: 150 },
+  { id: "R-I05-Scaffolding", code: "I05", slug: "scaffolding-sold-as-a-cure", secs: 19, cover: 120 },
+  { id: "R-Z02-OneOfFifteen", code: "Z02", slug: "one-out-of-fifteen", secs: 22, cover: 200 },
+  { id: "R-U05-NotABit", code: "U05", slug: "not-a-bit-anything", secs: 16, cover: 130 },
+  { id: "R-Q02-TheSignals", code: "Q02", slug: "you-do-not-notice-the-signals", secs: 17, cover: 130 },
+  { id: "R-S11-TheClipboard", code: "S11", slug: "who-was-holding-the-clipboard", secs: 17, cover: 150 },
+  { id: "R-S04-Evaporated", code: "S04", slug: "the-biomarker-that-evaporated", secs: 20, cover: 60 },
+  { id: "R-S07-SmallerNow", code: "S07", slug: "smaller-now-beats-bigger-later", secs: 17, cover: 150 },
+  { id: "R-Z06-NobodyWasChecking", code: "Z06", slug: "nobody-was-checking", secs: 19, cover: 190 },
+  { id: "R-Q03-SixCoffees", code: "Q03", slug: "six-coffees-is-a-strategy", secs: 16, cover: 150 },
+  { id: "R-X20-TheAges", code: "X20", slug: "the-ages", secs: 22, cover: 230 },
+  { id: "R-K04-TheDrift", code: "K04", slug: "the-friendship-you-let-drift", secs: 19, cover: 200 },
+  { id: "R-J05-YoureALot", code: "J05", slug: "youre-too-much", secs: 21, cover: 60 },
+  { id: "R-A05-OnFire", code: "A05", slug: "only-when-its-on-fire", secs: 21, cover: 140 },
+  { id: "R-V01-TheWait", code: "V01", slug: "the-wait-honestly", secs: 20, cover: 130 },
+  { id: "R-V02-Postcode", code: "V02", slug: "postcode-should-not-decide", secs: 21, cover: 130 },
+  { id: "R-V03-Medicare", code: "V03", slug: "what-medicare-actually-does", secs: 21, cover: 140 },
+  { id: "R-V04-RightsAtWork", code: "V04", slug: "your-rights-at-work", secs: 21, cover: 150 },
+  { id: "R-V05-TheInquiry", code: "V05", slug: "what-the-inquiry-found", secs: 20, cover: 130 },
+  { id: "R-A04-ElevenPm", code: "A04", slug: "the-11pm-switch", secs: 20, cover: 150 },
+  { id: "R-B02-Scaffolding", code: "B02", slug: "you-didnt-grow-out-of-it", secs: 21, cover: 130 },
+  { id: "R-J06-ThreeAmReplay", code: "J06", slug: "the-3am-replay", secs: 21, cover: 120 },
+  { id: "R-K03-NotBecauseYouDontCare", code: "K03", slug: "you-didnt-forget-because-you-dont-care", secs: 21, cover: 130 },
+  { id: "R-U02-NotTheVideos", code: "U02", slug: "the-internets-adhd-is-not-yours", secs: 19, cover: 110 },
+  { id: "R-D01-Daydreaming", code: "D01", slug: "it-looked-like-daydreaming", secs: 20, cover: 120 },
+  { id: "R-D03-LutealWeek", code: "D03", slug: "the-week-before-your-period", secs: 22, cover: 150 },
+  { id: "R-D02-Words", code: "D02", slug: "the-words-they-used-instead", secs: 16, cover: 150 },
+  { id: "R-D04-Recognise", code: "D04", slug: "diagnosed-after-your-child", secs: 19, cover: 76 },
+  { id: "R-D05-Perimenopause", code: "D05", slug: "the-second-missed-window", secs: 20, cover: 110 },
+  { id: "R-D06-WatchingBoys", code: "D06", slug: "the-checklist-was-written-watching-boys", secs: 21, cover: 130 },
+  { id: "R-D07-NobodyFundedIt", code: "D07", slug: "why-nobody-has-studied-this", secs: 24, cover: 150 },
+  { id: "R-D08-ThreeMonths", code: "D08", slug: "three-months-of-notes", secs: 22, cover: 92 },
+  { id: "R-D09-Hormonal", code: "D09", slug: "youre-probably-just-hormonal", secs: 19, cover: 100 },
+  { id: "R-K02-WhyAsk", code: "K02", slug: "why-do-i-have-to-ask", secs: 20, cover: 196 },
+  { id: "R-D11-Skincare", code: "D11", slug: "twelve-products-none-finished", secs: 29, cover: 120 },
+  { id: "R-E01-WhatWeDo", code: "E01", slug: "what-adhdme-does", secs: 25, cover: 92 },
+  { id: "R-H02-Planners", code: "H02", slug: "nine-planners", secs: 17, cover: 106 },
+  { id: "R-J01-SecondLoad", code: "J01", slug: "the-second-mental-load", secs: 19, cover: 112 },
+  { id: "R-J02-Rejection", code: "J02", slug: "rejection-sensitivity", secs: 19, cover: 96 },
+  { id: "R-K01-Manager", code: "K01", slug: "when-your-partner-becomes-your-manager", secs: 20, cover: 112 },
+  { id: "R-L01-Luxury", code: "L01", slug: "diagnosis-shouldnt-be-a-luxury", secs: 20, cover: 112 },
+  { id: "R-H03-Trending", code: "H03", slug: "adhd-is-not-trending", secs: 18, cover: 100 },
+  { id: "R-J04-Battery", code: "J04", slug: "the-energy-nobody-sees", secs: 19, cover: 100 },
+  { id: "R-L04-Receipt", code: "L04", slug: "the-bill-you-already-pay", secs: 18, cover: 118 },
+  { id: "R-M02-TugOfWar", code: "M02", slug: "the-audhd-tug-of-war", secs: 20, cover: 300 },
+  { id: "R-M05-Masking", code: "M05", slug: "why-audhd-gets-missed", secs: 19, cover: 100 },
+
+  // Built 31 August 2026 — the batch that closed C, E, F, H, I, L, M, N, O, P,
+  // Q, T and the whole of Series S. Cover frames are the "late" check frame for
+  // each reel, i.e. the one where the artefact is fully assembled.
+  { id: "R-C02-Degree", code: "C02", slug: "the-degree-and-the-margins", secs: 18, cover: 224 },
+  { id: "R-E03-TheRoom", code: "E03", slug: "in-person-or-online-you-pick", secs: 19, cover: 226 },
+  { id: "R-E05-Reviews", code: "E05", slug: "what-the-three-month-reviews-are-for", secs: 21, cover: 236 },
+  { id: "R-F01-Classroom", code: "F01", slug: "one-or-two-in-every-classroom", secs: 19, cover: 231 },
+  { id: "R-F02-UnderEighteen", code: "F02", slug: "under-18-and-what-we-dont-do", secs: 19, cover: 241 },
+  { id: "R-H01-QuirkySidekick", code: "H01", slug: "the-quirky-sidekick-problem", secs: 22, cover: 337 },
+  { id: "R-H04-Asking", code: "H04", slug: "everyone-is-asking-lately", secs: 19, cover: 141 },
+  { id: "R-I01-Meditating", code: "I01", slug: "have-you-tried-meditating", secs: 19, cover: 231 },
+  { id: "R-I03-Movement", code: "I03", slug: "movement-honestly", secs: 19, cover: 230 },
+  { id: "R-L02-Postcode", code: "L02", slug: "your-postcode-should-not-decide", secs: 20, cover: 236 },
+  { id: "R-L03-TwoGates", code: "L03", slug: "who-got-diagnosed-in-1995", secs: 19, cover: 241 },
+  { id: "R-M03-Overshadowed", code: "M03", slug: "assessed-for-one-never-the-other", secs: 20, cover: 248 },
+  { id: "R-M04-Burnout", code: "M04", slug: "audhd-burnout", secs: 20, cover: 149 },
+  { id: "R-N02-Strategies", code: "N02", slug: "strategies-not-just-a-script", secs: 19, cover: 242 },
+  { id: "R-N06-TellingSomeone", code: "N06", slug: "telling-someone", secs: 19, cover: 241 },
+  { id: "R-N07-TheWall", code: "N07", slug: "the-first-thing-you-notice", secs: 22, cover: 187 },
+  { id: "R-O05-Adjustments", code: "O05", slug: "what-you-are-allowed-to-ask-for", secs: 20, cover: 244 },
+  { id: "R-O06-Undercharge", code: "O06", slug: "why-you-undercharge", secs: 20, cover: 250 },
+  { id: "R-P02-NightBefore", code: "P02", slug: "only-the-night-before", secs: 21, cover: 281 },
+  { id: "R-P03-BackToStudy", code: "P03", slug: "going-back-to-study", secs: 19, cover: 241 },
+  { id: "R-P04-AccessPlan", code: "P04", slug: "what-an-access-plan-gets-you", secs: 21, cover: 276 },
+  { id: "R-Q04-TheNoise", code: "Q04", slug: "the-honest-alcohol-question", secs: 20, cover: 138 },
+  { id: "R-Q05-ThreeLetters", code: "Q05", slug: "the-bendy-connection", secs: 19, cover: 241 },
+  { id: "R-T04-BreakingTheChain", code: "T04", slug: "breaking-the-chain", secs: 20, cover: 246 },
+  { id: "R-S02-TheExperiment", code: "S02", slug: "the-1978-experiment", secs: 20, cover: 158 },
+  { id: "R-S05-TwoLines", code: "S05", slug: "not-more-common-more-noticed", secs: 20, cover: 250 },
+  { id: "R-S06-Incentive", code: "S06", slug: "the-deficit-that-disappeared", secs: 20, cover: 244 },
+  { id: "R-S08-WhichOne", code: "S08", slug: "three-years-behind", secs: 23, cover: 354 },
+  { id: "R-S09-DopamineReset", code: "S09", slug: "you-are-not-detoxing", secs: 20, cover: 250 },
+  { id: "R-S10-Hyperfocus", code: "S10", slug: "hyperfocus-is-not-the-superpower", secs: 20, cover: 244 },
+  { id: "R-S12-SameMonths", code: "S12", slug: "same-people-different-months", secs: 21, cover: 404 },
+  { id: "R-S13-TheDesk", code: "S13", slug: "a-desk-not-a-warehouse", secs: 20, cover: 250 },
+
+  // Series X. All five beats, one length — see shared/PersonReel.tsx. The cover
+  // frame sits inside beat 2, so the artefact is up and the name is not.
+  { id: "R-X01-TheCarpet", code: "X01", slug: "the-carpet", secs: 24, cover: 170 },
+  { id: "R-X02-TheNuns", code: "X02", slug: "the-nuns-wrote-it-down", secs: 24, cover: 170 },
+  { id: "R-X03-TheHallway", code: "X03", slug: "the-desk-in-the-hallway", secs: 24, cover: 170 },
+  { id: "R-X07-OneSentence", code: "X07", slug: "one-sentence", secs: 24, cover: 170 },
+  { id: "R-X11-TheNotebook", code: "X11", slug: "because-she-couldnt-afford-a-laptop", secs: 24, cover: 170 },
+  { id: "R-X06-DropDowns", code: "X06", slug: "all-the-drop-down-tabs", secs: 24, cover: 140 },
+  { id: "R-X09-Superpower", code: "X09", slug: "she-says-it-is-not-a-superpower", secs: 24, cover: 170 },
+  { id: "R-X08-TheInTray", code: "X08", slug: "they-told-him-it-was-iron", secs: 24, cover: 170 },
+  { id: "R-X10-TheIntakeForm", code: "X10", slug: "she-would-not-give-it-back", secs: 24, cover: 170 },
+  { id: "R-X12-TheChoppingBoard", code: "X12", slug: "a-bit-of-a-zombie", secs: 24, cover: 140 },
+  { id: "R-X13-LostCause", code: "X13", slug: "lost-cause", secs: 24, cover: 180 },
+  { id: "R-X15-SixStamps", code: "X15", slug: "six-years-of-the-wrong-diagnosis", secs: 24, cover: 180 },
+  { id: "R-X17-TheBoardingPass", code: "X17", slug: "she-had-to-leave-the-country", secs: 24, cover: 170 },
+  { id: "R-X14-TheBill", code: "X14", slug: "she-found-it-on-tiktok-then-got-the-bill", secs: 24, cover: 180 },
+  { id: "R-X18-TheCalendar", code: "X18", slug: "she-rebuilt-the-calendar-in-public", secs: 24, cover: 180 },
+  { id: "R-X19-TheAdvertisements", code: "X19", slug: "he-read-the-advertisements", secs: 24, cover: 180 },
+  { id: "R-X04-TheLectern", code: "X04", slug: "she-asked-the-government-for-money", secs: 28, cover: 180 },
+  { id: "R-X16-TheWhiteboard", code: "X16", slug: "he-tried-it-and-stopped", secs: 24, cover: 200 },
+  { id: "R-Z08-ThreeThousand", code: "Z08", slug: "three-thousand-children-one-state", secs: 24, cover: 330 },
+  { id: "R-Z01-EightJurisdictions", code: "Z01", slug: "eight-jurisdictions-six-answers", secs: 20, cover: 250 },
+  { id: "R-Z07-TheGuideline", code: "Z07", slug: "the-guideline-nobody-funded", secs: 22, cover: 250 },
+  { id: "R-Z09-AskForTheNumber", code: "Z09", slug: "ask-for-the-number", secs: 22, cover: 250 },
+  { id: "R-Z04-HalfOfIt", code: "Z04", slug: "half-of-it-isnt-true", secs: 21, cover: 250 },
+  { id: "R-Z10-TheAgeGate", code: "Z10", slug: "the-audience-were-not-allowed-to-talk-to", secs: 21, cover: 250 },
+  { id: "R-Z11-NotNamed", code: "Z11", slug: "not-named", secs: 21, cover: 250 },
+  { id: "R-Z03-BothSides", code: "Z03", slug: "both-sides-are-right", secs: 23, cover: 300 },
+  { id: "R-RS02-TheyMovedTheAge", code: "RS02", slug: "they-moved-the-age", secs: 22, cover: 280 },
+  { id: "R-TR09-EveryonesGotIt", code: "TR09", slug: "everyones-got-it-these-days", secs: 21, cover: 260 },
+  { id: "R-X05-TwoWomen", code: "X05", slug: "two-women-in-a-jungle", secs: 25, cover: 300 },
+  { id: "R-Y01-SuperpowerSettled", code: "Y01", slug: "the-superpower-argument-settled", secs: 22, cover: 250 },
+  { id: "R-Y02-IfThen", code: "Y02", slug: "if-then-beats-try-harder", secs: 20, cover: 240 },
+  { id: "R-Y03-OtherEndOfNight", code: "Y03", slug: "fix-the-other-end-of-the-night", secs: 22, cover: 250 },
+  { id: "R-Y04-TwoAppointments", code: "Y04", slug: "two-appointments-about-sleep", secs: 21, cover: 260 },
+  { id: "R-Y05-GetCBT", code: "Y05", slug: "how-to-actually-get-cbt", secs: 19, cover: 300 },
+  { id: "R-Y06-TwentyMinutes", code: "Y06", slug: "twenty-minutes-buys-you-thirty", secs: 20, cover: 250 },
+  { id: "R-Y07-Prosthetic", code: "Y07", slug: "a-prosthetic-not-a-party-trick", secs: 23, cover: 300 },
+  { id: "R-Y08-PointOfPerformance", code: "Y08", slug: "at-the-point-of-performance", secs: 21, cover: 290 },
+  { id: "R-Y11-ManageIt", code: "Y11", slug: "manage-it-dont-harvest-it", secs: 24, cover: 340 },
+  { id: "R-Y12-TwoDayTest", code: "Y12", slug: "run-the-two-day-test", secs: 21, cover: 270 },
+  { id: "R-Y13-BodyDoubling", code: "Y13", slug: "what-we-dont-know-about-body-doubling", secs: 22, cover: 300 },
+  { id: "R-Y14-CheckTheFacts", code: "Y14", slug: "check-the-facts-in-writing", secs: 23, cover: 300 },
+  { id: "R-Z05-WorseAtTheWork", code: "Z05", slug: "it-made-them-worse-at-the-work", secs: 21, cover: 270 },
+  { id: "R-PT01-SmartJustCouldnt", code: "PT01", slug: "i-was-smart-i-just-couldnt-focus", secs: 20, cover: 150 },
+  { id: "R-PT02-OutOfHand", code: "PT02", slug: "seven-psychologists-no-assessment", secs: 20, cover: 150 },
+  { id: "R-PT03-TheFuel", code: "PT03", slug: "the-fuel-of-my-existence", secs: 20, cover: 150 },
+  { id: "R-PT04-MyEntireLife", code: "PT04", slug: "my-entire-life", secs: 23, cover: 150 },
+  { id: "R-PT05-Misunderstood", code: "PT05", slug: "misunderstood-and-misdiagnosed", secs: 23, cover: 150 },
+  { id: "R-PT06-TwentyDays", code: "PT06", slug: "twenty-days-and-no-alarm", secs: 23, cover: 150 },
+  { id: "R-PT07-TheTeachers", code: "PT07", slug: "unintentionally", secs: 23, cover: 150 },
+];
+
+const name = (it, kind) =>
+  kind === "film"
+    ? `ADHDme_${it.code}_${it.slug}_${it.secs}s_9x16.mp4`
+    : `ADHDme_${it.code}_${SERIES[it.code.slice(0, 2)] ?? SERIES[it.code[0]]}_${it.slug}_${it.secs}s_9x16.mp4`;
+
+const args = process.argv.slice(2);
+const all = args.includes("--all");
+const only = args.filter((a) => !a.startsWith("--"));
+
+// Remotion defaults to one Chrome worker per core. Rendering ~100 reels back to
+// back at that rate exhausted the process table on this machine twice — every
+// shell command started failing to fork, mid-run. Cap it well under the core
+// count and leave headroom for anything else running.
+//   RENDER_CONCURRENCY=8 node scripts/publish.mjs   to override
+const CONCURRENCY = Number(process.env.RENDER_CONCURRENCY ?? 4);
+
+mkdirSync(join(DEST, "films"), { recursive: true });
+mkdirSync(join(DEST, "reels"), { recursive: true });
+mkdirSync(join(DEST, "plans"), { recursive: true });
+mkdirSync(join(DEST, "covers"), { recursive: true });
+
+// ── Is the file on disk actually current? ────────────────────────────────────
+//
+// WHY THIS EXISTS
+// The skip used to be `if (existsSync(out)) continue` with no message, and the
+// filename encodes only the duration. Two ways that shipped stale video:
+//
+//   1. A content-only fix renders to the same name, so it was skipped.
+//   2. Worse — re-timing a composition BACK to a duration it used earlier.
+//      FILM-05 went 120s -> 180s -> 150s -> 120s, and on the last pass the
+//      expected filename already existed holding the FIRST, completely
+//      different cut, which _superseded/ had handed back when the manifest
+//      asked for that name again. publish printed "nothing to do" and left a
+//      film two rewrites out of date sitting in films/ looking finished.
+//
+// A silent skip is indistinguishable from a successful render in the output.
+// So: skips are now always logged with a reason, and a skip only happens when
+// the sources really are older than the file.
+const rootSrc = readFileSync("src/Root.tsx", "utf8");
+
+/** The .tsx that exports a composition's component. */
+const sourceOf = (id) => {
+  const m = rootSrc.match(new RegExp(`id="${id}"\\s*\\n\\s*component=\\{(\\w+)\\}`));
+  if (!m) return null;
+  const im = rootSrc.match(
+    new RegExp(`import \\{[^}]*\\b${m[1]}\\b[^}]*\\} from "\\./([\\w/]+)"`),
+  );
+  return im ? `src/${im[1]}.tsx` : null;
+};
+
+const mtime = (f) => {
+  try {
+    return statSync(f).mtimeMs;
+  } catch {
+    return 0;
+  }
+};
+
+// Change any of these and every composition is affected.
+const SHARED = ["src/Root.tsx", "src/theme.ts", "src/adhd/fonts.ts"];
+
+/**
+ * Newest mtime across everything a composition plausibly depends on: its own
+ * source, the shared files above, its series' `shared/` chassis, and any JSON
+ * beside it — which is how a regenerated voiceover manifest counts as a change.
+ *
+ * Deliberately not the whole of src/: one reel edit should not invalidate 150
+ * renders. It errs toward re-rendering, which costs minutes; the other
+ * direction ships the wrong film.
+ */
+const sourceStamp = (id) => {
+  const own = sourceOf(id);
+  const files = [...SHARED];
+  if (own) {
+    files.push(own);
+    const dir = dirname(own);
+    for (const d of [dir, join(dir, "shared")]) {
+      try {
+        for (const f of readdirSync(d)) {
+          if (f.endsWith(".json") || (d.endsWith("shared") && f.endsWith(".tsx"))) {
+            files.push(join(d, f));
+          }
+        }
+      } catch {
+        /* no such directory — fine */
+      }
+    }
+  }
+  return Math.max(...files.map(mtime));
+};
+
+let made = 0;
+let skipped = 0;
+let stale = 0;
+for (const [kind, list] of [["film", FILMS], ["reel", REELS]]) {
+  for (const it of list) {
+    if (only.length && !only.includes(it.code)) continue;
+    const out = join(DEST, kind === "film" ? "films" : "reels", name(it, kind));
+    if (!all && existsSync(out)) {
+      if (sourceStamp(it.id) <= mtime(out)) {
+        skipped += 1;
+        if (only.length) console.log(`up to date  ${it.code} -> ${name(it, kind)}`);
+        continue;
+      }
+      stale += 1;
+      console.log(`STALE, re-rendering ${it.code} — its source is newer than the file`);
+    }
+    console.log(`rendering ${it.code} -> ${name(it, kind)}`);
+    execSync(
+      `npx remotion render ${it.id} "${out}" --crf=18 --concurrency=${CONCURRENCY} --log=error`,
+      { stdio: "inherit" },
+    );
+    // Static cover for the reel thumbnail, taken at the settled hook frame
+    const cover = join(DEST, "covers", name(it, kind).replace(/\.mp4$/, "_cover.png"));
+    execSync(
+      `npx remotion still ${it.id} "${cover}" --frame=${it.cover} --log=error`,
+      { stdio: "inherit" },
+    );
+    made += 1;
+  }
+}
+// Durations live in the filename, so a re-time leaves the old file behind.
+// Anything not in the current manifest is superseded.
+//
+// THIS USED TO DELETE. Do not put that back.
+//
+// The filename carries the duration — ..._18s_9x16.mp4 — so re-timing a reel
+// by a single frame changes its expected name. The old render is then "not in
+// the manifest" and the next publish run unlinked it. Reels get re-timed
+// constantly during a build, so this quietly destroyed finished mp4s that had
+// taken hours to render, including the entire first pass in the original
+// yellow palette. Renders are expensive and un-recreatable once the source has
+// moved on; a stale file costs nothing but disk.
+//
+// Superseded files now move to _superseded/ and stay there.
+const expected = new Set();
+for (const [kind, list] of [["film", FILMS], ["reel", REELS]]) {
+  for (const it of list) {
+    expected.add(name(it, kind));
+    expected.add(name(it, kind).replace(/\.mp4$/, "_cover.png"));
+  }
+}
+const ATTIC = join(DEST, "_superseded");
+mkdirSync(ATTIC, { recursive: true });
+let moved = 0;
+for (const [dir, exts] of [["films", ".mp4"], ["reels", ".mp4"], ["covers", ".png"]]) {
+  for (const f of readdirSync(join(DEST, dir))) {
+    if (f.endsWith(exts) && !expected.has(f)) {
+      renameSync(join(DEST, dir, f), join(ATTIC, f));
+      moved += 1;
+    }
+  }
+}
+if (moved) console.log(`moved ${moved} superseded file(s) -> ${ATTIC}`);
+
+execSync(`cp docs/*.md "${join(DEST, "plans")}/"`);
+// Never just "nothing to do" — say what was skipped, so a skip can never be
+// mistaken for a render again.
+if (made) {
+  console.log(
+    `\ndone: ${made} file(s)${stale ? ` (${stale} were stale)` : ""} -> ${DEST}`,
+  );
+} else {
+  console.log(
+    `\nnothing to render — ${skipped} output(s) already current -> ${DEST}` +
+      `\n(pass --all to force a re-render anyway)`,
+  );
+}
