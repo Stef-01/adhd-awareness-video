@@ -69,7 +69,7 @@ const ORDER = [
   // stable when they are reviewed; NOT in scripts/publish.mjs.
   "E04", "Z12",
   // Slate 2 — RS the evidence desk, PC on screen, TR the feed.
-  "RS02", "TR09",
+  "RS02", "TR09", "RS03", "TR12", "TR01", "PC06", "PC05",
   // Series PT — parliamentary testimony. Two-character codes: A-Z are all taken.
   "PT01", "PT02", "PT03", "PT04", "PT05", "PT06", "PT07",
 ];

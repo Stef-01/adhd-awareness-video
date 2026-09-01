@@ -170,6 +170,11 @@ import { Z04HalfOfIt } from "./reels/Z04HalfOfIt";
 import { Z10TheAgeGate } from "./reels/Z10TheAgeGate";
 import { X05TwoWomen } from "./reels/X05TwoWomen";
 import { E04TheTrial } from "./reels/E04TheTrial";
+import { RS03ScriptsNotPeople } from "./reels/RS03ScriptsNotPeople";
+import { TR12SixFold } from "./reels/TR12SixFold";
+import { TR01PopcornBrain } from "./reels/TR01PopcornBrain";
+import { PC06WhatScepticsGetRight } from "./reels/PC06WhatScepticsGetRight";
+import { PC05TheQuestionMark } from "./reels/PC05TheQuestionMark";
 import { RS02TheyMovedTheAge } from "./reels/RS02TheyMovedTheAge";
 import { TR09EveryonesGotIt } from "./reels/TR09EveryonesGotIt";
 import { Y01SuperpowerSettled } from "./reels/Y01SuperpowerSettled";
@@ -1600,6 +1605,46 @@ export const RemotionRoot: React.FC = () => {
           id="R-Z12-TheYears"
           component={Z12TheYears}
           durationInFrames={718}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS03-ScriptsNotPeople"
+          component={RS03ScriptsNotPeople}
+          durationInFrames={650}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR12-SixFold"
+          component={TR12SixFold}
+          durationInFrames={660}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR01-PopcornBrain"
+          component={TR01PopcornBrain}
+          durationInFrames={660}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC06-WhatScepticsGetRight"
+          component={PC06WhatScepticsGetRight}
+          durationInFrames={670}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC05-TheQuestionMark"
+          component={PC05TheQuestionMark}
+          durationInFrames={680}
           fps={30}
           width={1080}
           height={1920}

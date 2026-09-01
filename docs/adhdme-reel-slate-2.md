@@ -437,15 +437,20 @@ whole series defensible — we are teaching the test we want applied to us.
 
 ## Build status
 
-**Built and published (2 of 40):** RS02, TR09 — both from the Cortese
-commentary, both verified against the open-access full text on 31 August 2026.
-`publish.mjs` has the three new series codes registered.
+**Built and published (7 of 40):** RS02, RS03, TR01, TR09, TR12, PC05, PC06 —
+all of Wave 1 except TR11. `publish.mjs` has the three new series codes
+registered.
 
-**Next, and blocked on one thing:** TR11 is the highest-value perishable reel on
-the slate and it cannot be built from news coverage — see its build rule. Get the
-AADPA prescribing table first.
+**PC05 and PC06 carry ⚕** — not clinical risk, reputational. They are the pair
+that engages *The Great ADHD Myth?* and they are in the deliverable folder, but
+a second reader should see them before either is posted.
 
-**Then the rest of Wave 1:** PC05, PC06, TR12, TR01, RS03.
+**TR11 is the one thing left in Wave 1, and it is blocked by design.** It is the
+highest-value perishable reel on the slate and it cannot be built from news
+coverage — five secondary sources gave five different maps. Get the AADPA
+prescribing table, build from it that day, and put the date on screen.
+
+**Then Wave 2** — this year's science: RS01, RS04, RS05, RS14, RS13, RS12, RS10.
 
 ## Build order
 
