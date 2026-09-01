@@ -310,6 +310,28 @@ const sendCutCopy = (src) => {
 };
 
 /**
+ * Copy passed to the PatternCard device.
+ *
+ * Same blind spot as SendCut, same fix. The panel is 900 wide at x=90 with 40px
+ * of padding, so a line has 820px and starts at x=130. Keep these in step with
+ * shared/PatternCard.tsx.
+ */
+const patternCardCopy = (src) => {
+  const problems = [];
+  for (const m of src.matchAll(/<PatternCard\b([\s\S]*?)\/>/g)) {
+    const block = m[1].match(/lines=\{\[([\s\S]*?)\]\}/);
+    if (!block) continue;
+    for (const q of block[1].matchAll(/"([^"]*)"/g)) {
+      const text = cleanText(q[1]);
+      if (!text) continue;
+      const w = textWidth(text, 34, 500, 0);
+      if (w > 820) problems.push({ text, over: Math.round(w - 820) });
+    }
+  }
+  return problems;
+};
+
+/**
  * SVG text that runs off the side of the canvas.
  *
  * svgLabelFits only fires when a label sits inside a rect, so bare full-bleed
@@ -531,6 +553,14 @@ for (const dir of DIRS) {
         errors.push(
           `${where}\n    label "${p.text}" measures ~${p.w}px in a ${p.box}px shape ` +
             `at ${p.size}px — it will spill. Widen the shape or shorten the label.`,
+        );
+      }
+
+      // copy handed to the PatternCard device
+      for (const p of patternCardCopy(scene.body)) {
+        errors.push(
+          `${where}\n    PatternCard line "${p.text}" overruns the panel by ` +
+            `~${p.over}px at 34px.`,
         );
       }
 

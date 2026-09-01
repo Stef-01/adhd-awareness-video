@@ -62,6 +62,25 @@ export const T = {
   blueInk: "#23383F", // recessed detail — unlit indicators, things not yet on
   blueMist: "#8FA8B0", // the quiet tone on a blue ground (2.94)
   bluePanel: "#334E59", // raised panel (1.20)
+
+  // Green ---------------------------------------------------------------------
+  // Added 1 Sep 2026 for the pattern-card device (docs/adhdme-reel-slate-4.md).
+  // The recon's highest-sending post pairs a red "what this looks like" panel
+  // with a green "what helps" panel, and we had no green at all.
+  //
+  // Derived the same way the blues were: pulled off pure green toward sage and
+  // held to a low chroma so it sits with the bronzes instead of shouting over
+  // them. A saturated green next to ember would read as a traffic light, which
+  // is the one thing these panels must not look like — the ✗ panel is not a
+  // warning, it is a description.
+  //
+  // The two washes are only ~1.1 against stone, which is deliberate and is why
+  // PatternCard strokes them. They separate by hue, not by luminance, exactly as
+  // the panels in the recon do against white.
+  sage: "#8FA88C", // light green for the dark ground (6.78 on ink)
+  sageDeep: "#4E6650", // the green that carries text on a light ground
+  sageWash: "#DCE8D8", // the ✓ panel ground (sageDeep on it, 4.96)
+  emberWash: "#F3DFD0", // the ✗ panel ground (deep on it, 6.84)
 } as const;
 
 /**

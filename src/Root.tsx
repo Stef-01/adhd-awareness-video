@@ -202,6 +202,9 @@ import { SC24AskYourGp } from "./reels/SC24AskYourGp";
 import { SC25CheckTheRegister } from "./reels/SC25CheckTheRegister";
 import { SC26ThreeThatCostNothing } from "./reels/SC26ThreeThatCostNothing";
 import { SC27TheScriptInterstate } from "./reels/SC27TheScriptInterstate";
+import { LE01TenPm } from "./reels/LE01TenPm";
+import { CM01NotABadFriend } from "./reels/CM01NotABadFriend";
+import { AD04NinetySeconds } from "./reels/AD04NinetySeconds";
 import { RS01NatureIssue } from "./reels/RS01NatureIssue";
 import { RS04HormonalStages } from "./reels/RS04HormonalStages";
 import { RS05NotAGene } from "./reels/RS05NotAGene";
@@ -1917,6 +1920,30 @@ export const RemotionRoot: React.FC = () => {
           id="R-SC27-TheScriptInterstate"
           component={SC27TheScriptInterstate}
           durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-LE01-TenPm"
+          component={LE01TenPm}
+          durationInFrames={668}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-CM01-NotABadFriend"
+          component={CM01NotABadFriend}
+          durationInFrames={648}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-AD04-NinetySeconds"
+          component={AD04NinetySeconds}
+          durationInFrames={678}
           fps={30}
           width={1080}
           height={1920}

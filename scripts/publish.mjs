@@ -60,6 +60,10 @@ const SERIES = {
   TR: "the-feed",
   // Send cuts — 8-12s, built for DM shares. See docs/adhdme-performance-spec.md.
   SC: "send-cuts",
+  // Slate 4 — see docs/adhdme-reel-slate-4.md.
+  AD: "advocacy",
+  CM: "in-common",
+  LE: "lived-evidence",
 };
 
 const FILMS = [
@@ -274,6 +278,9 @@ const REELS = [
   { id: "R-SC25-CheckTheRegister", code: "SC25", slug: "check-the-register", secs: 12, cover: 200 },
   { id: "R-SC26-ThreeThatCostNothing", code: "SC26", slug: "three-that-cost-nothing", secs: 12, cover: 200 },
   { id: "R-SC27-TheScriptInterstate", code: "SC27", slug: "the-script-interstate", secs: 12, cover: 200 },
+  { id: "R-LE01-TenPm", code: "LE01", slug: "the-brain-that-starts-at-10pm", secs: 22, cover: 200 },
+  { id: "R-CM01-NotABadFriend", code: "CM01", slug: "you-are-not-a-bad-friend", secs: 21, cover: 200 },
+  { id: "R-AD04-NinetySeconds", code: "AD04", slug: "ninety-seconds-one-email", secs: 23, cover: 200 },
   { id: "R-RS01-NatureIssue", code: "RS01", slug: "nature-cleared-an-issue", secs: 22, cover: 290 },
   { id: "R-RS04-HormonalStages", code: "RS04", slug: "ninety-seven-and-a-half-per-cent", secs: 23, cover: 300 },
   { id: "R-RS05-NotAGene", code: "RS05", slug: "there-is-no-adhd-gene", secs: 22, cover: 290 },
