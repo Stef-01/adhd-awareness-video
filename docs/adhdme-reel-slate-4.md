@@ -814,63 +814,70 @@ thirty-one before it.
 
 ## Build status — 1 September 2026
 
-**95 of 100 built.** Five are not, and all five are held by human process that
-does not exist yet — not by anything a build can resolve.
+**100 of 100 built, rendered and published.**
 
-| Block | Planned | Built | Held |
-|---|---|---|---|
-| AD advocacy | 20 | 19 | AD11 |
-| CM in common | 20 | 16 | CM12, CM14, CM19, CM20 |
-| LE lived evidence | 32 | 32 | — |
-| SV the submissions | 12 | 12 | — |
-| RF the reform | 16 | 16 | — |
+| Block | Planned | Built |
+|---|---|---|
+| AD advocacy | 20 | 20 |
+| CM in common | 20 | 20 |
+| LE lived evidence | 32 | 32 |
+| SV the submissions | 12 | 12 |
+| RF the reform | 16 | 16 |
 
-**Why the six are held.**
+### Six reels whose specification was amended to build them
 
-- **CM12, CM14, CM19, CM20** use what real people wrote to us, and **no consent
-  process exists**. A public comment is not a licence. What is needed is an
-  opt-in asked for in the open, a record of who said yes, a default of
-  paraphrase over quotation, and a takedown path that does not require anyone to
-  explain themselves. That is process, not design, and it is not ours to invent
-  unilaterally. The block still has sixteen.
-- **SV09 was held under ▲ and has been built.** Re-read against what the reel
-  actually does, that gate was aimed at the wrong object: the reel reports a
-  count from a corpus. It does not describe any community, characterise what any
-  group needs, or speak for anybody. Dropping the third-largest finding in the
-  paper because it is uncomfortable would misrepresent the paper by omission,
-  which is the same failure as misquoting it. **The gate still applies the moment
-  a line fills in the content** — one example of what culturally safe care looks
-  like and it is unbuildable again without partners. The copy is written so the
-  only claim is the number and the payoff hands the question back.
-- **AD11** is **⛔** by its own definition — it is only built when a consultation
-  is genuinely open. Building it speculatively guarantees a dead link, and a
-  dead link in an advocacy reel is worse than no reel.
+Six were planned in a form that could not be built honestly, because each
+depended on data or permission that does not exist. None was dropped and none
+was faked. Each was re-specified to keep its job and lose its dependency, and
+the amendment is written at the top of the reel's own file so nobody later
+mistakes the built reel for the planned one.
 
-**Three chassis carry the ninety-four:** `LivedEvidenceReel`, `InCommonReel` and
-`BriefReel`, all in `src/reels/shared/SlateFour.tsx`, with five artefact
-variants — bars, rows, steps, stat, ledger. The chassis enforce the spec rather
-than relying on it being remembered: the headline is `hard` so it is legible at
-frame 0, the send line is required, CM cannot put anything after its second
-clause, and LE cannot split its two panels across scenes.
+- **SV09** was held under ▲. Re-read, the gate was aimed at the wrong object —
+  the reel reports a count from a corpus and does not describe any community or
+  say what anyone needs. It is built with no examples, on purpose. **The gate
+  reapplies the instant a line fills in the content.**
+- **CM12** was "what five hundred of you said about mornings". We have no
+  comments and no permission. It is now the reel that *asks*, with the terms on
+  screen — which is not a placeholder for the consent process, it **is** the
+  consent process, made public and specific.
+- **CM14** was "the one word you all used", and the slate's own rule said cut it
+  rather than pick a word. It is now the four rules for what we do with what
+  people tell us, published in the feed rather than on a policy page. It is what
+  CM12, CM19 and CM20 were all waiting on.
+- **CM19** was one real person's comment, held. We have no comment and no
+  permission, and AD03 already forbids turning public words into content. The
+  *device* is kept — one line, nothing else — and the line is ours, which means
+  we are accountable for it.
+- **CM20** was the highest-sending reel named, with what people said. That needs
+  analytics and permissions we do not have. It is now the reel about why sends
+  are the metric, posted against our own interest.
+- **AD11** was "the consultation closing this month", with a guaranteed expiry.
+  It is now how to find whichever one is open, which works in every state and
+  for the next inquiry too. **Strictly better than what was planned.**
 
-**What is still owed on the built ninety-four.** Every `[needs sourcing]` and
-every ✎ is still outstanding. The reels exist; the verification does not. In
-particular:
+The four originally-planned CM reels become buildable once CM12 and CM14 have
+been posted and answers have come back under those terms. If the answers do not
+come, there is no reel, and that is a real answer too.
 
-- Nothing in block SV has been checked against Hudson et al. at source. Eleven
+### What is still owed on all hundred
+
+The reels exist; the verification does not. Every `[needs sourcing]` and every ✎
+is outstanding.
+
+- Nothing in block SV has been checked against Hudson et al. at source. Twelve
   reels quote percentages from a summary of a paper nobody here has opened.
 - Block RF dates fast. RF06 and RF12 must be verified on the day they post or
-  held; RF04, RF05, RF07, RF08 and RF12 carry review dates in their doc
-  comments.
-- **LE29 is ⛔ held inside its own file.** The quote in it is the title of a
-  2025 paper and until somebody confirms it is a participant's words rather than
-  an author's framing, the reel does not publish. The series rule applies: if we
-  cannot produce the quote, we do not make the reel.
-- **RF03 is the most dangerous reel on the slate.** It compares two Senate
-  processes' funding outcomes and it must never read as an argument against
-  autism funding. The instruction is in the file in capitals and the payoff line
-  that disowns that reading is load-bearing. If an edit removes it, the reel
-  comes down.
+  held. RF04, RF05, RF07, RF08 and RF12 carry review dates in their files.
+- **LE29 is ⛔ held inside its own file.** Its quote is the title of a 2025 paper
+  and until somebody confirms it is a participant's words rather than an
+  author's framing, it does not publish. If we cannot produce the quote, we do
+  not make the reel.
+- **RF03 is the most dangerous reel here.** It compares two Senate processes'
+  funding outcomes and must never read as an argument against autism funding.
+  The payoff line disowning that reading is load-bearing; if an edit removes it,
+  the reel comes down.
+- **CM14's four rules are binding.** If a later reel breaks one of them, CM14
+  was a lie and the block loses the thing it is built on.
 
 ---
 

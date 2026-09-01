@@ -294,6 +294,11 @@ import { SV06SixtyEightPerCent } from "./reels/SV06SixtyEightPerCent";
 import { SV07TheSupportStops } from "./reels/SV07TheSupportStops";
 import { SV08NineteenPerCentWork } from "./reels/SV08NineteenPerCentWork";
 import { SV09FortyThreePerCent } from "./reels/SV09FortyThreePerCent";
+import { CM12TellUsAboutMornings } from "./reels/CM12TellUsAboutMornings";
+import { CM14WhatWeDoWithIt } from "./reels/CM14WhatWeDoWithIt";
+import { CM19TheThingUnsaid } from "./reels/CM19TheThingUnsaid";
+import { CM20WhyWeCountSends } from "./reels/CM20WhyWeCountSends";
+import { AD11FindTheOpenOne } from "./reels/AD11FindTheOpenOne";
 import { SV10FortyPerCentNdis } from "./reels/SV10FortyPerCentNdis";
 import { SV11EighteenPerCentSchool } from "./reels/SV11EighteenPerCentSchool";
 import { SV12WhatTheyCouldNotSay } from "./reels/SV12WhatTheyCouldNotSay";
@@ -2748,6 +2753,46 @@ export const RemotionRoot: React.FC = () => {
           id="R-SV09-FortyThreePerCent"
           component={SV09FortyThreePerCent}
           durationInFrames={728}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-CM12-TellUsAboutMornings"
+          component={CM12TellUsAboutMornings}
+          durationInFrames={728}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-CM14-WhatWeDoWithIt"
+          component={CM14WhatWeDoWithIt}
+          durationInFrames={728}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-CM19-TheThingUnsaid"
+          component={CM19TheThingUnsaid}
+          durationInFrames={728}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-CM20-WhyWeCountSends"
+          component={CM20WhyWeCountSends}
+          durationInFrames={668}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-AD11-FindTheOpenOne"
+          component={AD11FindTheOpenOne}
+          durationInFrames={668}
           fps={30}
           width={1080}
           height={1920}
