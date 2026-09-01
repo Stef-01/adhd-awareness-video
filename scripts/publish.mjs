@@ -250,6 +250,8 @@ const REELS = [
   { id: "R-SC01-EveryonesGotIt", code: "SC01", slug: "everyones-got-it-these-days", secs: 12, cover: 200 },
   { id: "R-SC02-TheyMovedTheAge", code: "SC02", slug: "youd-have-known-as-a-kid", secs: 12, cover: 200 },
   { id: "R-SC03-NotDetoxing", code: "SC03", slug: "dopamine-detox-response", secs: 12, cover: 200 },
+  { id: "R-SC04-ScriptsNotPeople", code: "SC04", slug: "scripts-are-not-people-response", secs: 12, cover: 200 },
+  { id: "R-SC05-BothSides", code: "SC05", slug: "overdiagnosed-response", secs: 12, cover: 200 },
   { id: "R-RS01-NatureIssue", code: "RS01", slug: "nature-cleared-an-issue", secs: 22, cover: 290 },
   { id: "R-RS04-HormonalStages", code: "RS04", slug: "ninety-seven-and-a-half-per-cent", secs: 23, cover: 300 },
   { id: "R-RS05-NotAGene", code: "RS05", slug: "there-is-no-adhd-gene", secs: 22, cover: 290 },
@@ -398,6 +400,13 @@ const sourceStamp = (id) => {
 let made = 0;
 let skipped = 0;
 let stale = 0;
+const failed = [];
+
+// Remotion's default 30s component-init timeout is not enough on a loaded
+// machine — the fonts have to come down before the first frame can be seeked,
+// and a batch of thirty reels starves itself. TR11 died on exactly this after
+// twenty-nine of its neighbours had rendered fine.
+const TIMEOUT = Number(process.env.RENDER_TIMEOUT ?? 180000);
 for (const [kind, list] of [["film", FILMS], ["reel", REELS]]) {
   for (const it of list) {
     if (only.length && !only.includes(it.code)) continue;
@@ -412,17 +421,27 @@ for (const [kind, list] of [["film", FILMS], ["reel", REELS]]) {
       console.log(`STALE, re-rendering ${it.code} — its source is newer than the file`);
     }
     console.log(`rendering ${it.code} -> ${name(it, kind)}`);
-    execSync(
-      `npx remotion render ${it.id} "${out}" --crf=18 --concurrency=${CONCURRENCY} --log=error`,
-      { stdio: "inherit" },
-    );
-    // Static cover for the reel thumbnail, taken at the settled hook frame
-    const cover = join(DEST, "covers", name(it, kind).replace(/\.mp4$/, "_cover.png"));
-    execSync(
-      `npx remotion still ${it.id} "${cover}" --frame=${it.cover} --log=error`,
-      { stdio: "inherit" },
-    );
-    made += 1;
+    // One bad render must not strand the rest of the batch. This used to throw
+    // straight out of the loop, so a single timeout on reel four left the other
+    // twenty-six unrendered and the run looked like it had finished.
+    try {
+      execSync(
+        `npx remotion render ${it.id} "${out}" --crf=18 --concurrency=${CONCURRENCY}` +
+          ` --timeout=${TIMEOUT} --log=error`,
+        { stdio: "inherit" },
+      );
+      // Static cover for the reel thumbnail, taken at the settled hook frame
+      const cover = join(DEST, "covers", name(it, kind).replace(/\.mp4$/, "_cover.png"));
+      execSync(
+        `npx remotion still ${it.id} "${cover}" --frame=${it.cover}` +
+          ` --timeout=${TIMEOUT} --log=error`,
+        { stdio: "inherit" },
+      );
+      made += 1;
+    } catch {
+      failed.push(it.code);
+      console.log(`FAILED ${it.code} — continuing. Re-run with: --all ${it.code}`);
+    }
   }
 }
 // Durations live in the filename, so a re-time leaves the old file behind.
@@ -471,4 +490,15 @@ if (made) {
     `\nnothing to render — ${skipped} output(s) already current -> ${DEST}` +
       `\n(pass --all to force a re-render anyway)`,
   );
+}
+
+// A failure has to be louder than the success line above it and has to change
+// the exit code, or a half-finished batch reads as a finished one.
+if (failed.length) {
+  console.error(
+    `\n${failed.length} FAILED and were left as they were on disk:` +
+      `\n  ${failed.join(" ")}` +
+      `\n\nre-run just those with:\n  node scripts/publish.mjs --all ${failed.join(" ")}`,
+  );
+  process.exit(1);
 }

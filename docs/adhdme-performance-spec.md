@@ -156,15 +156,32 @@ other forty accounts do not. The fix is structural, not cosmetic.
 
 ## Part four · The retrofit, in cost order
 
-1. **Add the send line to the 20 best-performing existing reels.** One string
-   each, no re-animation. Cheapest reach we will ever buy.
-2. **Shorten the end card from 190 to ~110 frames, library-wide.** One constant.
-   Recovers ~2.5 seconds of average watch time on 219 assets.
-3. **Cut 12s send versions of the 15 most quotable reels.** Reuses existing
-   artefacts and copy; no new design. This is where the new tier comes from.
-4. **Hard-hook the top 30** — `Beat` legible at frame 0.
+1. ~~**Add the send line to the 20 best-performing existing reels.**~~ **Done,
+   1 Sep 2026.** One string each, no re-animation. The recipient is matched to
+   each reel's own argument rather than a generic "share this" — A04 goes to
+   whoever says you need an earlier night, K01 goes to your partner, S05 goes to
+   both people arguing. D07 and K02 were left alone: both already say it inside
+   their existing copy, and twice reads as nagging.
+2. **Shorten the end card from 190 to ~110 frames, library-wide.** *Deliberately
+   not done, and this is the reasoning so it does not get re-litigated.* It is
+   one constant, but it is also ~220 reel files, 220 durations in `Root.tsx`,
+   220 `secs` in `publish.mjs` and a full re-render of the deliverable folder.
+   And the gain is not clearly a gain: a shorter reel earns *less* total watch
+   time even when completion rate goes up, and watch time is the number one
+   signal. Revisit only with real completion data showing viewers leaving during
+   the end card.
+3. **Cut 12s send versions of the 15 most quotable reels.** *3 of 15.* SC01
+   (everyone's got it), SC02 (you'd have known as a kid), SC03 (dopamine detox).
+   Twelve to go — see Block C, which is the source list.
+4. ~~**Hard-hook the top 30** — `Beat` legible at frame 0.~~ **Done, 1 Sep
+   2026.** Eligibility was checked rather than assumed: rule S2 still requires
+   motion before frame 20, so only reels whose *artefact* animates at frame
+   10–18 independently of the copy qualified. 57 candidates, 30 chosen — all of
+   TR, all of RS, five of PC, plus Y01, X05, Z09, Z11. E04 excluded; it stays
+   out of the pipeline pending clinician review.
 5. **Rebuild the five worst openings.** Y02 and TR03 first; both hold too long
-   before anything happens.
+   before anything happens. *Not started.* Note TR03 is now hard-hooked, which
+   fixes the frame-0 half of its problem but not the pacing.
 
 ---
 
@@ -364,11 +381,34 @@ multiplies by 1/0.7, so a 360-frame composition runs 0–514 in the space the
 timing constants live in. Every constant in a reel is in *reel* frames; every
 `durationInFrames` is in *composition* frames. They differ by 43%.
 
-**And a gap in our own tooling:** `layout-audit.mjs` did not catch the headline
-running off the right edge, because it measures text against a containing shape
-and these are bare `<text>` elements with no card behind them. The send-cut tier
-uses full-bleed type by design, so the audit needs a canvas-bounds check for
-unparented text before this tier scales.
+**And a gap in our own tooling — since closed.** `layout-audit.mjs` did not
+catch the headline running off the right edge, because it measured text against
+a containing shape and these are bare `<text>` elements with no card behind
+them. Fixing that on 1 Sep 2026 turned up four more holes in the same script:
+
+- `scenesOf()` anchored on `/^const \w+: React.FC/`, so anything declared
+  `export const` was skipped **entirely** — 57 files, including every Series PT
+  reel, every film scene, and SC01 itself. Those files were never reported as
+  clean; they were never looked at.
+- collisions were tested on the vertical axis only, so side-by-side columns
+  (the films use them) read as overlaps.
+- blocks with an explicit `width` were wrapped at an assumed gutter instead.
+- and the width model priced Inter Medium as Regular, leaving every weight-500
+  sub, note and citation line about 5% narrow. That is how SC03's source line
+  ran off the frame with the audit reporting clean.
+
+The last one was fixed by measurement, not guesswork: fifteen strings measured
+off real stills with Pillow — ink extent, first lit pixel to last — against the
+model's prediction. Weight 500 came back narrow every time. Weights 700 and 800
+were left alone because their error turned out to be content-dependent (0.949 to
+1.062 depending on digits vs caps vs lowercase), and widening them made the
+audit over-wrap headlines that render fine.
+
+All five checks are now tested by breaking a real file and confirming they fire.
+
+**One process note.** Do not run `npx prettier` on this repo. `.prettierrc` sets
+no `printWidth`, so it defaults to 80 while the code is written to about 100,
+and a single run produced ~900 lines of pure churn across six files.
 
 ## The one thing to measure
 
