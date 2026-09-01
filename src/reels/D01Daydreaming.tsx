@@ -31,7 +31,12 @@ const Somewhere: React.FC = () => {
     <AbsoluteFill name="Somewhere else" style={{ backgroundColor: "#191A17" }}>
       <svg
         viewBox="0 0 1080 1920"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+        }}
       >
         <g opacity={recede}>
           {[150, 392, 900].map((x, i) => {
@@ -133,7 +138,12 @@ const TheGate: React.FC = () => {
     <AbsoluteFill name="The gate" style={{ backgroundColor: "#E9D6B4" }}>
       <svg
         viewBox="0 0 1080 1920"
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+        }}
       >
         {/* The gate: a doorway marked "referred" */}
         <rect x={742} y={1160} width={22} height={430} rx={11} fill="#191A17" />
@@ -336,7 +346,11 @@ export const D01Daydreaming: React.FC = () => (
         timing={linearTiming({ durationInFrames: 6 })}
       />
       <TransitionSeries.Sequence durationInFrames={191} name="End card">
-        <ReelEnd code="D01" line="It was never nothing." />
+        <ReelEnd
+          code="D01"
+          line="It was never nothing."
+          send="Send this to whoever called her a daydreamer."
+        />
       </TransitionSeries.Sequence>
     </TransitionSeries>
   </AbsoluteFill>

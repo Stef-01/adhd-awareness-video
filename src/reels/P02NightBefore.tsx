@@ -151,6 +151,7 @@ export const P02NightBefore: React.FC = () => (
           code="P02"
           line="Eleven empty boxes and one that would not fit."
           signature="That is a mechanism, not a study-skills problem."
+          send="Send this to the parent who says she should start earlier."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

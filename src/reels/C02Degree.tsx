@@ -228,6 +228,7 @@ export const C02Degree: React.FC = () => (
           code="C02"
           line="Getting there is not evidence you were fine."
           signature="It is evidence of what it cost. That is the part an assessment asks about."
+          send="Send this to whoever says the degree proves you were fine."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

@@ -314,6 +314,7 @@ export const H05PraisedThenPunished: React.FC = () => (
           code="H05"
           line="Being good in a crisis is not the same as being well."
           signature="The crash is data. It is worth saying out loud."
+          send="Send this to the person who only sees you in a crisis."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

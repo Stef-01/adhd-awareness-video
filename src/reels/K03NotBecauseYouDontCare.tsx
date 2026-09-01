@@ -357,6 +357,7 @@ export const K03NotBecauseYouDontCare: React.FC = () => (
           code="K03"
           line="Forgetting is a mechanism. Loving them is not in question."
           signature="Both of you deserve to know which is which."
+          send="Send this to the person who thinks you do not care."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

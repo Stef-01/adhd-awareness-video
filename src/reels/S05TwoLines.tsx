@@ -162,6 +162,7 @@ export const S05TwoLines: React.FC = () => (
           code="S05"
           line="Over-diagnosis and under-diagnosis are happening at once, in different groups."
           signature="That is a harder message than either side wants."
+          send="Send this to both people arguing about it."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

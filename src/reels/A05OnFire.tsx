@@ -321,6 +321,7 @@ export const A05OnFire: React.FC = () => (
           code="A05"
           line="Urgency is not a work ethic."
           signature="It is the only ignition you were ever given."
+          send="Send this to the manager who says you thrive under pressure."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

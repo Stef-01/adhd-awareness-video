@@ -313,6 +313,7 @@ export const J06ThreeAmReplay: React.FC = () => (
           code="J06"
           line="The replay is a symptom, not a verdict."
           signature="Worth raising with someone who knows what to do with it."
+          send="Send this to whoever says you overthink it."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

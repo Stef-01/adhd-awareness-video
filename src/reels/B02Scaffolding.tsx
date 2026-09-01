@@ -355,6 +355,7 @@ export const B02Scaffolding: React.FC = () => (
           code="B02"
           line="Late diagnosis is not late onset."
           signature="You were holding it up the whole time."
+          send="Send this to the parent who says you grew out of it."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

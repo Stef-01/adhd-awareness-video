@@ -346,6 +346,7 @@ export const D06WrittenWatchingBoys: React.FC = () => (
           code="D06"
           line="It was never a neutral list."
           signature="It just looked like one."
+          send="Send this to the woman who was told she was fine."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

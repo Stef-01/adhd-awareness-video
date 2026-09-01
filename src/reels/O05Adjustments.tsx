@@ -157,6 +157,7 @@ export const O05Adjustments: React.FC = () => (
           code="O05"
           line="Reasonable adjustments are a legal concept, not a favour."
           signature="Four of those cost nothing. Somebody still has to ask."
+          send="Send this to your manager before the next review."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

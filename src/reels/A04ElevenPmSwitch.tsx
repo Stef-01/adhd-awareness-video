@@ -268,6 +268,7 @@ export const A04ElevenPmSwitch: React.FC = () => (
           code="A04"
           line="A delayed engine is a pattern, not a character flaw."
           signature="If your best hour is the one you cannot afford, that is worth saying out loud."
+          send="Send this to whoever says you just need an earlier night."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

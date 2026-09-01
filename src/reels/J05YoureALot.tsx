@@ -263,6 +263,7 @@ export const J05YoureALot: React.FC = () => (
           code="J05"
           line="Being easier to be around is not the same as being well."
           signature="You were never too much. You were unsupported."
+          send="Send this to whoever said you were too much."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

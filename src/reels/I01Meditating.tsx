@@ -189,6 +189,7 @@ export const I01Meditating: React.FC = () => (
           code="I01"
           line="The number got edited. You did not need fixing."
           signature="Twenty minutes of sitting still is the hardest possible place to begin."
+          send="Send this to whoever suggested meditating."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>

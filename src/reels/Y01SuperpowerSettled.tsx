@@ -172,6 +172,7 @@ export const Y01SuperpowerSettled: React.FC = () => (
           code="Y01"
           line="You cannot switch hyperfocus on for the tax return."
           signature="If you could, it would be a superpower. The conditions are the part you can actually build."
+          send="Send this to whoever called it a superpower."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>
