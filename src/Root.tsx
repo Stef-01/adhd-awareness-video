@@ -187,6 +187,13 @@ import { SC09OlderThanTheIndustry } from "./reels/SC09OlderThanTheIndustry";
 import { SC10NotAWesternThing } from "./reels/SC10NotAWesternThing";
 import { SC11YouCannotAimIt } from "./reels/SC11YouCannotAimIt";
 import { SC12NobodyMeasuredThat } from "./reels/SC12NobodyMeasuredThat";
+import { SC13NotTwentyPerCent } from "./reels/SC13NotTwentyPerCent";
+import { SC14AScreenerNotATest } from "./reels/SC14AScreenerNotATest";
+import { SC15TheFreeQuiz } from "./reels/SC15TheFreeQuiz";
+import { SC16AdhdFriendly } from "./reels/SC16AdhdFriendly";
+import { SC17RelatableNotAccurate } from "./reels/SC17RelatableNotAccurate";
+import { SC18TheMorningRoutine } from "./reels/SC18TheMorningRoutine";
+import { SC19SayItPlainly } from "./reels/SC19SayItPlainly";
 import { RS01NatureIssue } from "./reels/RS01NatureIssue";
 import { RS04HormonalStages } from "./reels/RS04HormonalStages";
 import { RS05NotAGene } from "./reels/RS05NotAGene";
@@ -1781,6 +1788,62 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="R-SC12-NobodyMeasuredThat"
           component={SC12NobodyMeasuredThat}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC13-NotTwentyPerCent"
+          component={SC13NotTwentyPerCent}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC14-AScreenerNotATest"
+          component={SC14AScreenerNotATest}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC15-TheFreeQuiz"
+          component={SC15TheFreeQuiz}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC16-AdhdFriendly"
+          component={SC16AdhdFriendly}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC17-RelatableNotAccurate"
+          component={SC17RelatableNotAccurate}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC18-TheMorningRoutine"
+          component={SC18TheMorningRoutine}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC19-SayItPlainly"
+          component={SC19SayItPlainly}
           durationInFrames={360}
           fps={30}
           width={1080}
