@@ -64,6 +64,8 @@ const SERIES = {
   AD: "advocacy",
   CM: "in-common",
   LE: "lived-evidence",
+  SV: "the-submissions",
+  RF: "the-reform",
 };
 
 const FILMS = [
@@ -429,7 +431,32 @@ const REELS = [
 const name = (it, kind) =>
   kind === "film"
     ? `ADHDme_${it.code}_${it.slug}_${it.secs}s_9x16.mp4`
-    : `ADHDme_${it.code}_${SERIES[it.code.slice(0, 2)] ?? SERIES[it.code[0]]}_${it.slug}_${it.secs}s_9x16.mp4`;
+    : `ADHDme_${it.code}_${seriesOf(it.code)}_${it.slug}_${it.secs}s_9x16.mp4`;
+
+// ── Resolving a code to its folder name ──────────────────────────────────────
+//
+// This used to be `SERIES[code.slice(0,2)] ?? SERIES[code[0]]`, and the fallback
+// is the bug: a two-character code with no entry silently resolves to its first
+// letter and produces a wrong answer that looks completely right. SV01 filed
+// itself under "the-science" (from S) and every RF reel filed itself under
+// "formats" (from R). Twenty-seven files, all plausible, all wrong, and nothing
+// anywhere said so.
+//
+// A code shaped like two letters then digits now REQUIRES a two-character
+// entry. Adding a series without adding its line here is a crash, not a
+// mis-file.
+const seriesOf = (code) => {
+  const two = /^[A-Z]{2}\d/.test(code);
+  const name = two ? SERIES[code.slice(0, 2)] : SERIES[code[0]];
+  if (!name) {
+    throw new Error(
+      `No SERIES entry for "${two ? code.slice(0, 2) : code[0]}" (code ${code}). ` +
+        `Add it to the SERIES map in scripts/publish.mjs — do not let it fall ` +
+        `back to a single letter, which is how SV and RF were filed wrongly.`,
+    );
+  }
+  return name;
+};
 
 const args = process.argv.slice(2);
 const all = args.includes("--all");
