@@ -25,7 +25,7 @@ export const SC21OneQuestion: React.FC = () => (
     mark="none"
     counter="Ask your MP one thing."
     turn={["It fits in an email.", "It takes two minutes."]}
-    send="Send this to your electorate group chat."
+    send="Send this to whoever asks what to do."
     source="Works whoever holds the seat · adhdme.au"
     artefact={
       <SendCard y={880} height={400} at={14}>

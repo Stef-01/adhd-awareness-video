@@ -168,7 +168,7 @@ export const P03BackToStudy: React.FC = () => (
       <TransitionSeries.Sequence durationInFrames={190} name="End card">
         <ReelEnd
           code="P03"
-          line="Late diagnosis is not late onset."
+          line="Study got harder because the structure went."
           signature="The scaffolding came down. You did not change."
         />
       </TransitionSeries.Sequence>

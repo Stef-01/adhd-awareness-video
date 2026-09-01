@@ -28,7 +28,7 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc && node scripts/contrast-audit.mjs",
-    "verify": "eslint src && tsc && node scripts/contrast-audit.mjs && node scripts/layout-audit.mjs",
+    "verify": "eslint src && tsc && node scripts/contrast-audit.mjs && node scripts/layout-audit.mjs && node scripts/copy-audit.mjs",
     "check": "node scripts/check-reel.mjs",
     "publish": "node scripts/publish.mjs",
     "render": "bash scripts/render-all.sh"

@@ -32,6 +32,6 @@ export const CM02NotABadPartner: React.FC = () => (
     second="Your love did not."
     endLine="They were not last. There was nothing left."
     endSignature="K01 covers the same house from the other side, if that is the one you need."
-    send="Send this to your partner."
+    send="Send this to whoever waits up."
   />
 );

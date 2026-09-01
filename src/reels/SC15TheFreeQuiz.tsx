@@ -26,7 +26,7 @@ export const SC15TheFreeQuiz: React.FC = () => (
     markWidths={[430, 300]}
     counter="Free is not independent."
     turn={["Ask where the last", "button goes."]}
-    send="Send this to whoever just took one."
+    send="Send this to whoever shared the quiz."
     source="If the result has one destination, it is a funnel · adhdme.au"
     artefact={
       <SendCard y={880} height={430}>

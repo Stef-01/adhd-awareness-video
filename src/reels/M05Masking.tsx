@@ -167,7 +167,7 @@ export const M05Masking: React.FC = () => (
       <TransitionSeries.Sequence durationInFrames={105} name="Same as 2e"><SameAsTwiceE /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />
       <TransitionSeries.Sequence durationInFrames={174} name="End card">
-        <ReelEnd code="M05" line="Assessed for one? Ask about the other." />
+        <ReelEnd code="M05" line="Masking is why the second one gets missed." />
       </TransitionSeries.Sequence>
     </TransitionSeries>
   </AbsoluteFill>

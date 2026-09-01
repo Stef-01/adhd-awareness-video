@@ -28,7 +28,7 @@ export const SC10NotAWesternThing: React.FC = () => (
     markWidths={[620, 430]}
     counter="Found wherever it is sought."
     turn={["Same condition.", "Very different odds of being found."]}
-    send="Send this under the post."
+    send="Send this under the thread."
     source="Broadly similar prevalence across studied regions · adhdme.au"
     artefact={
       <SendCard y={880} height={400}>

@@ -276,8 +276,8 @@ export const S14EmptyShelf: React.FC = () => (
       <TransitionSeries.Sequence durationInFrames={191} name="End card">
         <ReelEnd
           code="S14"
-          line="Absence of research is not absence of the thing."
-          signature="Say it to anyone who tells you the evidence is not there."
+          line="The shelf is empty. The question is not."
+          signature="Four thousand books on one shelf. Nothing on the other."
         />
       </TransitionSeries.Sequence>
     </TransitionSeries>
