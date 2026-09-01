@@ -194,6 +194,14 @@ import { SC16AdhdFriendly } from "./reels/SC16AdhdFriendly";
 import { SC17RelatableNotAccurate } from "./reels/SC17RelatableNotAccurate";
 import { SC18TheMorningRoutine } from "./reels/SC18TheMorningRoutine";
 import { SC19SayItPlainly } from "./reels/SC19SayItPlainly";
+import { SC20CountTheAds } from "./reels/SC20CountTheAds";
+import { SC21OneQuestion } from "./reels/SC21OneQuestion";
+import { SC22NotAimedAtYou } from "./reels/SC22NotAimedAtYou";
+import { SC23NovemberFirst } from "./reels/SC23NovemberFirst";
+import { SC24AskYourGp } from "./reels/SC24AskYourGp";
+import { SC25CheckTheRegister } from "./reels/SC25CheckTheRegister";
+import { SC26ThreeThatCostNothing } from "./reels/SC26ThreeThatCostNothing";
+import { SC27TheScriptInterstate } from "./reels/SC27TheScriptInterstate";
 import { RS01NatureIssue } from "./reels/RS01NatureIssue";
 import { RS04HormonalStages } from "./reels/RS04HormonalStages";
 import { RS05NotAGene } from "./reels/RS05NotAGene";
@@ -1844,6 +1852,70 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="R-SC19-SayItPlainly"
           component={SC19SayItPlainly}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC20-CountTheAds"
+          component={SC20CountTheAds}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC21-OneQuestion"
+          component={SC21OneQuestion}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC22-NotAimedAtYou"
+          component={SC22NotAimedAtYou}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC23-NovemberFirst"
+          component={SC23NovemberFirst}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC24-AskYourGp"
+          component={SC24AskYourGp}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC25-CheckTheRegister"
+          component={SC25CheckTheRegister}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC26-ThreeThatCostNothing"
+          component={SC26ThreeThatCostNothing}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC27-TheScriptInterstate"
+          component={SC27TheScriptInterstate}
           durationInFrames={360}
           fps={30}
           width={1080}
