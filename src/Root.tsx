@@ -297,6 +297,8 @@ import { SV09FortyThreePerCent } from "./reels/SV09FortyThreePerCent";
 import { CM12TellUsAboutMornings } from "./reels/CM12TellUsAboutMornings";
 import { CM14WhatWeDoWithIt } from "./reels/CM14WhatWeDoWithIt";
 import { CM19TheThingUnsaid } from "./reels/CM19TheThingUnsaid";
+import { CX01SleepPatterns, CX01_SLIDES } from "./carousels/CX01SleepPatterns";
+import { CX24TheSubmissions, CX24_SLIDES } from "./carousels/CX24TheSubmissions";
 import { CM20WhyWeCountSends } from "./reels/CM20WhyWeCountSends";
 import { AD11FindTheOpenOne } from "./reels/AD11FindTheOpenOne";
 import { SV10FortyPerCentNdis } from "./reels/SV10FortyPerCentNdis";
@@ -2780,6 +2782,24 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1920}
+        />
+        {/* Native carousels. One frame is one slide, 4:5, rendered as stills —
+            see src/carousels/shared/CarouselDeck.tsx. */}
+        <Composition
+          id="CX01-SleepPatterns"
+          component={CX01SleepPatterns}
+          durationInFrames={CX01_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX24-TheSubmissions"
+          component={CX24TheSubmissions}
+          durationInFrames={CX24_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
         />
         <Composition
           id="R-CM20-WhyWeCountSends"
