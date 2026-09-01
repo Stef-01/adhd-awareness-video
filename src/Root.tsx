@@ -298,6 +298,28 @@ import { CM12TellUsAboutMornings } from "./reels/CM12TellUsAboutMornings";
 import { CM14WhatWeDoWithIt } from "./reels/CM14WhatWeDoWithIt";
 import { CM19TheThingUnsaid } from "./reels/CM19TheThingUnsaid";
 import { CX01SleepPatterns, CX01_SLIDES } from "./carousels/CX01SleepPatterns";
+import { CX02ExecutiveFunction, CX02_SLIDES } from "./carousels/CX02ExecutiveFunction";
+import { CX03TheMorning, CX03_SLIDES } from "./carousels/CX03TheMorning";
+import { CX04NobodyCallsASymptom, CX04_SLIDES } from "./carousels/CX04NobodyCallsASymptom";
+import { CX05InternalHyperactivity, CX05_SLIDES } from "./carousels/CX05InternalHyperactivity";
+import { CX06WhatTheDayCosts, CX06_SLIDES } from "./carousels/CX06WhatTheDayCosts";
+import { CX07EmotionalDysregulation, CX07_SLIDES } from "./carousels/CX07EmotionalDysregulation";
+import { CX08OnlyAtWork, CX08_SLIDES } from "./carousels/CX08OnlyAtWork";
+import { CX09NeverAssessed, CX09_SLIDES } from "./carousels/CX09NeverAssessed";
+import { CX10CalledBehaviour, CX10_SLIDES } from "./carousels/CX10CalledBehaviour";
+import { CX11TheEvening, CX11_SLIDES } from "./carousels/CX11TheEvening";
+import { CX12DoesYoursLookLikeThis, CX12_SLIDES } from "./carousels/CX12DoesYoursLookLikeThis";
+import { CX13InsideAnAssessment, CX13_SLIDES } from "./carousels/CX13InsideAnAssessment";
+import { CX14TheGpAppointment, CX14_SLIDES } from "./carousels/CX14TheGpAppointment";
+import { CX15WhatMedicareCovers, CX15_SLIDES } from "./carousels/CX15WhatMedicareCovers";
+import { CX16TheSchoolMeeting, CX16_SLIDES } from "./carousels/CX16TheSchoolMeeting";
+import { CX17FirstSixMonths, CX17_SLIDES } from "./carousels/CX17FirstSixMonths";
+import { CX18AskingForAdjustments, CX18_SLIDES } from "./carousels/CX18AskingForAdjustments";
+import { CX19ReadingAHeadline, CX19_SLIDES } from "./carousels/CX19ReadingAHeadline";
+import { CX20WhenThePharmacySaysNo, CX20_SLIDES } from "./carousels/CX20WhenThePharmacySaysNo";
+import { CX21WritingToYourMp, CX21_SLIDES } from "./carousels/CX21WritingToYourMp";
+import { CX22MakingASubmission, CX22_SLIDES } from "./carousels/CX22MakingASubmission";
+import { CX23TenClaims, CX23_SLIDES } from "./carousels/CX23TenClaims";
 import { CX24TheSubmissions, CX24_SLIDES } from "./carousels/CX24TheSubmissions";
 import { CM20WhyWeCountSends } from "./reels/CM20WhyWeCountSends";
 import { AD11FindTheOpenOne } from "./reels/AD11FindTheOpenOne";
@@ -2783,12 +2805,188 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
-        {/* Native carousels. One frame is one slide, 4:5, rendered as stills —
-            see src/carousels/shared/CarouselDeck.tsx. */}
+        {/* Native carousels. One frame is one slide, 4:5, rendered as stills.
+            See src/carousels/shared/CarouselDeck.tsx. */}
         <Composition
           id="CX01-SleepPatterns"
           component={CX01SleepPatterns}
           durationInFrames={CX01_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX02-ExecutiveFunction"
+          component={CX02ExecutiveFunction}
+          durationInFrames={CX02_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX03-TheMorning"
+          component={CX03TheMorning}
+          durationInFrames={CX03_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX04-NobodyCallsASymptom"
+          component={CX04NobodyCallsASymptom}
+          durationInFrames={CX04_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX05-InternalHyperactivity"
+          component={CX05InternalHyperactivity}
+          durationInFrames={CX05_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX06-WhatTheDayCosts"
+          component={CX06WhatTheDayCosts}
+          durationInFrames={CX06_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX07-EmotionalDysregulation"
+          component={CX07EmotionalDysregulation}
+          durationInFrames={CX07_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX08-OnlyAtWork"
+          component={CX08OnlyAtWork}
+          durationInFrames={CX08_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX09-NeverAssessed"
+          component={CX09NeverAssessed}
+          durationInFrames={CX09_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX10-CalledBehaviour"
+          component={CX10CalledBehaviour}
+          durationInFrames={CX10_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX11-TheEvening"
+          component={CX11TheEvening}
+          durationInFrames={CX11_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX12-DoesYoursLookLikeThis"
+          component={CX12DoesYoursLookLikeThis}
+          durationInFrames={CX12_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX13-InsideAnAssessment"
+          component={CX13InsideAnAssessment}
+          durationInFrames={CX13_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX14-TheGpAppointment"
+          component={CX14TheGpAppointment}
+          durationInFrames={CX14_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX15-WhatMedicareCovers"
+          component={CX15WhatMedicareCovers}
+          durationInFrames={CX15_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX16-TheSchoolMeeting"
+          component={CX16TheSchoolMeeting}
+          durationInFrames={CX16_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX17-FirstSixMonths"
+          component={CX17FirstSixMonths}
+          durationInFrames={CX17_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX18-AskingForAdjustments"
+          component={CX18AskingForAdjustments}
+          durationInFrames={CX18_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX19-ReadingAHeadline"
+          component={CX19ReadingAHeadline}
+          durationInFrames={CX19_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX20-WhenThePharmacySaysNo"
+          component={CX20WhenThePharmacySaysNo}
+          durationInFrames={CX20_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX21-WritingToYourMp"
+          component={CX21WritingToYourMp}
+          durationInFrames={CX21_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX22-MakingASubmission"
+          component={CX22MakingASubmission}
+          durationInFrames={CX22_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX23-TenClaims"
+          component={CX23TenClaims}
+          durationInFrames={CX23_SLIDES}
           fps={1}
           width={1080}
           height={1350}

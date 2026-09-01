@@ -59,11 +59,32 @@ const lines = (text, size, weight, width) => {
 const runsOver = (text, size, weight, width) =>
   Math.round(text.length * size * (weight >= 700 ? 0.5 : 0.48)) - width;
 
+/**
+ * The running head runs into the page number.
+ *
+ * Found by rendering CX23 and looking at it: "TEN CLAIMS ABOUT ADHD, AND WHAT
+ * THE EVIDENCE SAYS" collided with "03 / 11" in the top-right corner. The head
+ * is set in caps at 24px with 3px of tracking, and caps in Inter Bold run about
+ * 0.65em — roughly 18.6px a character once tracking is added. The page number
+ * needs about 90px and the gap needs 40, which leaves 782px, so anything past
+ * about 42 characters lands on top of it.
+ */
+const HEAD_MAX = 42;
+
 const problems = [];
 
 for (const file of readdirSync(DIR).filter((f) => f.endsWith(".tsx"))) {
   const src = readFileSync(join(DIR, file), "utf8");
   const code = file.slice(0, 4);
+
+  // Running head against the page number.
+  const head = src.match(/running=\{?"((?:[^"\\]|\\.)*)"/)?.[1];
+  if (head && head.length > HEAD_MAX) {
+    problems.push(
+      `${code} ${file}\n    running head is ${head.length} chars (max ${HEAD_MAX}) and will ` +
+        `collide with the page number: "${head}"`,
+    );
+  }
 
   // Panel lines: looks / helps.
   for (const key of ["looks", "helps"]) {
