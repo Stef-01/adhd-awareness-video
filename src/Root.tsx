@@ -175,6 +175,35 @@ import { TR12SixFold } from "./reels/TR12SixFold";
 import { TR01PopcornBrain } from "./reels/TR01PopcornBrain";
 import { PC06WhatScepticsGetRight } from "./reels/PC06WhatScepticsGetRight";
 import { PC05TheQuestionMark } from "./reels/PC05TheQuestionMark";
+import { RS01NatureIssue } from "./reels/RS01NatureIssue";
+import { RS04HormonalStages } from "./reels/RS04HormonalStages";
+import { RS05NotAGene } from "./reels/RS05NotAGene";
+import { RS10WhatTheWatchSaw } from "./reels/RS10WhatTheWatchSaw";
+import { RS12CognitiveAndMotor } from "./reels/RS12CognitiveAndMotor";
+import { RS13TwoThings } from "./reels/RS13TwoThings";
+import { RS14WhichNumber } from "./reels/RS14WhichNumber";
+import { PC01TheDoctor } from "./reels/PC01TheDoctor";
+import { PC02CastingReckoning } from "./reels/PC02CastingReckoning";
+import { PC09NotEinstein } from "./reels/PC09NotEinstein";
+import { PC12TheAccount } from "./reels/PC12TheAccount";
+import { TR02Paralysis } from "./reels/TR02Paralysis";
+import { TR03DopamineMenu } from "./reels/TR03DopamineMenu";
+import { TR04BedRotting } from "./reels/TR04BedRotting";
+import { TR05DopamineDetox } from "./reels/TR05DopamineDetox";
+import { TR08Neurospicy } from "./reels/TR08Neurospicy";
+import { TR10TheScreenshot } from "./reels/TR10TheScreenshot";
+import { TR14ThreeChecks } from "./reels/TR14ThreeChecks";
+import { RS06TwoNetworks } from "./reels/RS06TwoNetworks";
+import { RS07ThreeTypes } from "./reels/RS07ThreeTypes";
+import { RS09TheOverlap } from "./reels/RS09TheOverlap";
+import { RS11TheOutcome } from "./reels/RS11TheOutcome";
+import { PC04FiveYears } from "./reels/PC04FiveYears";
+import { PC08TheExemption } from "./reels/PC08TheExemption";
+import { PC11TheBookshelf } from "./reels/PC11TheBookshelf";
+import { TR06WhoPays } from "./reels/TR06WhoPays";
+import { TR07SelfDiagnosis } from "./reels/TR07SelfDiagnosis";
+import { TR11TheMapChanged } from "./reels/TR11TheMapChanged";
+import { TR13TheAlgorithm } from "./reels/TR13TheAlgorithm";
 import { RS02TheyMovedTheAge } from "./reels/RS02TheyMovedTheAge";
 import { TR09EveryonesGotIt } from "./reels/TR09EveryonesGotIt";
 import { Y01SuperpowerSettled } from "./reels/Y01SuperpowerSettled";
@@ -1645,6 +1674,238 @@ export const RemotionRoot: React.FC = () => {
           id="R-PC05-TheQuestionMark"
           component={PC05TheQuestionMark}
           durationInFrames={680}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS01-NatureIssue"
+          component={RS01NatureIssue}
+          durationInFrames={658}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS04-HormonalStages"
+          component={RS04HormonalStages}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS05-NotAGene"
+          component={RS05NotAGene}
+          durationInFrames={658}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS10-WhatTheWatchSaw"
+          component={RS10WhatTheWatchSaw}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS12-CognitiveAndMotor"
+          component={RS12CognitiveAndMotor}
+          durationInFrames={668}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS13-TwoThings"
+          component={RS13TwoThings}
+          durationInFrames={668}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS14-WhichNumber"
+          component={RS14WhichNumber}
+          durationInFrames={718}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC01-TheDoctor"
+          component={PC01TheDoctor}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC02-CastingReckoning"
+          component={PC02CastingReckoning}
+          durationInFrames={658}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC09-NotEinstein"
+          component={PC09NotEinstein}
+          durationInFrames={668}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC12-TheAccount"
+          component={PC12TheAccount}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR02-Paralysis"
+          component={TR02Paralysis}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR03-DopamineMenu"
+          component={TR03DopamineMenu}
+          durationInFrames={688}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR04-BedRotting"
+          component={TR04BedRotting}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR05-DopamineDetox"
+          component={TR05DopamineDetox}
+          durationInFrames={658}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR08-Neurospicy"
+          component={TR08Neurospicy}
+          durationInFrames={688}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR10-TheScreenshot"
+          component={TR10TheScreenshot}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR14-ThreeChecks"
+          component={TR14ThreeChecks}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS06-TwoNetworks"
+          component={RS06TwoNetworks}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS07-ThreeTypes"
+          component={RS07ThreeTypes}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS09-TheOverlap"
+          component={RS09TheOverlap}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-RS11-TheOutcome"
+          component={RS11TheOutcome}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC04-FiveYears"
+          component={PC04FiveYears}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC08-TheExemption"
+          component={PC08TheExemption}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-PC11-TheBookshelf"
+          component={PC11TheBookshelf}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR06-WhoPays"
+          component={TR06WhoPays}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR07-SelfDiagnosis"
+          component={TR07SelfDiagnosis}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR11-TheMapChanged"
+          component={TR11TheMapChanged}
+          durationInFrames={678}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-TR13-TheAlgorithm"
+          component={TR13TheAlgorithm}
+          durationInFrames={678}
           fps={30}
           width={1080}
           height={1920}

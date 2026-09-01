@@ -435,22 +435,37 @@ whole series defensible — we are teaching the test we want applied to us.
 
 ---
 
-## Build status
+## Build status — 31 August 2026
 
-**Built and published (7 of 40):** RS02, RS03, TR01, TR09, TR12, PC05, PC06 —
-all of Wave 1 except TR11. `publish.mjs` has the three new series codes
-registered.
+**36 of 40 built and published.** All of RS, all of TR, and 9 of 12 PC.
 
-**PC05 and PC06 carry ⚕** — not clinical risk, reputational. They are the pair
-that engages *The Great ADHD Myth?* and they are in the deliverable folder, but
-a second reader should see them before either is posted.
+**Four are deferred, and all four for the same reason: we could not produce the
+source.** The series rule is that if we cannot produce the quote or the figure,
+we do not make the reel.
 
-**TR11 is the one thing left in Wave 1, and it is blocked by design.** It is the
-highest-value perishable reel on the slate and it cannot be built from news
-coverage — five secondary sources gave five different maps. Get the AADPA
-prescribing table, build from it that day, and put the date on screen.
+| Reel | What is missing |
+|---|---|
+| **PC03** · Death Valley | Gwyneth Keyworth's verbatim quote. The BBC piece of 5 July 2026 exists; the only thing indexing her words is an SEO farm. Needs someone to read the BBC article. |
+| **PC07** · Four Corners | What the 22 May 2026 episode actually concluded. Briefing it from a promo clip is not acceptable. |
+| **PC10** · The comedians | Named specials, with dates and verbatim quotes. |
+| **RS08** · The evidence map | The primary publication and the tool's URL. ScienceDaily, 10 February 2026, is a press release, not a source. |
 
-**Then Wave 2** — this year's science: RS01, RS04, RS05, RS14, RS13, RS12, RS10.
+**Two carry a reputational sign-off flag** — PC05 and PC06, the pair that
+engages *The Great ADHD Myth?*. **Four carry ⚕** — RS04, RS09, PC08, and TR04.
+All six are in the deliverable folder and none should be posted without a second
+reader.
+
+**Three reels changed shape rather than being deferred**, because the honest
+version was available even though the briefed version was not:
+
+- **RS07** describes the *pattern* subtype-from-scan claims follow, and
+  explicitly does not describe the March 2026 study, which we have not read.
+- **PC04** gives three things that happened in one year and then says plainly
+  that three is not a trend and nobody has audited it.
+- **TR11** is about the map being unmaintainable rather than about the map. Its
+  hard facts are AADPA's own — eight jurisdictions, some not honouring
+  interstate scripts, Queensland from 1 December 2025, and the peak body's table
+  reading "Updated: February 2026" six months on.
 
 ## Build order
 
