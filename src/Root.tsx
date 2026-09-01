@@ -181,6 +181,12 @@ import { SC03NotDetoxing } from "./reels/SC03NotDetoxing";
 import { SC04ScriptsNotPeople } from "./reels/SC04ScriptsNotPeople";
 import { SC05BothSides } from "./reels/SC05BothSides";
 import { SC06NoAdhdGene } from "./reels/SC06NoAdhdGene";
+import { SC07JustTryHarder } from "./reels/SC07JustTryHarder";
+import { SC08JustALabel } from "./reels/SC08JustALabel";
+import { SC09OlderThanTheIndustry } from "./reels/SC09OlderThanTheIndustry";
+import { SC10NotAWesternThing } from "./reels/SC10NotAWesternThing";
+import { SC11YouCannotAimIt } from "./reels/SC11YouCannotAimIt";
+import { SC12NobodyMeasuredThat } from "./reels/SC12NobodyMeasuredThat";
 import { RS01NatureIssue } from "./reels/RS01NatureIssue";
 import { RS04HormonalStages } from "./reels/RS04HormonalStages";
 import { RS05NotAGene } from "./reels/RS05NotAGene";
@@ -1727,6 +1733,54 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="R-SC06-NoAdhdGene"
           component={SC06NoAdhdGene}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC07-JustTryHarder"
+          component={SC07JustTryHarder}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC08-JustALabel"
+          component={SC08JustALabel}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC09-OlderThanTheIndustry"
+          component={SC09OlderThanTheIndustry}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC10-NotAWesternThing"
+          component={SC10NotAWesternThing}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC11-YouCannotAimIt"
+          component={SC11YouCannotAimIt}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SC12-NobodyMeasuredThat"
+          component={SC12NobodyMeasuredThat}
           durationInFrames={360}
           fps={30}
           width={1080}

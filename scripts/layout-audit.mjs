@@ -269,6 +269,47 @@ const copyStacks = (body) => {
 const ARTEFACT_TOP = 1020;
 
 /**
+ * Copy passed to the SendCut chassis.
+ *
+ * Series SC moved its strings out of <text> and into props, which made the
+ * entire tier invisible to every other check in this file — the same class of
+ * hole as the `export const` one, arriving by a different route. These are the
+ * chassis's fixed sizes; keep them in step with shared/SendCut.tsx.
+ */
+const SEND_CUT_SIZES = { claim: 86, counter: 72, turn: 58, send: 46, source: 27 };
+
+const sendCutCopy = (src) => {
+  const problems = [];
+  for (const m of src.matchAll(/<SendCut\b([\s\S]*?)\/>/g)) {
+    const tag = m[1];
+    const claimSize = Number(tag.match(/claimSize=\{(\d+)\}/)?.[1] ?? SEND_CUT_SIZES.claim);
+    const lines = [];
+    const arr = (name) => {
+      const block = tag.match(new RegExp(name + "=\\{\\[([\\s\\S]*?)\\]\\}"));
+      if (!block) return [];
+      return [...block[1].matchAll(/"([^"]*)"/g)].map((x) => x[1]);
+    };
+    const one = (name) => tag.match(new RegExp(name + '="([^"]*)"'))?.[1];
+    for (const t of arr("claim")) lines.push([t, claimSize, 800, -3]);
+    for (const t of arr("turn")) lines.push([t, SEND_CUT_SIZES.turn, 800, -2]);
+    for (const k of ["counter", "send", "source"]) {
+      const t = one(k);
+      if (t) lines.push([t, SEND_CUT_SIZES[k], k === "counter" ? 800 : k === "send" ? 700 : 500, k === "counter" ? -3 : 0]);
+    }
+    for (const [text, size, weight, tracking] of lines) {
+      const clean = cleanText(text);
+      if (!clean) continue;
+      const w = textWidth(clean, size, weight, tracking);
+      // Every line in the chassis starts at x=90.
+      if (90 + w > CANVAS_W) {
+        problems.push({ text: clean, over: Math.round(90 + w - CANVAS_W), size });
+      }
+    }
+  }
+  return problems;
+};
+
+/**
  * SVG text that runs off the side of the canvas.
  *
  * svgLabelFits only fires when a label sits inside a rect, so bare full-bleed
@@ -490,6 +531,14 @@ for (const dir of DIRS) {
         errors.push(
           `${where}\n    label "${p.text}" measures ~${p.w}px in a ${p.box}px shape ` +
             `at ${p.size}px — it will spill. Widen the shape or shorten the label.`,
+        );
+      }
+
+      // copy handed to the SendCut chassis, which draws it out of reach
+      for (const p of sendCutCopy(scene.body)) {
+        errors.push(
+          `${where}\n    SendCut copy "${p.text}" runs ~${p.over}px past the right ` +
+            `margin at ${p.size}px.`,
         );
       }
 
