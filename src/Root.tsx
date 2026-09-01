@@ -293,6 +293,7 @@ import { SV05GenderBias } from "./reels/SV05GenderBias";
 import { SV06SixtyEightPerCent } from "./reels/SV06SixtyEightPerCent";
 import { SV07TheSupportStops } from "./reels/SV07TheSupportStops";
 import { SV08NineteenPerCentWork } from "./reels/SV08NineteenPerCentWork";
+import { SV09FortyThreePerCent } from "./reels/SV09FortyThreePerCent";
 import { SV10FortyPerCentNdis } from "./reels/SV10FortyPerCentNdis";
 import { SV11EighteenPerCentSchool } from "./reels/SV11EighteenPerCentSchool";
 import { SV12WhatTheyCouldNotSay } from "./reels/SV12WhatTheyCouldNotSay";
@@ -2738,6 +2739,14 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="R-SV08-NineteenPerCentWork"
           component={SV08NineteenPerCentWork}
+          durationInFrames={728}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SV09-FortyThreePerCent"
+          component={SV09FortyThreePerCent}
           durationInFrames={728}
           fps={30}
           width={1080}

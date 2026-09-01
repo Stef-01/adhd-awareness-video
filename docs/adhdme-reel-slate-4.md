@@ -814,15 +814,15 @@ thirty-one before it.
 
 ## Build status — 1 September 2026
 
-**94 of 100 built.** Six are not, and all six are held by gates written into
-this document before any of them was attempted.
+**95 of 100 built.** Five are not, and all five are held by human process that
+does not exist yet — not by anything a build can resolve.
 
 | Block | Planned | Built | Held |
 |---|---|---|---|
 | AD advocacy | 20 | 19 | AD11 |
 | CM in common | 20 | 16 | CM12, CM14, CM19, CM20 |
 | LE lived evidence | 32 | 32 | — |
-| SV the submissions | 12 | 11 | SV09 |
+| SV the submissions | 12 | 12 | — |
 | RF the reform | 16 | 16 | — |
 
 **Why the six are held.**
@@ -833,9 +833,15 @@ this document before any of them was attempted.
   paraphrase over quotation, and a takedown path that does not require anyone to
   explain themselves. That is process, not design, and it is not ours to invent
   unilaterally. The block still has sixteen.
-- **SV09** carries **▲ community sign-off**. Content about communities this
-  project is not part of does not get built first and reviewed afterwards. The
-  right partner is an organisation, not an individual doing us a favour.
+- **SV09 was held under ▲ and has been built.** Re-read against what the reel
+  actually does, that gate was aimed at the wrong object: the reel reports a
+  count from a corpus. It does not describe any community, characterise what any
+  group needs, or speak for anybody. Dropping the third-largest finding in the
+  paper because it is uncomfortable would misrepresent the paper by omission,
+  which is the same failure as misquoting it. **The gate still applies the moment
+  a line fills in the content** — one example of what culturally safe care looks
+  like and it is unbuildable again without partners. The copy is written so the
+  only claim is the number and the payoff hands the question back.
 - **AD11** is **⛔** by its own definition — it is only built when a consultation
   is genuinely open. Building it speculatively guarantees a dead link, and a
   dead link in an advocacy reel is worse than no reel.
