@@ -310,6 +310,98 @@ const sendCutCopy = (src) => {
 };
 
 /**
+ * Copy passed to the slate-4 chassis.
+ *
+ * Fourth time in two days that copy moved into props and went invisible to this
+ * script — SendCut, PatternCard, and now three more shapes at once. Ninety-seven
+ * reels were about to be generated through these, so the checks were written
+ * before the reels were.
+ *
+ * Widths are the drawable span for each field, taken from shared/SlateFour.tsx.
+ * Keep them in step with it.
+ */
+const SLATE4 = {
+  // LivedEvidenceReel — panel is 900 at x=90 with 40px padding
+  looks: { size: 34, weight: 500, track: 0, w: 820 },
+  helps: { size: 34, weight: 500, track: 0, w: 820 },
+  // InCommonReel rows
+  cmLabel: { size: 46, weight: 800, track: -2, w: 810 },
+  cmNote: { size: 32, weight: 500, track: 0, w: 810 },
+  // BriefReel artefacts
+  barLabel: { size: 30, weight: 500, track: 0, w: 810 },
+  rowLabel: { size: 38, weight: 700, track: 0, w: 810 },
+  rowNote: { size: 26, weight: 500, track: 0, w: 810 },
+  step: { size: 36, weight: 500, track: 0, w: 764 },
+  statCaption: { size: 34, weight: 500, track: 0, w: 810 },
+  note: { size: 28, weight: 500, track: 0, w: 810 },
+  ledgerItem: { size: 30, weight: 500, track: 0, w: 358 },
+};
+
+const slateFourCopy = (src) => {
+  const problems = [];
+  const check = (text, spec, where) => {
+    const clean = cleanText(text);
+    if (!clean) return;
+    const w = textWidth(clean, spec.size, spec.weight, spec.track);
+    if (w > spec.w) {
+      problems.push({ text: clean, over: Math.round(w - spec.w), where, size: spec.size });
+    }
+  };
+  const strings = (block) => [...block.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+  const arrayProp = (tag, name) => {
+    const m = tag.match(new RegExp(name + "=\\{\\[([\\s\\S]*?)\\]\\}"));
+    return m ? m[1] : null;
+  };
+
+  for (const m of src.matchAll(/<LivedEvidenceReel\b([\s\S]*?)\n\s*\/>/g)) {
+    for (const key of ["looks", "helps"]) {
+      const block = arrayProp(m[1], key);
+      if (block) for (const t of strings(block)) check(t, SLATE4[key], key);
+    }
+  }
+
+  for (const m of src.matchAll(/<InCommonReel\b([\s\S]*?)\n\s*\/>/g)) {
+    const block = arrayProp(m[1], "rows");
+    if (!block) continue;
+    for (const row of block.matchAll(/label:\s*"((?:[^"\\]|\\.)*)",\s*note:\s*"((?:[^"\\]|\\.)*)"/g)) {
+      check(row[1], SLATE4.cmLabel, "row label");
+      check(row[2], SLATE4.cmNote, "row note");
+    }
+  }
+
+  for (const m of src.matchAll(/<BriefReel\b([\s\S]*?)\n\s*\/>/g)) {
+    const art = m[1].match(/art=\{\{([\s\S]*?)\}\}\s*\n/);
+    if (!art) continue;
+    const body = art[1];
+    const kind = body.match(/kind:\s*"(\w+)"/)?.[1];
+    if (kind === "bars") {
+      for (const b of body.matchAll(/label:\s*"((?:[^"\\]|\\.)*)",\s*pct:\s*(\d+)/g)) {
+        check(`${b[1]} · ${b[2]}%`, SLATE4.barLabel, "bar label");
+      }
+    } else if (kind === "rows") {
+      for (const r of body.matchAll(/label:\s*"((?:[^"\\]|\\.)*)",\s*note:\s*"((?:[^"\\]|\\.)*)"/g)) {
+        check(r[1], SLATE4.rowLabel, "row label");
+        check(r[2], SLATE4.rowNote, "row note");
+      }
+    } else if (kind === "steps") {
+      const block = arrayProp(body, "items");
+      if (block) for (const t of strings(block)) check(t, SLATE4.step, "step");
+    } else if (kind === "stat") {
+      const cap = body.match(/caption:\s*"((?:[^"\\]|\\.)*)"/);
+      if (cap) check(cap[1], SLATE4.statCaption, "stat caption");
+    } else if (kind === "ledger") {
+      for (const key of ["leftItems", "rightItems"]) {
+        const block = arrayProp(body, key);
+        if (block) for (const t of strings(block)) check(t, SLATE4.ledgerItem, key);
+      }
+    }
+    const note = body.match(/note:\s*"((?:[^"\\]|\\.)*)"/);
+    if (note) check(note[1], SLATE4.note, "note");
+  }
+  return problems;
+};
+
+/**
  * Copy passed to the PatternCard device.
  *
  * Same blind spot as SendCut, same fix. The panel is 900 wide at x=90 with 40px
@@ -553,6 +645,14 @@ for (const dir of DIRS) {
         errors.push(
           `${where}\n    label "${p.text}" measures ~${p.w}px in a ${p.box}px shape ` +
             `at ${p.size}px — it will spill. Widen the shape or shorten the label.`,
+        );
+      }
+
+      // copy handed to the slate-4 chassis
+      for (const p of slateFourCopy(scene.body)) {
+        errors.push(
+          `${where}\n    slate-4 ${p.where} "${p.text}" overruns by ~${p.over}px ` +
+            `at ${p.size}px.`,
         );
       }
 
