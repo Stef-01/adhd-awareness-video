@@ -321,6 +321,32 @@ import { CX21WritingToYourMp, CX21_SLIDES } from "./carousels/CX21WritingToYourM
 import { CX22MakingASubmission, CX22_SLIDES } from "./carousels/CX22MakingASubmission";
 import { CX23TenClaims, CX23_SLIDES } from "./carousels/CX23TenClaims";
 import { CX24TheSubmissions, CX24_SLIDES } from "./carousels/CX24TheSubmissions";
+import { CX25NumbersThatGetSwapped, CX25_SLIDES } from "./carousels/CX25NumbersThatGetSwapped";
+import { CX26StateByState, CX26_SLIDES } from "./carousels/CX26StateByState";
+import { CX27WhatTheGuidelineSays, CX27_SLIDES } from "./carousels/CX27WhatTheGuidelineSays";
+import { CX28SixMyths, CX28_SLIDES } from "./carousels/CX28SixMyths";
+import { CX29WhatWeDoNotKnow, CX29_SLIDES } from "./carousels/CX29WhatWeDoNotKnow";
+import { CX30TheCostItemised, CX30_SLIDES } from "./carousels/CX30TheCostItemised";
+import { CX31Comorbidity, CX31_SLIDES } from "./carousels/CX31Comorbidity";
+import { CX32WhereEvidenceIsThin, CX32_SLIDES } from "./carousels/CX32WhereEvidenceIsThin";
+import { CX33SchoolReport, CX33_SLIDES } from "./carousels/CX33SchoolReport";
+import { CX34ReferralLetter, CX34_SLIDES } from "./carousels/CX34ReferralLetter";
+import { CX35ScreenerTakenApart, CX35_SLIDES } from "./carousels/CX35ScreenerTakenApart";
+import { CX36SupplementLabel, CX36_SLIDES } from "./carousels/CX36SupplementLabel";
+import { CX37JobAdDecoded, CX37_SLIDES } from "./carousels/CX37JobAdDecoded";
+import { CX38AdjustmentPlan, CX38_SLIDES } from "./carousels/CX38AdjustmentPlan";
+import { CX39FourToMidnight, CX39_SLIDES } from "./carousels/CX39FourToMidnight";
+import { CX40ThePrescription, CX40_SLIDES } from "./carousels/CX40ThePrescription";
+import { CX41DayInTheLife, CX41_SLIDES } from "./carousels/CX41DayInTheLife";
+import { CX42OnePaper, CX42_SLIDES } from "./carousels/CX42OnePaper";
+import { CX43EverythingWeGotWrong, CX43_SLIDES } from "./carousels/CX43EverythingWeGotWrong";
+import { CX44WhatADirectoryCannot, CX44_SLIDES } from "./carousels/CX44WhatADirectoryCannot";
+import { CX45WhoProfits, CX45_SLIDES } from "./carousels/CX45WhoProfits";
+import { CX46FourRules, CX46_SLIDES } from "./carousels/CX46FourRules";
+import { CX47WhyWeCountSends, CX47_SLIDES } from "./carousels/CX47WhyWeCountSends";
+import { CX48WhatTheReformDoesNotFix, CX48_SLIDES } from "./carousels/CX48WhatTheReformDoesNotFix";
+import { CX49RelatableNotAccurate, CX49_SLIDES } from "./carousels/CX49RelatableNotAccurate";
+import { CX50BeforeYouSendAList, CX50_SLIDES } from "./carousels/CX50BeforeYouSendAList";
 import { CM20WhyWeCountSends } from "./reels/CM20WhyWeCountSends";
 import { AD11FindTheOpenOne } from "./reels/AD11FindTheOpenOne";
 import { SV10FortyPerCentNdis } from "./reels/SV10FortyPerCentNdis";
@@ -2995,6 +3021,214 @@ export const RemotionRoot: React.FC = () => {
           id="CX24-TheSubmissions"
           component={CX24TheSubmissions}
           durationInFrames={CX24_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX25-NumbersThatGetSwapped"
+          component={CX25NumbersThatGetSwapped}
+          durationInFrames={CX25_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX26-StateByState"
+          component={CX26StateByState}
+          durationInFrames={CX26_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX27-WhatTheGuidelineSays"
+          component={CX27WhatTheGuidelineSays}
+          durationInFrames={CX27_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX28-SixMyths"
+          component={CX28SixMyths}
+          durationInFrames={CX28_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX29-WhatWeDoNotKnow"
+          component={CX29WhatWeDoNotKnow}
+          durationInFrames={CX29_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX30-TheCostItemised"
+          component={CX30TheCostItemised}
+          durationInFrames={CX30_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX31-Comorbidity"
+          component={CX31Comorbidity}
+          durationInFrames={CX31_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX32-WhereEvidenceIsThin"
+          component={CX32WhereEvidenceIsThin}
+          durationInFrames={CX32_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX33-SchoolReport"
+          component={CX33SchoolReport}
+          durationInFrames={CX33_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX34-ReferralLetter"
+          component={CX34ReferralLetter}
+          durationInFrames={CX34_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX35-ScreenerTakenApart"
+          component={CX35ScreenerTakenApart}
+          durationInFrames={CX35_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX36-SupplementLabel"
+          component={CX36SupplementLabel}
+          durationInFrames={CX36_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX37-JobAdDecoded"
+          component={CX37JobAdDecoded}
+          durationInFrames={CX37_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX38-AdjustmentPlan"
+          component={CX38AdjustmentPlan}
+          durationInFrames={CX38_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX39-FourToMidnight"
+          component={CX39FourToMidnight}
+          durationInFrames={CX39_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX40-ThePrescription"
+          component={CX40ThePrescription}
+          durationInFrames={CX40_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX41-DayInTheLife"
+          component={CX41DayInTheLife}
+          durationInFrames={CX41_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX42-OnePaper"
+          component={CX42OnePaper}
+          durationInFrames={CX42_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX43-EverythingWeGotWrong"
+          component={CX43EverythingWeGotWrong}
+          durationInFrames={CX43_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX44-WhatADirectoryCannot"
+          component={CX44WhatADirectoryCannot}
+          durationInFrames={CX44_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX45-WhoProfits"
+          component={CX45WhoProfits}
+          durationInFrames={CX45_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX46-FourRules"
+          component={CX46FourRules}
+          durationInFrames={CX46_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX47-WhyWeCountSends"
+          component={CX47WhyWeCountSends}
+          durationInFrames={CX47_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX48-WhatTheReformDoesNotFix"
+          component={CX48WhatTheReformDoesNotFix}
+          durationInFrames={CX48_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX49-RelatableNotAccurate"
+          component={CX49RelatableNotAccurate}
+          durationInFrames={CX49_SLIDES}
+          fps={1}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="CX50-BeforeYouSendAList"
+          component={CX50BeforeYouSendAList}
+          durationInFrames={CX50_SLIDES}
           fps={1}
           width={1080}
           height={1350}

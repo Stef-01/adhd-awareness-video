@@ -55,9 +55,16 @@ const lines = (text, size, weight, width) => {
   return out;
 };
 
-/** A single panel line does not wrap in the chassis — it overflows. */
+/**
+ * A single panel line does not wrap in the chassis — it overflows.
+ *
+ * The source is measured, so an escaped quote arrives here as two characters
+ * and is rendered as one. Unescape first, or a line with two quotes in it is
+ * reported ~13px longer than it draws.
+ */
+const unescape = (t) => t.replace(/\\(["\\])/g, "$1");
 const runsOver = (text, size, weight, width) =>
-  Math.round(text.length * size * (weight >= 700 ? 0.5 : 0.48)) - width;
+  Math.round(unescape(text).length * size * (weight >= 700 ? 0.5 : 0.48)) - width;
 
 /**
  * The running head runs into the page number.
