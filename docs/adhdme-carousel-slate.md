@@ -106,9 +106,9 @@ and their own output folder, and `carousel.mjs` already writes to
 `<DEST>/carousels/`. A native carousel is a Remotion composition whose frames
 are the slides; the render path is `remotion still` per slide, not `render`.
 
-**Nothing in this slate is built yet.** `carousel.mjs` handles exports; native
-carousels need a `CarouselDeck` chassis and a layout-audit profile at the larger
-minimum sizes rule C10 requires. Both are prerequisites, not part of the fifty.
+**All fifty are built.** `src/carousels/`, rendered by
+`scripts/carousel-decks.mjs` into `<DEST>/carousels-native/`. See the build
+status at the end of this document.
 
 ---
 
@@ -358,6 +358,64 @@ directly criticises the format it is published in**, this slate included.
 The closer. What a list can do, what it cannot, what to say when you send one,
 and what to do if the person says yes, that is me. **The only post here aimed at
 the sender rather than the person.**
+
+---
+
+## Build status — 1 September 2026
+
+**All 50 built, rendered and on disk.** 432 slides in
+`<DEST>/carousels-native/`, one folder per deck, numbered in swipe order.
+
+All four prerequisites below were built first, and each of them earned itself:
+
+| Prerequisite | Status | What it caught |
+|---|---|---|
+| `CarouselDeck` chassis | done | — |
+| Layout-audit carousel profile (C10) | `scripts/carousel-audit.mjs`, in `npm run verify` | panel overruns, list overruns, vertical overflow, running-head collisions |
+| Carousel manifest, separate from reels | done — decks are read out of `Root.tsx`, never `publish.mjs` | — |
+| Export-versus-native decision | **exports for the archive, natives for the feed** | two output folders, deliberately |
+
+### Four bugs, and how each was found
+
+The interesting part of this build is that the model and the pixels caught
+different things, and neither alone would have been enough.
+
+1. **A panel line touching its box edge.** Found by rendering CX01 and looking
+   at it. Now a check.
+2. **The running head landing on the page number.** CX23's head ran straight
+   into `03 / 11`. Caps at 24px with 3px tracking run about 18.6px a character;
+   the page number needs 90px and the gap needs 40, so anything past 42
+   characters overlaps. Six decks were over. Now a check, and the generator
+   refuses to write a deck with a head that will not fit.
+3. **The audit counting backslash escapes as characters**, reporting a line
+   ~13px longer than it drew. Fixed by unescaping before measuring.
+4. **`instruction` and `source` never wrapped at all.** Found by the pixel
+   audit — 12 of 432 slides had ink in the outer 20px — and confirmed by opening
+   one: CX24's last slide read *"Send this to whoever books the awareness bud"*.
+   Both were raw `<text>` elements while everything else went through the
+   wrapping helper.
+
+That fourth one is the shape to remember: **a measurement that was never taken,
+because the element bypassed the thing that does the measuring.** All three
+prop-invisibility bugs in the reel library were the same shape.
+
+### What is still owed
+
+Every `[needs sourcing]` and every ✎ is outstanding, and several decks carry
+hard build gates that a render does not discharge:
+
+- **CX09** does not post until a woman with a late diagnosis has read every
+  slide. Not a reviewer in general — somebody who lived it.
+- **CX20** needs a pharmacist's review before build, not before posting.
+- **CX26** only exists if every jurisdiction can be verified in the same week.
+  If one cannot, the deck does not go out.
+- **CX42** is built around reading one paper properly and does not exist until
+  somebody has read it at source. The obvious candidate is Hudson et al. 2026,
+  which CX24 and twelve SV reels already depend on.
+- **CX31** does not ship without clinical sign-off on every figure and framing.
+- **CX43** publishes a live debt on its own slide: twelve reels currently quote
+  percentages from a paper nobody here has opened. That is on the page
+  deliberately, so it is harder to forget than a note in a document.
 
 ---
 
