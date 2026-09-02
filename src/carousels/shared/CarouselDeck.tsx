@@ -69,18 +69,50 @@ export type Slide =
   | { kind: "claim"; claim: string; verdict: string; body: string; source: string }
   | { kind: "close"; first: string; second: string; instruction: string };
 
-/** Crude but honest wrap. Sizes here are large, so the estimate has room. */
+/**
+ * Wrap by measured width, not by counting characters.
+ *
+ * This used to be `floor(width / (size * 0.48))` characters per line, and the
+ * average was fine — panel text measures 0.487 against real renders. The
+ * average is not the problem. A line of forty-seven ordinary lowercase
+ * characters fits; forty-seven characters of "86% of respondents were female.
+ * 80% had ADHD themselves. 45% were from New South Wales" does not, because
+ * digits, per-cent signs and capitals are all far wider than the mean.
+ *
+ * CX24's slide nine had a body line reaching x=1079 on a 1080px canvas — right
+ * off the edge — while the character count said it was comfortably inside.
+ *
+ * The advance table is the one from scripts/layout-audit.mjs, calibrated there
+ * against fifteen strings measured off real renders with Pillow. Keep the two
+ * in step: scripts/carousel-audit.mjs mirrors this function, and if the three
+ * ever disagree the audit is measuring a layout that does not exist.
+ */
+const NARROW = new Set("iljtfrI().,;:'\"!|[]{}");
+const WIDE = new Set("mwMW@%");
+const CAPS = new Set("ABCDEFGHJKLNOPQRSTUVXYZ0123456789");
+
+const advance = (ch: string, weight: number) => {
+  const w = weight >= 500 ? 1.045 : 1.0;
+  if (ch === " ") return 0.26 * w;
+  if (NARROW.has(ch)) return 0.31 * w;
+  if (WIDE.has(ch)) return 0.86 * w;
+  if (CAPS.has(ch)) return 0.62 * w;
+  return 0.545 * w;
+};
+
+const textWidth = (str: string, size: number, weight: number, tracking = 0) =>
+  [...str].reduce((acc, ch) => acc + advance(ch, weight) * size + tracking, 0);
+
 const wrap = (text: string, size: number, weight: number, width: number) => {
-  const per = size * (weight >= 700 ? 0.5 : 0.48);
-  const max = Math.max(8, Math.floor(width / per));
   const out: string[] = [];
   let line = "";
   for (const word of text.split(" ")) {
-    if (line && (line + " " + word).length > max) {
+    const candidate = line ? line + " " + word : word;
+    if (line && textWidth(candidate, size, weight) > width) {
       out.push(line);
       line = word;
     } else {
-      line = line ? line + " " + word : word;
+      line = candidate;
     }
   }
   if (line) out.push(line);

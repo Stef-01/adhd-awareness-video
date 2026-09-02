@@ -68,7 +68,7 @@ const slides: Slide[] = [
     title: "The non-medication questions",
     body: "The things people actually do every day are the things nobody has funded a study of.",
     items: [
-      "Which psychological supports work, for whom",
+      "Which psychological supports work",
       "Body doubling: almost no trial evidence",
       "Coaching: unregulated and unmeasured",
       "Environmental changes: rarely trialled",

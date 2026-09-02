@@ -39,17 +39,36 @@ const BODY_TOP = 210;
 const FOOT = 120; // brand mark plus breathing room
 const SIZE = { hook: 92, hookSub: 44, title: 62, body: 40, panel: 38 };
 
-/** The chassis's wrap, character-based and identical to it. */
+/**
+ * The chassis's wrap, mirrored exactly. Measured advance widths, not character
+ * counts — see the note in shared/CarouselDeck.tsx for why the count-based
+ * version put a body line off the edge of the canvas while reporting clean.
+ */
+const NARROW = new Set("iljtfrI().,;:'\"!|[]{}");
+const WIDE = new Set("mwMW@%");
+const CAPS = new Set("ABCDEFGHJKLNOPQRSTUVXYZ0123456789");
+
+const advance = (ch, weight) => {
+  const w = weight >= 500 ? 1.045 : 1.0;
+  if (ch === " ") return 0.26 * w;
+  if (NARROW.has(ch)) return 0.31 * w;
+  if (WIDE.has(ch)) return 0.86 * w;
+  if (CAPS.has(ch)) return 0.62 * w;
+  return 0.545 * w;
+};
+
+const textWidth = (str, size, weight) =>
+  [...str].reduce((acc, ch) => acc + advance(ch, weight) * size, 0);
+
 const lines = (text, size, weight, width) => {
-  const per = size * (weight >= 700 ? 0.5 : 0.48);
-  const max = Math.max(8, Math.floor(width / per));
   const out = [];
   let line = "";
   for (const w of text.split(" ")) {
-    if (line && (line + " " + w).length > max) {
+    const cand = line ? line + " " + w : w;
+    if (line && textWidth(cand, size, weight) > width) {
       out.push(line);
       line = w;
-    } else line = line ? line + " " + w : w;
+    } else line = cand;
   }
   if (line) out.push(line);
   return out;
@@ -64,7 +83,7 @@ const lines = (text, size, weight, width) => {
  */
 const unescape = (t) => t.replace(/\\(["\\])/g, "$1");
 const runsOver = (text, size, weight, width) =>
-  Math.round(unescape(text).length * size * (weight >= 700 ? 0.5 : 0.48)) - width;
+  Math.round(textWidth(unescape(text), size, weight)) - width;
 
 /**
  * The running head runs into the page number.
