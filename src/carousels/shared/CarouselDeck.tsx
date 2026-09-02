@@ -311,16 +311,15 @@ const Body: React.FC<{ slide: Slide }> = ({ slide }) => {
             lh={1.3}
             fill={T.slate}
           />
-          <text
-            x={GUTTER}
-            y={CANVAS.height - 150}
-            fontFamily={grotesk}
-            fontWeight={500}
-            fontSize={SIZE.source}
+          {/* Wrapped, not raw. A raw <text> here ran the citation straight off
+              the right edge on four decks and nothing said so. */}
+          <Lines
+            text={slide.source}
+            y={CANVAS.height - 170}
+            size={SIZE.source}
+            weight={500}
             fill={T.muted}
-          >
-            {slide.source}
-          </text>
+          />
         </>
       );
     }
@@ -337,16 +336,15 @@ const Body: React.FC<{ slide: Slide }> = ({ slide }) => {
             lh={1.02}
             fill={T.paper}
           />
-          <text
-            x={GUTTER}
-            y={CANVAS.height - 190}
-            fontFamily={grotesk}
-            fontWeight={700}
-            fontSize={SIZE.hookSub}
+          {/* Same bug, same fix. "Send this to whoever books the awareness
+              budget" was being cut off mid-word on the last slide of CX24. */}
+          <Lines
+            text={slide.instruction}
+            y={CANVAS.height - 230}
+            size={SIZE.hookSub}
+            weight={700}
             fill={T.band}
-          >
-            {slide.instruction}
-          </text>
+          />
         </>
       );
   }

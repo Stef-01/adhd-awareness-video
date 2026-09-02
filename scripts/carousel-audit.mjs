@@ -93,6 +93,22 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith(".tsx"))) {
     );
   }
 
+  // instruction and source wrap now, but two lines is the most that fits above
+  // the brand mark. Anything longer starts eating it.
+  for (const [key, size, weight, maxLines] of [["instruction", 44, 700, 2], ["source", 28, 500, 2]]) {
+    const re = new RegExp(key + ':\\s*"((?:[^"\\\\]|\\\\.)*)"', "g");
+    let m;
+    while ((m = re.exec(src))) {
+      const n = lines(unescape(m[1]), size, weight, WIDTH).length;
+      if (n > maxLines) {
+        problems.push(
+          `${code} ${file}\n    ${key} wraps to ${n} lines (max ${maxLines}) and will reach the ` +
+            `brand mark: "${m[1]}"`,
+        );
+      }
+    }
+  }
+
   // Panel lines: looks / helps.
   for (const key of ["looks", "helps"]) {
     const re = new RegExp(key + ":\\s*\\[([\\s\\S]*?)\\]", "g");
