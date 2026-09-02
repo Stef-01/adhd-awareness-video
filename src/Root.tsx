@@ -297,6 +297,56 @@ import { SV09FortyThreePerCent } from "./reels/SV09FortyThreePerCent";
 import { CM12TellUsAboutMornings } from "./reels/CM12TellUsAboutMornings";
 import { CM14WhatWeDoWithIt } from "./reels/CM14WhatWeDoWithIt";
 import { CM19TheThingUnsaid } from "./reels/CM19TheThingUnsaid";
+import { SA01TheEmailInFourLines } from "./reels/SA01TheEmailInFourLines";
+import { SA02WhatToSayToYourGp } from "./reels/SA02WhatToSayToYourGp";
+import { SA03TheQuestionForYourMp } from "./reels/SA03TheQuestionForYourMp";
+import { SA04TheSchoolSentence } from "./reels/SA04TheSchoolSentence";
+import { SA05TheAdjustmentEmail } from "./reels/SA05TheAdjustmentEmail";
+import { SA06BeforeYouBook } from "./reels/SA06BeforeYouBook";
+import { SA07TheMessageYouOwe } from "./reels/SA07TheMessageYouOwe";
+import { SA08WhenSomebodySaysEveryone } from "./reels/SA08WhenSomebodySaysEveryone";
+import { SA09TheReplyToPlanner } from "./reels/SA09TheReplyToPlanner";
+import { SA10TheSubmissionBox } from "./reels/SA10TheSubmissionBox";
+import { SA11ThreePeople } from "./reels/SA11ThreePeople";
+import { SA12TheOneWhoCalledItLaziness } from "./reels/SA12TheOneWhoCalledItLaziness";
+import { SA13TheVersionOfYou } from "./reels/SA13TheVersionOfYou";
+import { SA14TwoInYourPhone } from "./reels/SA14TwoInYourPhone";
+import { SA15ThePersonWhoSentIt } from "./reels/SA15ThePersonWhoSentIt";
+import { SA16TheGroupChat } from "./reels/SA16TheGroupChat";
+import { SA17SendThisToYourGp } from "./reels/SA17SendThisToYourGp";
+import { SA18TheColleague } from "./reels/SA18TheColleague";
+import { SA19AdvocacyRanked } from "./reels/SA19AdvocacyRanked";
+import { SA20BarriersRanked } from "./reels/SA20BarriersRanked";
+import { SA21AdjustmentsRanked } from "./reels/SA21AdjustmentsRanked";
+import { SA22WhatToFixFirst } from "./reels/SA22WhatToFixFirst";
+import { SA23StatsRanked } from "./reels/SA23StatsRanked";
+import { SA24DiagnosedFastest } from "./reels/SA24DiagnosedFastest";
+import { SA25WhyPeopleGiveUp } from "./reels/SA25WhyPeopleGiveUp";
+import { SA26LeastUsefulAdvice } from "./reels/SA26LeastUsefulAdvice";
+import { SA27WhatChangedRanked } from "./reels/SA27WhatChangedRanked";
+import { SA28LeastSureRanked } from "./reels/SA28LeastSureRanked";
+import { SA29FourEighty } from "./reels/SA29FourEighty";
+import { SA30OneOfFifteen } from "./reels/SA30OneOfFifteen";
+import { SA31ThirteenMonths } from "./reels/SA31ThirteenMonths";
+import { SA32FourThousand } from "./reels/SA32FourThousand";
+import { SA33NineteenWeeks } from "./reels/SA33NineteenWeeks";
+import { SA34FortySixTwice } from "./reels/SA34FortySixTwice";
+import { SA35EightJurisdictions } from "./reels/SA35EightJurisdictions";
+import { SA36ZeroStandards } from "./reels/SA36ZeroStandards";
+import { SA37EightySix } from "./reels/SA37EightySix";
+import { SA38ThreePerCent } from "./reels/SA38ThreePerCent";
+import { SA39PrevalenceHasNotMoved } from "./reels/SA39PrevalenceHasNotMoved";
+import { SA40TryingIsNotImpaired } from "./reels/SA40TryingIsNotImpaired";
+import { SA41TheyMovedTheAge } from "./reels/SA41TheyMovedTheAge";
+import { SA42NobodyAskedForAwareness } from "./reels/SA42NobodyAskedForAwareness";
+import { SA43AScreenerIsNotATest } from "./reels/SA43AScreenerIsNotATest";
+import { SA44CopingWellIsWhy } from "./reels/SA44CopingWellIsWhy";
+import { SA45ScriptsAreNotPeople } from "./reels/SA45ScriptsAreNotPeople";
+import { SA46EndorsedIsNotFunded } from "./reels/SA46EndorsedIsNotFunded";
+import { SA47ReliefIsNotTreatment } from "./reels/SA47ReliefIsNotTreatment";
+import { SA48TheWaitAndTheBill } from "./reels/SA48TheWaitAndTheBill";
+import { SA49AwarenessWentUp } from "./reels/SA49AwarenessWentUp";
+import { SA50NotTheOnlyOne } from "./reels/SA50NotTheOnlyOne";
 import { CX01SleepPatterns, CX01_SLIDES } from "./carousels/CX01SleepPatterns";
 import { CX02ExecutiveFunction, CX02_SLIDES } from "./carousels/CX02ExecutiveFunction";
 import { CX03TheMorning, CX03_SLIDES } from "./carousels/CX03TheMorning";
@@ -2827,6 +2877,406 @@ export const RemotionRoot: React.FC = () => {
           id="R-CM19-TheThingUnsaid"
           component={CM19TheThingUnsaid}
           durationInFrames={728}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA01-TheEmailInFourLines"
+          component={SA01TheEmailInFourLines}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA02-WhatToSayToYourGp"
+          component={SA02WhatToSayToYourGp}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA03-TheQuestionForYourMp"
+          component={SA03TheQuestionForYourMp}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA04-TheSchoolSentence"
+          component={SA04TheSchoolSentence}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA05-TheAdjustmentEmail"
+          component={SA05TheAdjustmentEmail}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA06-BeforeYouBook"
+          component={SA06BeforeYouBook}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA07-TheMessageYouOwe"
+          component={SA07TheMessageYouOwe}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA08-WhenSomebodySaysEveryone"
+          component={SA08WhenSomebodySaysEveryone}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA09-TheReplyToPlanner"
+          component={SA09TheReplyToPlanner}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA10-TheSubmissionBox"
+          component={SA10TheSubmissionBox}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA11-ThreePeople"
+          component={SA11ThreePeople}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA12-TheOneWhoCalledItLaziness"
+          component={SA12TheOneWhoCalledItLaziness}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA13-TheVersionOfYou"
+          component={SA13TheVersionOfYou}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA14-TwoInYourPhone"
+          component={SA14TwoInYourPhone}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA15-ThePersonWhoSentIt"
+          component={SA15ThePersonWhoSentIt}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA16-TheGroupChat"
+          component={SA16TheGroupChat}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA17-SendThisToYourGp"
+          component={SA17SendThisToYourGp}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA18-TheColleague"
+          component={SA18TheColleague}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA19-AdvocacyRanked"
+          component={SA19AdvocacyRanked}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA20-BarriersRanked"
+          component={SA20BarriersRanked}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA21-AdjustmentsRanked"
+          component={SA21AdjustmentsRanked}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA22-WhatToFixFirst"
+          component={SA22WhatToFixFirst}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA23-StatsRanked"
+          component={SA23StatsRanked}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA24-DiagnosedFastest"
+          component={SA24DiagnosedFastest}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA25-WhyPeopleGiveUp"
+          component={SA25WhyPeopleGiveUp}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA26-LeastUsefulAdvice"
+          component={SA26LeastUsefulAdvice}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA27-WhatChangedRanked"
+          component={SA27WhatChangedRanked}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA28-LeastSureRanked"
+          component={SA28LeastSureRanked}
+          durationInFrames={420}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA29-FourEighty"
+          component={SA29FourEighty}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA30-OneOfFifteen"
+          component={SA30OneOfFifteen}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA31-ThirteenMonths"
+          component={SA31ThirteenMonths}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA32-FourThousand"
+          component={SA32FourThousand}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA33-NineteenWeeks"
+          component={SA33NineteenWeeks}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA34-FortySixTwice"
+          component={SA34FortySixTwice}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA35-EightJurisdictions"
+          component={SA35EightJurisdictions}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA36-ZeroStandards"
+          component={SA36ZeroStandards}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA37-EightySix"
+          component={SA37EightySix}
+          durationInFrames={360}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA38-ThreePerCent"
+          component={SA38ThreePerCent}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA39-PrevalenceHasNotMoved"
+          component={SA39PrevalenceHasNotMoved}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA40-TryingIsNotImpaired"
+          component={SA40TryingIsNotImpaired}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA41-TheyMovedTheAge"
+          component={SA41TheyMovedTheAge}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA42-NobodyAskedForAwareness"
+          component={SA42NobodyAskedForAwareness}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA43-AScreenerIsNotATest"
+          component={SA43AScreenerIsNotATest}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA44-CopingWellIsWhy"
+          component={SA44CopingWellIsWhy}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA45-ScriptsAreNotPeople"
+          component={SA45ScriptsAreNotPeople}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA46-EndorsedIsNotFunded"
+          component={SA46EndorsedIsNotFunded}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA47-ReliefIsNotTreatment"
+          component={SA47ReliefIsNotTreatment}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA48-TheWaitAndTheBill"
+          component={SA48TheWaitAndTheBill}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA49-AwarenessWentUp"
+          component={SA49AwarenessWentUp}
+          durationInFrames={240}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="R-SA50-NotTheOnlyOne"
+          component={SA50NotTheOnlyOne}
+          durationInFrames={240}
           fps={30}
           width={1080}
           height={1920}

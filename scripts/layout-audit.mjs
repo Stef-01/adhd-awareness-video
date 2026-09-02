@@ -310,6 +310,69 @@ const sendCutCopy = (src) => {
 };
 
 /**
+ * Copy passed to the slate-5 chassis. Series SA.
+ *
+ * Fifth time copy has moved into props, so the check was written before the
+ * reels this time rather than after them. Nothing in shared/SimpleAdvocacy.tsx
+ * wraps — every string is a raw <text> and the author owns the line breaks —
+ * which means an over-long line does not reflow, it runs off the canvas.
+ *
+ * Widths are the drawable span for each field. Keep in step with that file.
+ */
+const SLATE5 = {
+  pasteHead: { size: 78, weight: 800, track: -3, w: 900 },
+  pasteLine: { size: 42, weight: 500, track: 0, w: 816 },
+  nomHead:   { size: 92, weight: 800, track: -4, w: 900 },
+  reason:    { size: 44, weight: 500, track: 0, w: 900 },
+  rankHead:  { size: 72, weight: 800, track: -3, w: 900 },
+  rankItem:  { size: 44, weight: 700, track: 0, w: 822 },
+  leastSure: { size: 34, weight: 500, track: 0, w: 900 },
+  unit:      { size: 52, weight: 700, track: -1, w: 900 },
+  context:   { size: 42, weight: 500, track: 0, w: 900 },
+  sentence:  { size: 92, weight: 800, track: -4, w: 900 },
+  send:      { size: 46, weight: 700, track: 0, w: 900 },
+  source:    { size: 27, weight: 500, track: 0, w: 900 },
+};
+
+const slateFiveCopy = (src) => {
+  const problems = [];
+  const check = (text, spec, where) => {
+    const clean = cleanText(text);
+    if (!clean) return;
+    const w = textWidth(clean, spec.size, spec.weight, spec.track);
+    if (w > spec.w) problems.push({ text: clean, over: Math.round(w - spec.w), where, size: spec.size });
+  };
+  const strings = (block) => [...block.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+  const arr = (tag, name) => {
+    const m = tag.match(new RegExp(name + "=\\{\\[([\\s\\S]*?)\\]\\}"));
+    return m ? strings(m[1]) : [];
+  };
+  const one = (tag, name) => tag.match(new RegExp(name + '="((?:[^"\\\\]|\\\\.)*)"'))?.[1];
+
+  const KINDS = [
+    ["Pasteable", [["headline", "pasteHead"], ["lines", "pasteLine"]], [["source", "source"], ["send", "send"]]],
+    ["Nominate", [["headline", "nomHead"], ["reason", "reason"]], [["source", "source"], ["send", "send"]]],
+    ["Ranked", [["headline", "rankHead"], ["items", "rankItem"]], [["leastSure", "leastSure"], ["source", "source"], ["send", "send"]]],
+    ["Ticker", [], [["unit", "unit"], ["context", "context"], ["source", "source"], ["send", "send"]]],
+    ["OneLiner", [["sentence", "sentence"]], [["source", "source"], ["send", "send"]]],
+  ];
+
+  for (const [comp, arrays, singles] of KINDS) {
+    for (const m of src.matchAll(new RegExp("<" + comp + "\\b([\\s\\S]*?)\\n\\s*/>", "g"))) {
+      const tag = m[1];
+      for (const [prop, spec] of arrays) {
+        for (const t of arr(tag, prop)) check(t, SLATE5[spec], `${comp}.${prop}`);
+      }
+      for (const [prop, spec] of singles) {
+        const t = one(tag, prop);
+        if (t) check(t, SLATE5[spec], `${comp}.${prop}`);
+      }
+    }
+  }
+  return problems;
+};
+
+/**
  * Copy passed to the slate-4 chassis.
  *
  * Fourth time in two days that copy moved into props and went invisible to this
@@ -645,6 +708,14 @@ for (const dir of DIRS) {
         errors.push(
           `${where}\n    label "${p.text}" measures ~${p.w}px in a ${p.box}px shape ` +
             `at ${p.size}px — it will spill. Widen the shape or shorten the label.`,
+        );
+      }
+
+      // copy handed to the slate-5 chassis
+      for (const p of slateFiveCopy(scene.body)) {
+        errors.push(
+          `${where}\n    slate-5 ${p.where} "${p.text}" runs ~${p.over}px past its ` +
+            `column at ${p.size}px — nothing in that chassis wraps.`,
         );
       }
 
