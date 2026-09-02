@@ -409,13 +409,16 @@ hard build gates that a render does not discharge:
 - **CX20** needs a pharmacist's review before build, not before posting.
 - **CX26** only exists if every jurisdiction can be verified in the same week.
   If one cannot, the deck does not go out.
-- **CX42** is built around reading one paper properly and does not exist until
-  somebody has read it at source. The obvious candidate is Hudson et al. 2026,
-  which CX24 and twelve SV reels already depend on.
+- ~~**CX42** is built around reading one paper properly and does not exist until
+  somebody has read it at source.~~ **Done, 1 September 2026.** Hudson et al.
+  was read at source and the deck rewritten around the actual reading. It
+  corrected three of our own published claims, which is what the slate said
+  would make it worth building: *do not pick a paper that flatters us*.
 - **CX31** does not ship without clinical sign-off on every figure and framing.
-- **CX43** publishes a live debt on its own slide: twelve reels currently quote
-  percentages from a paper nobody here has opened. That is on the page
-  deliberately, so it is harder to forget than a note in a document.
+- ~~**CX43** publishes a live debt on its own slide.~~ **Discharged, 1 September
+  2026.** The paper was read, three errors were found and fixed, and CX43 now
+  carries the correction as its fourth entry plus a slide on why it was findable
+  at all — we caught it only because the debt had been written down in public.
 
 ---
 
