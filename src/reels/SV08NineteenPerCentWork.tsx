@@ -13,7 +13,7 @@ import { BriefReel } from "./shared/SlateFour";
  * exists to avoid, so the interpretation is labelled as one, in the copy,
  * not just in this comment.
  *
- * [needs sourcing]
+ * [sourced] Read at source 1 Sep 2026
  *
  * CROSS-REFERENCE O05, O04 and SC26.
  */

@@ -14,7 +14,7 @@ import { BriefReel } from "./shared/SlateFour";
  * without one it is a sentiment, and sentiment is what this category is
  * drowning in.
  *
- * [needs sourcing] Hudson, Connell, Kurumlian, Fernandes, Bhurawala &
+ * [sourced] Read at source 1 Sep 2026 Hudson, Connell, Kurumlian, Fernandes, Bhurawala &
  * Poulton, International Journal of Environmental Research and Public
  * Health, January 2026, doi:10.3390/ijerph23010123. Open the paper before
  * this ships. Every percentage in this block comes from it and none of them

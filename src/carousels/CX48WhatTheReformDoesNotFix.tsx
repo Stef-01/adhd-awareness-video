@@ -56,8 +56,8 @@ const slides: Slide[] = [
     title: "It does not create psychologists",
     body: "The thing most people asked for is the thing that did not move.",
     items: [
-      "68% proposed Medicare-funded psychology",
-      "The most common proposed solution",
+      "68% named access and affordability",
+      "The most common solution category",
       "Not in any of the state reforms",
       "Not in the federal response either",
     ],

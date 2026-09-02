@@ -8,7 +8,7 @@ import { BriefReel } from "./shared/SlateFour";
  * SV08 and the same instruction: name the ambiguity on screen rather than
  * resolving it.
  *
- * [needs sourcing]
+ * [sourced] Read at source 1 Sep 2026
  *
  * CROSS-REFERENCE LE28 and P02.
  *

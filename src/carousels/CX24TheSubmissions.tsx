@@ -11,11 +11,22 @@ import { CarouselDeck, type Slide } from "./shared/CarouselDeck";
  * material as one document, which is what the format is for — a reader who
  * wants the whole picture currently has to find twelve reels.
  *
- * [needs sourcing] Hudson, Connell, Kurumlian, Fernandes, Bhurawala & Poulton,
- * International Journal of Environmental Research and Public Health, January
- * 2026, doi:10.3390/ijerph23010123. Every percentage here comes from that paper
- * and none of them has been read at source yet. **Open the paper before this
- * posts.** Twelve reels and one carousel now depend on a summary.
+ * [sourced] READ AT SOURCE 1 SEPTEMBER 2026. Hudson, Connell, Kurumlian,
+ * Fernandes, Bhurawala & Poulton, International Journal of Environmental
+ * Research and Public Health, January 2026, doi:10.3390/ijerph23010123.
+ *
+ * Reading it corrected three things this deck had wrong from the summary:
+ *
+ *  1. The 68% category is "Access and affordability", not "Medicare-funded
+ *     psychology and psychiatry". The number was right and the label was not.
+ *  2. Slide 02 said the submissions had "no prompts". The authors state the
+ *     opposite — they were prompted by the published terms of reference, and
+ *     say that biased the responses substantially. Rewritten.
+ *  3. Slide 09 guessed at the selection bias. The paper measures it: 86%
+ *     female, 80% with ADHD themselves, 45% from NSW. The real numbers are
+ *     better than our guess and they are now on the slide.
+ *
+ * 480 of 505 individual submissions; 25 were held back for validation.
  *
  * THE n IS ON EVERY SLIDE. Series SV's house rule, and it is the whole reason
  * this deck is worth more than a sentiment. Without the denominator these are
@@ -40,8 +51,8 @@ const slides: Slide[] = [
   },
   {
     kind: "mechanism",
-    title: "Why this is not a survey",
-    body: "Nobody was handed a list of options. These were written submissions to a Senate inquiry, in people's own words, with no prompts and no categories to tick. What follows is what they raised unasked — which is why the numbers are lower than a survey's and mean considerably more.",
+    title: "Why this is not a survey, and not an open field either",
+    body: "Nobody ticked a box. These were written submissions to a Senate inquiry, in people's own words, later read and categorised by researchers. They were prompted by the inquiry's published terms of reference — the authors say so plainly — so this is not an open field. It is closer to a very long, very unstructured answer.",
     note: "Hudson et al., IJERPH, January 2026. 480 submissions from people with lived experience.",
   },
   {
@@ -54,7 +65,7 @@ const slides: Slide[] = [
     kind: "stat",
     value: "71%",
     title: "Asked for affordable, accessible care",
-    body: `The single most requested thing ${N}, and the least discussed anywhere else. Seven in ten people wrote it without being asked what they wanted.`,
+    body: `"Affordable access to services", the paper's own label, and the single most requested thing ${N}. Nothing else comes close to seven in ten.`,
   },
   {
     kind: "stat",
@@ -65,33 +76,33 @@ const slides: Slide[] = [
   {
     kind: "stat",
     value: "27%",
-    title: "Raised gender bias, unprompted",
-    body: `Nobody asked a question about gender. More than a quarter ${N} brought it up anyway, in a field about barriers to assessment.`,
+    title: "Raised gender bias",
+    body: `More than a quarter ${N} raised it in a corpus about barriers to assessment and support. It is the sixth most frequent problem category in the paper.`,
   },
   {
     kind: "stat",
     value: "68%",
-    title: "Proposed the same solution",
-    body: `Medicare-funded psychology and psychiatry. Not what people wanted — what they proposed doing about it, which is a harder thing to write, and two-thirds wrote the same one.`,
+    title: "Named the same solution",
+    body: `Access and affordability — the paper's own category label. Not what people wanted, but what they proposed doing about it, and two-thirds landed in the same place.`,
   },
   {
     kind: "list",
     title: "What is not on the list",
-    body: "This is every category people asked for, ranked. Read it and notice what is missing.",
+    body: "Every ranked category people asked for. Read it and notice what is not on it.",
     items: [
       "Affordable, accessible care — 71%",
       "Ongoing support and therapy — 59%",
       "Sensitive provision, diverse groups — 43%",
       "NDIS recognition — 40%",
       "School and workplace support — 34%",
-      "Awareness — does not appear",
+      "Awareness — not a ranked category",
     ],
   },
   {
     kind: "mechanism",
     title: "Who did not write one",
-    body: "Four hundred and eighty people managed a written submission to a parliamentary committee. Think about what that selects for. People who knew it was happening. People who could get it written down. People not in prison, or in crisis, or working through a language barrier. This is real evidence and it is a filtered sample, and both of those are true at once.",
-    note: "We do not claim to know what the missing submissions would have said. Only that they are missing.",
+    body: "The authors are explicit about this. 86% of respondents were female. 80% had ADHD themselves. 45% were from New South Wales. They note that people from non-English backgrounds, with lower literacy, or with greater ADHD-related impairment are likely under-represented, because a written submission selects for the capacity to write one.",
+    note: "Their words, not ours. This is real evidence and a filtered sample, and both are true at once.",
   },
   {
     kind: "close",

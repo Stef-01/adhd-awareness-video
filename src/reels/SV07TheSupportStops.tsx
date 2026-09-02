@@ -10,7 +10,7 @@ import { BriefReel } from "./shared/SlateFour";
  * CROSS-REFERENCE G06, which is the gap as a documented finding, and LE30,
  * which is the week it produces.
  *
- * [needs sourcing]
+ * [sourced] Read at source 1 Sep 2026
  *
  * DO NOT SAY that diagnosis is the end of the service. For some people it
  * genuinely is not. The finding is that for a majority of the people who

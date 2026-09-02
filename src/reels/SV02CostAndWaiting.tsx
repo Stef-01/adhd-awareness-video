@@ -8,7 +8,7 @@ import { BriefReel } from "./shared/SlateFour";
  * discipline as RS02's two bars, and for the same reason: a two-pixel
  * discrepancy would become the viewer's takeaway.
  *
- * [needs sourcing] on both figures.
+ * [sourced] Read at source 1 Sep 2026 on both figures.
  *
  * DO NOT RANK THEM. The finding is a tie and treating either as the bigger
  * problem is the reel arguing with its own source.

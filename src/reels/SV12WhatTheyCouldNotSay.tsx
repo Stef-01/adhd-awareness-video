@@ -14,7 +14,7 @@ import { BriefReel } from "./shared/SlateFour";
  * times without ever naming its selection bias is doing the thing it
  * accuses headlines of.
  *
- * [needs sourcing] on the submission process and on any characterisation of
+ * [sourced] Read at source 1 Sep 2026 on the submission process and on any characterisation of
  * who participates.
  *
  * DO NOT SPEAK FOR THE PEOPLE WHO ARE ABSENT. The reel names the shape of
@@ -33,7 +33,7 @@ export const SV12WhatTheyCouldNotSay: React.FC = () => (
     turnA="The corpus is real evidence."
     turnB="It is also a filtered one."
     endLine="Four hundred and eighty is the floor, not the population."
-    endSignature="We do not say what the missing submissions would have contained. Only that they are missing."
+    endSignature="The authors say so themselves. We do not guess at what the missing submissions would have said."
     send="Send this to whoever quotes the number, including us."
   />
 );

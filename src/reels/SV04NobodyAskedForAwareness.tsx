@@ -14,7 +14,7 @@ import { BriefReel } from "./shared/SlateFour";
  *
  * CROSS-REFERENCE SC23, AD09 and RF15.
  *
- * [needs sourcing]
+ * [sourced] Read at source 1 Sep 2026
  *
  * DO NOT SAY awareness is worthless. It is how people find out the question
  * exists. The finding is about priority, not about value, and overstating
@@ -31,7 +31,7 @@ export const SV04NobodyAskedForAwareness: React.FC = () => (
     art={{"kind": "bars", "items": [{"label": "Affordable, accessible care", "pct": 71}, {"label": "Ongoing support and therapy", "pct": 59}, {"label": "Sensitive provision, diverse groups", "pct": 43}, {"label": "NDIS recognition", "pct": 40}, {"label": "School and workplace support", "pct": 34}], "note": "awareness does not appear in the ranked categories"}}
     turnA="We make awareness content."
     turnB="They asked for something else."
-    endLine="They were not short of awareness. They were short of appointments."
+    endLine="Not short of awareness. Short of appointments."
     endSignature="Hudson et al., IJERPH, January 2026 — 480 Senate inquiry submissions."
     send="Send this to whoever books the awareness budget."
   />

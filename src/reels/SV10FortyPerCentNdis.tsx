@@ -11,7 +11,7 @@ import { BriefReel } from "./shared/SlateFour";
  * because forty per cent of submissions asked for it would be doing them
  * harm. Needs review before build by somebody who knows the scheme.
  *
- * [needs sourcing] on both the 40% and on any statement about how access
+ * [sourced] Read at source 1 Sep 2026 on both the 40% and on any statement about how access
  * actually works. **Do not describe eligibility on screen from memory.**
  *
  * DO NOT SAY it is impossible, and do not say it is available. Neither is

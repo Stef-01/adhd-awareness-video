@@ -6,7 +6,7 @@ import { BriefReel } from "./shared/SlateFour";
  * Affordable, accessible ADHD-specific care. The single most-requested
  * thing in the corpus and the least discussed anywhere else.
  *
- * [needs sourcing]
+ * [sourced] Read at source 1 Sep 2026
  *
  * DO NOT TRANSLATE IT INTO A POLICY. "Affordable and accessible" is what
  * people wrote; turning it into a specific funding mechanism is our

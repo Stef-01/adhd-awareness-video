@@ -139,13 +139,28 @@ and one they have to argue with.
 | Employment | 19% | | |
 | Education | 18% | | |
 
-Solutions proposed: Medicare-funded psychology and psychiatry **68%**, improved
-provider training **39%**, NDIS recognition as a primary disability **35%**,
-education and workplace support **29%**, better resources **27%**.
+Solutions proposed, using the paper's own category labels: access and
+affordability **68%**, improve provider training **39%**, NDIS recognition
+**35%**, education and workplace support **29%**, ADHD support and resources
+**27%**, research and collaboration **19%**, standardised guidelines **10%**.
 
-**Note what is absent.** Nobody's top ask was awareness. Not one of the ranked
-categories is "more people knowing about it". We have been making an awareness
-argument to an audience that has been asking, in writing, for something else.
+**Corrected 1 September 2026.** An earlier version of this document said the
+68% category was "Medicare-funded psychology and psychiatry". That came from a
+secondary summary. The paper's label is *access and affordability*, and the
+same error had reached SV06, CX24 and CX48 before anybody opened the paper.
+
+**Note what is absent.** Awareness is not a ranked category. Two unranked ones —
+*reduce stigma* and *gender awareness* — sit adjacent to it and the paper reports
+no frequency for either, so the honest claim is about ranking rather than about
+silence. It is still a hard finding: we have been making an awareness argument to
+an audience that put something else in writing 480 times.
+
+**And the sample is not neutral.** 86% of respondents were female, 80% had ADHD
+themselves, and 45% were from New South Wales. The authors state that people
+from non-English backgrounds, with lower literacy, or with greater ADHD-related
+impairment are likely under-represented, and that the submissions were prompted
+by the inquiry's terms of reference — which they say biased the responses
+substantially.
 
 This becomes **block four**, and it is the only block on the slate that is
 `[sourced]` on arrival.
@@ -864,8 +879,11 @@ come, there is no reel, and that is a real answer too.
 The reels exist; the verification does not. Every `[needs sourcing]` and every ✎
 is outstanding.
 
-- Nothing in block SV has been checked against Hudson et al. at source. Twelve
-  reels quote percentages from a summary of a paper nobody here has opened.
+- ~~Nothing in block SV has been checked against Hudson et al. at source.~~
+  **Done, 1 September 2026.** The paper was read and every figure verified. It
+  corrected three things: a wrong category label on the 68%, a false claim that
+  the submissions were unprompted, and a guess at the selection bias that the
+  paper actually measures. All twelve SV reels are now `[sourced]`.
 - Block RF dates fast. RF06 and RF12 must be verified on the day they post or
   held. RF04, RF05, RF07, RF08 and RF12 carry review dates in their files.
 - **LE29 is ⛔ held inside its own file.** Its quote is the title of a 2025 paper

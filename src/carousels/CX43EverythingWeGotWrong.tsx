@@ -66,9 +66,15 @@ const slides: Slide[] = [
   },
   {
     kind: "mechanism",
-    title: "What we are still not sure about",
-    body: "Twelve reels currently quote percentages from a paper nobody here has opened at source. They are marked as needing sourcing in our own planning documents and they are on the list to verify. Saying so before somebody finds it is the whole point of this page.",
-    note: "That is a live debt, not a historical one.",
+    title: "04 — A paper we had not read",
+    body: "Twelve reels and two carousels quoted percentages from a summary rather than from the paper. Reading it properly corrected three separate things: a category label was wrong, we had claimed the submissions were unprompted when the authors say the opposite, and we had guessed at a selection bias the paper actually measures.",
+    note: "The number was right. The label was not, and a wrong label on a right number survives almost any scrutiny short of somebody opening the paper.",
+  },
+  {
+    kind: "mechanism",
+    title: "Why that one is the useful correction",
+    body: "Nobody would have found it. We only caught it because we had written down, in public and in our own planning documents, that we had not opened the paper. Recording what you have not checked is the thing that makes checking it happen.",
+    note: "If a claim of ours has no source on it, ask. That is a reasonable thing to ask.",
   },
   {
     kind: "list",

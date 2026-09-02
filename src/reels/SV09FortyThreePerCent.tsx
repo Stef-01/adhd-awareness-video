@@ -26,7 +26,7 @@ import { BriefReel } from "./shared/SlateFour";
  * uncomfortable would misrepresent the paper by omission — which is the
  * same failure as misquoting it.
  *
- * [needs sourcing] on the figure. ⚕ not applied: no clinical claim is made.
+ * [sourced] Read at source 1 Sep 2026 on the figure. ⚕ not applied: no clinical claim is made.
  *
  * DO NOT ADD EXAMPLES. Not one. The reel is deliberately, visibly
  * incomplete on the question of what the provision should be, and that

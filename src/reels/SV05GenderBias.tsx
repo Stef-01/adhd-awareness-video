@@ -14,7 +14,7 @@ import { BriefReel } from "./shared/SlateFour";
  *
  * CROSS-REFERENCE D06 and LE24.
  *
- * [needs sourcing]
+ * [sourced] Read at source 1 Sep 2026
  */
 
 export const SV05GenderBias: React.FC = () => (
