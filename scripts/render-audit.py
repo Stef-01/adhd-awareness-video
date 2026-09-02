@@ -43,7 +43,39 @@ SCALE = 4                      # 1080x1920 -> 270x480, plenty for a 20px band
 MARGIN = max(2, a.margin // SCALE)
 DIFF = 48                      # per-channel sum that counts as "not the background"
 
+# ── Checked by hand, and fine ────────────────────────────────────────────────
+#
+# A pixel test cannot tell an intentional bleed from an accidental overflow —
+# both are just ink near an edge. Two heuristics were tried and both failed:
+# contiguity (shifted text is contiguous too) and band density (text 0.21,
+# solid bar 0.28 — too close to separate). So this is the same approach
+# contrast-audit.mjs takes with KNOWN_OK: look at it, then say so here.
+#
+# Every entry below has been opened and looked at.
+KNOWN_OK = {
+    # A grid of 2,655 dots, one per child on a waiting list, deliberately
+    # running off the bottom because the point is that it does not fit.
+    "Z08/01.png",
+    # A solid rule down the left edge, full height by design.
+    "P02/01.png",
+    # A field of scattered phrases bleeding off every edge — it is the noise
+    # the reel is about.
+    "Q04/01.png",
+    "Q04/03.png",
+    # The couch illustration runs off the bottom of the frame on purpose.
+    "H01/02.png",
+    # The in-tray and the hand below it run off the bottom.
+    "X08/01.png",
+    # The medicated/unmedicated bar chart starts hard against the left margin.
+    "S12/01.png",
+    # A full-bleed carpet texture with the count sitting on it.
+    "X01/01.png",
+    # The ground line the figure stands on runs to the right edge.
+    "N07/01.png",
+}
+
 findings = []
+unreviewed = []
 scanned = 0
 
 for png in sorted(root.rglob("*.png")):
@@ -75,7 +107,10 @@ for png in sorted(root.rglob("*.png")):
         span = h if side in ("left", "right") else w
         frac = hit / span
         if 0.02 < frac < 0.60:
-            findings.append((frac, png.relative_to(root).as_posix(), side, hit, span))
+            rel = png.relative_to(root).as_posix()
+            if rel in KNOWN_OK:
+                continue
+            findings.append((frac, rel, side, hit, span))
 
 findings.sort(reverse=True)
 print(f"scanned {scanned} rendered frames in {root}")
