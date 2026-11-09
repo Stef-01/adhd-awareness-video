@@ -1,0 +1,29 @@
+{
+ "title": "ADHDme POV film: contact sheet, one frame per beat",
+ "beats": [
+  [null, 1.2, "POV, 1am: a reel describes your life"],
+  ["whole", 0.45, "\"whole life\": the double tap"],
+  ["search", 1.1, "\"search\": adhd doctor near me"],
+  ["ends", 0.5, "\"never ends\": the list keeps going"],
+  ["adults", 0.5, "\"adults?\": the first question"],
+  ["cost", 0.6, "\"cost?\": three questions, no answers"],
+  ["close", 0.5, "\"close\": 1:47am, screen off"],
+  ["morning", 1.0, "\"next morning\": ADHDme"],
+  ["tick", 0.45, "\"no tick boxes\": the form is flicked away"],
+  ["tell", 0.6, "\"tell it\": hold the mic"],
+  ["school", 0.3, "You: \"...since school\""],
+  ["woman", 0.4, "You: \"...seeing a woman\""],
+  ["book", 0.3, "You: \"...before I book\""],
+  ["picks", 0.95, "\"picks out\": your words become chips"],
+  ["short", 0.8, "\"short list\": three cards"],
+  ["said", 0.8, "\"what you said\": linked into every card"],
+  ["trained", 0.5, "\"trained\": checked for ADHD training"],
+  ["interviewed", 0.5, "\"interviewed\": for how they practise"],
+  ["price", 0.5, "\"price\": on it before you book"],
+  ["call", 0.6, "\"make the call\": you book directly"],
+  ["know", 0.45, "\"know\": calling the clinic"],
+  ["calling", 0.7, "\"calling\": the phone goes to your ear"],
+  ["title", 1.3, "\"ADHDme\": the lockup"],
+  ["free", 1.3, "\"free to use\", and the standard end-card line"]
+ ]
+}

@@ -1,22 +1,69 @@
-# ADHDme pitch film
+# ADHDme pitch films
 
-A 60-second animated pitch for ADHDme, in the flat space-explainer style: one
-2D canvas plus one WebGL globe, drawn entirely in code, 1920x1080 at 30 fps.
-The whole film is `index.html`. `window.seek(t)` draws frame `t` and nothing
-else moves the picture: no timers, no CSS animation, every random number seeded.
+Two 60-second films about ADHDme, each drawn entirely in code as one HTML file.
+`window.seek(t)` draws frame `t` and nothing else moves the picture: no timers,
+no CSS animation, and every random number is seeded. They share one toolchain
+(`tools/`) for voice, timing, rendering, sound and encoding.
 
-The question it asks is "What if ADHD help was specific?" HELP is the Sun:
-everywhere, warm, and vague. You are a pin in south-east Australia. The old
-search (a directory that lists everyone, forty tabs, a dropdown for your brain)
-spreads darkness out from the fog until it reaches you. ADHDme rewinds the
-search, you talk instead, and a shortlist finds its way back to your pin.
+| | `space/` | `pov/` |
+|---|---|---|
+| Idea | "What if ADHD help was specific?" HELP is a fogged Sun; the search spreads darkness to your pin; ADHDme rewinds it | You, at 1am, then the next morning: the endless list, then telling ADHDme what you need and getting three doctors who fit |
+| Look | Flat space explainer: Fredoka, captions in caps, a WebGL globe | Your hands, your phone, your room: ADHDme's own palette (`src/theme.ts`), Inter and the real logo lockup |
+| Voices | One narrator | Narrator, plus "you" speaking into the app |
+| Length | 60.0 s | 59.6 s |
+| Contact sheet | `space/contact-sheet.jpg` | `pov/contact-sheet.jpg` |
 
-## Script and beats
+## What the films claim, and what they don't
 
-Voice: kokoro-onnx, run locally (a 60/40 blend of `bm_george` and `am_michael`),
-163 wpm, 0.24 s between sentences and a 0.36 s beat before the reveal. Word times
-come from faster-whisper (`small.en`), and Whisper heard every sentence of the dry
-read correctly. Every event fires on the word in bold.
+Both scripts were checked against what the repo says ADHDme is. It is a vetted
+list of clinicians who assess adults. They are trained in ADHD and interviewed
+for how they practise. Each listing says whether they work in person or online,
+and shows costs before you book. You book with the clinician directly, and the
+list is free.
+
+Both scripts were also checked against what it says ADHDme cannot do
+(`src/carousels/CX44WhatADirectoryCannot.tsx`). Neither film says or shows that
+ADHDme gets anyone seen faster, guarantees availability, assesses, diagnoses,
+treats, or books for you. There are no statistics, no testimonials (the POV film
+never shows a face and ends before any appointment), no villains, and no names
+of clinics or clinicians. Both end cards carry the repo's standard line:
+"ADHDme is a public good directory. Assessment and diagnosis are made by the
+listed clinicians."
+
+Two details depend on what a listing carries, and the repo does not confirm either:
+
+- `space/`: the CITY tag ("your age, your city") assumes location is a match
+  field. The repo confirms online or in person, but never a location filter.
+- `pov/`: "Woman doctor" assumes clinician gender is a field. It appears only in
+  the NGO film's match cards (`src/ngo/AdhdNgo.tsx`).
+
+## Script: `pov/`
+
+Voices are kokoro-onnx, run locally. The narrator is a 60/40 blend of `bm_george`
+and `am_michael`; "you" is a 60/40 blend of `af_heart` and `bf_emma`. Word times
+come from faster-whisper. The bold word fires the event.
+
+| Time | Who | Line | What it triggers |
+|---|---|---|---|
+| 0.45 | narrator | It's **1am**, and a **reel** just described your **whole** life. | POV caption; the reel's six half-finished tasks; a double-tap like |
+| 4.80 | narrator | So you **search** for an ADHD **doctor**. | You type "adhd doctor near me", key by key |
+| 7.71 | narrator | And get a **list** that never **ends**. | Results load; your thumb flicks, and flicks again |
+| 10.05 | narrator | Do they see **adults**? Do they do **online**? What will it **cost**? | Three questions pop out beside the phone |
+| 15.03 | narrator | You **close** the app. **Again**. | 1:47am, the screen goes dark, so does the room |
+| 17.63 | narrator | Next **morning**, you try **ADHDme**. | Light sweeps in; the kitchen table; the app opens |
+| 20.68 | narrator | No **tick** boxes. You just **tell** it what you need. | A tick-box form is flicked away; you hold the mic |
+| 24.40 | you | I'm **thirty-four**, and I think I've had this since **school**. I work **nights**, so **online** is easier. I'd feel better seeing a **woman**. And I need to know the **cost** before I **book**. | Your words transcribe as you say them |
+| 33.90 | narrator | It **picks** out what matters to you. | Four phrases light up and lift out as chips |
+| 36.25 | narrator | Then builds a **short** list out of what you actually **said**. | Three cards; dashed links from each chip into each card |
+| 40.00 | narrator | Each one **trained** in ADHD, and **interviewed** for how they practise. | Both checks stamped onto every card |
+| 44.97 | narrator | The **price** is on it, before you book. | The price row lights on every card |
+| 47.66 | narrator | You still make the **call**. | You open the first match: "You book with them directly." |
+| 49.46 | narrator | But this time, you **know** who you're **calling**. | Call clinic; Australian ringback; the phone goes to your ear |
+| 52.48 | narrator | **ADHDme**. The list is **free** to use. | The lockup from `src/adhd/graphics/Logo.tsx`; the standard line |
+
+## Script: `space/`
+
+The narrator is the same blend, at 163 wpm.
 
 | Time | Line | What it triggers |
 |---|---|---|
@@ -42,51 +89,46 @@ read correctly. Every event fires on the word in bold.
 | 48.90 | Help that's **specific**. | Pull back; the fog snaps back into a sharp Sun, flash, shockwave |
 | 50.47 | In your own **voice**. | A SPECIFIC photon crosses to YOU; voice rings |
 | 52.04 | **ADHDme**. | Title |
-| 53.57 | ADHD **care**, matched by voice. | Tagline; the music swells 5 dB and resolves; the astronaut waves |
-
-`tools/contact_sheet.py` renders one frame per beat (`contact-sheet.jpg`).
-
-### What the film does not claim
-
-The script was checked against `src/carousels/CX44WhatADirectoryCannot.tsx`,
-the list of things ADHDme says it cannot do. The film never says or shows that
-ADHDme gets anyone seen faster, guarantees availability, assesses, or treats.
-The rewind undoes the search, not a waiting list. There are no statistics on
-screen: forty tabs is a joke about a search, and the shortlist shows three pins
-without a number attached.
+| 53.57 | ADHD **care**, matched by voice. | Tagline and the standard line; the music swells 5 dB and resolves |
 
 ## Rebuild
 
 ```sh
-cd pitch-film && npm i                                  # playwright-core only
-python3 tools/voice.py --models <dir>                   # kokoro-v1.0.onnx + voices-v1.0.bin
-python3 tools/inject.py --font assets/fredoka-latin.woff2
-node tools/render.mjs events build/events.json          # the cue list the film defines
-python3 tools/audio.py                                  # music, effects, mix, master
-node tools/render.mjs frames out/frames [from] [to]     # run several ranges in parallel
-tools/encode.sh                                         # CRF 16 master, CRF 20 delivery
+cd pitch-film && npm i                                    # playwright-core only
+python3 tools/voice.py  --film pov --models <dir>         # kokoro-v1.0.onnx + voices-v1.0.bin
+python3 tools/inject.py --film pov --font inter=assets/Inter-latin.woff2 --font slab=assets/RobotoSlab-latin.woff2
+FILM=pov node tools/render.mjs events pov/build/events.json   # the cue list the film defines
+python3 tools/audio_pov.py                                # or: tools/audio.py --film space
+FILM=pov node tools/render.mjs frames pov/out/frames [from] [to]   # run several ranges in parallel
+python3 tools/contact_sheet.py --film pov pov/contact-sheet.png
+tools/encode.sh pov                                       # CRF 16 master, CRF 20 delivery
 ```
 
-Python needs `kokoro-onnx faster-whisper soundfile scipy pyloudnorm pillow`.
-Open `index.html?t=12.5` in a browser to see any single frame.
+For `space/`, inject with `--font assets/fredoka-latin.woff2` and use
+`tools/audio.py --film space`. Python needs `kokoro-onnx faster-whisper
+soundfile scipy pyloudnorm pillow`. Open `<film>/index.html?t=12.5` in a browser
+to see any single frame.
 
 ## Build notes
 
 - **Camera.** Moves ease in-out cubic, zoom is interpolated in log space, and every
-  pop is a damped spring (damping 0.42-0.5, frequency 12-16).
-- **Clocks.** There are two. Ambient time drives twinkle, spin, bob and grain. The
-  story clock drives the search, so the rewind runs the search backwards while the
-  stars keep twinkling forwards.
-- **Globe.** An orthographic sphere in a fragment shader, 4x supersampled, from a
-  4096x2048 map painted from longitude/latitude polygons. The canvas covers
-  2 x radius x zoom x 1.18 every frame, cropped only where it leaves the screen.
-- **Darkness front.** It leaves the Sun at about 47 px/s and ramps to about 470 px/s
-  near the Earth, so it crosses the planet in 0.7 s.
+  pop is a damped spring (damping 0.42-0.5, frequency 12-16). On-screen text
+  rises 1.3x its own height through a clip on ease-out-quint.
 - **Render.** Headless Chromium, with WebGL on SwiftShader and the 2D canvas on the
-  CPU. Two subframes are blended per frame (shutter 0.6), then encoded with libx264
-  at CRF 16 (master) and CRF 20 (delivery).
-- **Sound.** Everything is synthesised in `tools/audio.py`, so nothing needs a licence:
-  the music bed and one effect per event kind. The music sits 7 dB under the voice,
-  resolves on the title and swells 5 dB under it. Effects are peak-aligned to their
-  frame and sit 4-10 dB under the voice; the many tiny ticks and taps sit lower.
-  The master is -14 LUFS with a -2.2 dBTP ceiling.
+  CPU. Two subframes are blended per frame (shutter 0.6). Vignette and grain are
+  re-randomised 24 times a second. Encoded with libx264 at CRF 16 (master) and
+  CRF 20 (delivery).
+- **`space/` specifics.** It has two clocks: ambient time drives twinkle, spin and
+  grain, and a separate story clock lets the search rewind while the stars keep
+  moving. The globe is an orthographic sphere shader, 4x supersampled, from a
+  4096x2048 map painted from longitude/latitude polygons. Its canvas covers
+  2 x radius x zoom x 1.18 every frame, cropped only where it leaves the screen.
+  The darkness front ramps from about 47 px/s to about 470 px/s near the Earth.
+- **Sound.** Everything is synthesised in `tools/audio.py` and `tools/audio_pov.py`,
+  so nothing needs a licence. Music sits 7 dB under the voice and swells 5 dB
+  under the end card. Effects are peak-aligned to their frame and sit 4-10 dB
+  under the voice (room tone, ticks and taps sit lower). The master is -14 LUFS
+  with a -2.2 dBTP ceiling. Whisper still transcribes each finished mix with
+  94-96% word match.
+- **Fonts.** Fredoka and Inter (SIL OFL) and Roboto Slab (Apache 2.0) are embedded,
+  and their licences are in `assets/`.

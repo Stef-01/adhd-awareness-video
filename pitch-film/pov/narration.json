@@ -1,0 +1,35 @@
+{
+  "voices": {
+    "narrator": "bm_george:0.6,am_michael:0.4",
+    "you": "af_heart:0.6,bf_emma:0.4"
+  },
+  "langs": { "narrator": "en-gb", "you": "en-gb" },
+  "speeds": { "you": 1.04 },
+  "targetWpm": 165,
+  "gap": 0.24,
+  "revealBeat": 0.36,
+  "lead": 0.45,
+  "say": { "ADHDme": "ADHD me" },
+  "sentences": [
+    { "text": "It's one a.m., and a reel just described your whole life.", "beats": { "oneAm": "one", "reel": "reel", "whole": "whole" } },
+    { "text": "So you search for an ADHD doctor.", "beats": { "search": "search", "doctor": "doctor" } },
+    { "text": "And get a list that never ends.", "beats": { "list": "list", "ends": "ends" } },
+    { "text": "Do they see adults?", "beats": { "adults": "adults" } },
+    { "text": "Do they do online?", "beats": { "online": "online" } },
+    { "text": "What will it cost?", "beats": { "cost": "cost" } },
+    { "text": "You close the app. Again.", "beats": { "close": "close", "again": "again" } },
+    { "text": "Next morning, you try ADHDme.", "reveal": true, "beats": { "morning": "morning", "brand": "adhdme" } },
+    { "text": "No tick boxes. You just tell it what you need.", "beats": { "tick": "tick", "tell": "tell", "need": "need" } },
+    { "text": "I'm thirty-four, and I think I've had this since school.", "voice": "you", "gapBefore": 0.55, "beats": { "y34": "thirtyfour", "school": "school" } },
+    { "text": "I work nights, so online is easier.", "voice": "you", "gapBefore": 0.3, "beats": { "nights": "nights", "yOnline": "online" } },
+    { "text": "I'd feel better seeing a woman.", "voice": "you", "gapBefore": 0.3, "beats": { "woman": "woman" } },
+    { "text": "And I need to know the cost before I book.", "voice": "you", "gapBefore": 0.3, "beats": { "yCost": "cost", "book": "book" } },
+    { "text": "It picks out what matters to you.", "gapBefore": 0.45, "beats": { "picks": "picks", "matters": "matters" } },
+    { "text": "Then builds a short list out of what you actually said.", "beats": { "short": "short", "said": "said" } },
+    { "text": "Each one trained in ADHD, and interviewed for how they practise.", "beats": { "trained": "trained", "interviewed": "interviewed" } },
+    { "text": "The price is on it, before you book.", "beats": { "price": "price" } },
+    { "text": "You still make the call.", "beats": { "call": "call" } },
+    { "text": "But this time, you know who you're calling.", "beats": { "know": "know", "calling": "calling" } },
+    { "text": "ADHDme. The list is free to use.", "reveal": true, "beats": { "title": "adhdme", "free": "free" } }
+  ]
+}

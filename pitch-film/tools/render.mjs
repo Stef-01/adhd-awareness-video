@@ -4,14 +4,16 @@
 //   node tools/render.mjs events  <out.json>               the sound cues the film defines
 //   node tools/render.mjs frames  <out-dir> [from] [to]    PNG per frame at 30 fps, 2 blended subframes
 //
-// CHROMIUM_PATH overrides the browser. WebGL runs on SwiftShader when no GPU is present.
+// FILM picks the film directory (default: space). CHROMIUM_PATH overrides the browser.
+// WebGL runs on SwiftShader when no GPU is present.
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const page_url = pathToFileURL(path.join(here, '..', 'index.html')).href;
+const film = process.env.FILM || 'space';
+const page_url = pathToFileURL(path.resolve(here, '..', film, 'index.html')).href;
 const exe = process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 
 async function open() {

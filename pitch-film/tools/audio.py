@@ -4,10 +4,10 @@ Every sound here is synthesised in this file, so the soundtrack is owned
 outright and nothing needs a licence. The cue list comes from the film itself
 (tools/render.mjs events), so each effect fires on the same word as its picture.
 
-    python3 pitch-film/tools/audio.py
+    python3 pitch-film/tools/audio.py [--film pitch-film/space]
 
-Reads build/narration.wav and build/events.json.
-Writes build/soundtrack.wav (48 kHz, 24-bit stereo) and prints the loudness.
+Reads <film>/build/narration.wav and <film>/build/events.json.
+Writes <film>/build/soundtrack.wav (48 kHz, 24-bit stereo) and prints the loudness.
 
 Levels: music 7 dB under the voice, swelling 5 dB under the title. Each
 effect peak-aligned to its frame, 4-10 dB under the voice (the many tiny taps
@@ -22,7 +22,7 @@ import pyloudnorm as pyln
 import scipy.signal as sig
 import soundfile as sf
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "space"
 BUILD = ROOT / "build"
 SR = 48000
 FPS = 30
@@ -388,6 +388,12 @@ def limiter(x, ceiling_db, look=0.003, release=0.12):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--film", default=str(ROOT))
+    args = ap.parse_args()
+    global BUILD
+    BUILD = Path(args.film).resolve() / "build"
     ev = json.loads((BUILD / "events.json").read_text())
     beats = dict(ev["beats"])
     beats["_rw_start"] = ev["rw"]["start"]
@@ -449,7 +455,7 @@ def main():
     for _ in range(4):
         lufs = meter.integrated_loudness(mix)
         mix *= gain_db(-14.0 - lufs)
-        mix = limiter(mix, -2.25)
+        mix = limiter(mix, -2.6)  # AAC adds ~0.15 dB; the encoded file stays under -2.2 dBTP
     lufs = meter.integrated_loudness(mix)
     tp = true_peak(mix)
     sf.write(BUILD / "soundtrack.wav", mix.astype(np.float32), SR, subtype="PCM_24")

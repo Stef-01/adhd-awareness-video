@@ -1389,6 +1389,10 @@ function drawTitle(ctx, F) {
   const sq = 34 * clamp(spring(lt - 0.42, 0.45, 14), 0, 1.3);
   ctx.fillStyle = PAL.orange; ctx.fillRect(cx + 10, y + 52 - sq, sq, sq);
   drawPill(ctx, x, y + 138, { lines: ['ADHD CARE, MATCHED BY VOICE'], size: 34, color: PAL.teal, t0: B.tagline - 0.05 }, t);
+  // the line every ADHDme end card carries
+  ctx.save(); ctx.globalAlpha = 0.78;
+  riseLine(ctx, 'ADHDme IS A PUBLIC GOOD DIRECTORY  ·  ASSESSMENT AND DIAGNOSIS ARE MADE BY THE LISTED CLINICIANS', x, 1012, 19, PAL.teal, t - B.tagline - 0.6, { spacing: 3 });
+  ctx.restore();
 }
 
 // ---------------------------------------------------------------- effects

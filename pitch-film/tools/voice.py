@@ -5,10 +5,14 @@ with fixed gaps, finds every word's start with faster-whisper, and writes the
 beat times the animation fires on. The animation never pads to fit the voice:
 the voice sets the clock and the visuals follow it.
 
-    python3 pitch-film/tools/voice.py --models <dir with kokoro-v1.0.onnx + voices-v1.0.bin>
+    python3 pitch-film/tools/voice.py --film pitch-film/space --models <dir with kokoro-v1.0.onnx + voices-v1.0.bin>
 
-Writes pitch-film/build/narration.wav and pitch-film/build/beats.json.
+Writes <film>/build/narration.wav and <film>/build/beats.json.
 Run tools/inject.py afterwards to put the times into index.html.
+
+narration.json names its voices ("voices": {"narrator": "bm_george:0.6,...", ...})
+and a sentence can say which one reads it ("voice": "you"). Only the narrator is
+paced to targetWpm; other voices keep their own "speeds" entry.
 """
 
 import argparse
@@ -21,9 +25,9 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "space"
 BUILD = ROOT / "build"
-NUMBERS = {"40": "forty", "1": "one", "2": "two"}
+NUMBERS = {"40": "forty", "1": "one", "2": "two", "34": "thirtyfour"}
 
 
 def norm(tok):
@@ -84,10 +88,14 @@ def trim(y, sr, pre=0.02, post=0.05, floor_db=-42):
 
 
 def main():
+    global ROOT, BUILD
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", required=True)
+    ap.add_argument("--film", default=str(ROOT))
     ap.add_argument("--whisper", default="small.en")
     args = ap.parse_args()
+    ROOT = Path(args.film).resolve()
+    BUILD = ROOT / "build"
 
     from kokoro_onnx import Kokoro
     from faster_whisper import WhisperModel
@@ -96,11 +104,18 @@ def main():
     models = Path(args.models)
     kok = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
 
-    style = None
-    for part in cfg["voice"].split(","):
-        name, w = part.split(":")
-        v = kok.get_voice_style(name.strip()) * float(w)
-        style = v if style is None else style + v
+    def blend(spec):
+        style = None
+        for part in spec.split(","):
+            name, w = part.split(":")
+            v = kok.get_voice_style(name.strip()) * float(w)
+            style = v if style is None else style + v
+        return style
+
+    specs = cfg.get("voices") or {"narrator": cfg["voice"]}
+    styles = {k: blend(v) for k, v in specs.items()}
+    langs = cfg.get("langs", {})
+    fixed = cfg.get("speeds", {})
 
     def say(text):
         for k, v in cfg["say"].items():
@@ -108,19 +123,21 @@ def main():
         return text
 
     sents = cfg["sentences"]
-    words_total = sum(len(script_tokens(s["text"])) - s["text"].count("ADHDme") for s in sents)
+    who = [s.get("voice", "narrator") for s in sents]
+    words_total = sum(len(script_tokens(s["text"])) - s["text"].count("ADHDme") for s, w in zip(sents, who) if w == "narrator")
 
     def synth(speed):
         clips, sr = [], 24000
-        for s in sents:
-            y, sr = kok.create(say(s["text"]), voice=style, speed=speed, lang="en-gb")
+        for s, w in zip(sents, who):
+            sp = speed if w == "narrator" else fixed.get(w, 1.0)
+            y, sr = kok.create(say(s["text"]), voice=styles[w], speed=sp, lang=langs.get(w, "en-gb"))
             clips.append(trim(np.asarray(y, dtype=np.float32), sr))
         return clips, sr
 
     speed = 1.0
     for _ in range(3):
         clips, sr = synth(speed)
-        talk = sum(len(c) for c in clips) / sr
+        talk = sum(len(c) for c, w in zip(clips, who) if w == "narrator") / sr
         wpm = words_total / talk * 60
         print(f"speed {speed:.3f}: {talk:.2f}s of speech, {wpm:.1f} wpm", file=sys.stderr)
         if abs(wpm - cfg["targetWpm"]) < 3:
@@ -132,7 +149,7 @@ def main():
     pieces, starts, t = [np.zeros(int(lead * sr), np.float32)], [], lead
     for i, (s, c) in enumerate(zip(sents, clips)):
         if i > 0:
-            g = gap + (beat if s.get("reveal") else 0.0)
+            g = s.get("gapBefore", gap + (beat if s.get("reveal") else 0.0))
             pieces.append(np.zeros(int(round(g * sr)), np.float32))
             t += round(g * sr) / sr
         starts.append(t)
@@ -177,7 +194,7 @@ def main():
                 times[i] = prev[1] + (nxt[1] - prev[1]) * f
         heard_txt = " ".join(w.word.strip() for w in heard)
         print(f"{st:6.2f}  {s['text']}\n        heard: {heard_txt}", file=sys.stderr)
-        sentences_out.append({"text": s["text"], "start": round(st, 3), "end": round(st + dur, 3)})
+        sentences_out.append({"text": s["text"], "start": round(st, 3), "end": round(st + dur, 3), "voice": s.get("voice", "narrator")})
         counts = {}
         for (tok, raw, key), tt in zip(stoks, times):
             words_out.append({"w": raw, "t": round(st + tt, 3)})
