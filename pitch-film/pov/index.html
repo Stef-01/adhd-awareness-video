@@ -25,11 +25,11 @@ canvas{display:block}
 const W = 1920, H = 1080, FPS = 30, TAU = Math.PI * 2;
 
 // @@BEATS_START
-const BEATS = {"oneAm": 0.64, "reel": 2.32, "whole": 3.66, "search": 5.058, "doctor": 6.538, "list": 8.073, "ends": 8.973, "adults": 10.548, "online": 12.184, "listenQ": 14.21, "close": 15.281, "again": 16.161, "morning": 17.937, "brand": 19.197, "say": 21.067, "need": 21.667, "words": 22.927, "y34": 24.31, "yAdhd": 25.95, "school": 26.89, "adult": 28.164, "assessment": 28.484, "nights": 29.843, "yOnline": 31.003, "woman": 32.898, "picks": 33.895, "matters": 34.715, "writes": 35.802, "understood": 37.522, "shows": 38.921, "fits": 39.541, "why": 40.801, "trained": 42.385, "interviewed": 44.665, "call": 47.737, "know": 49.707, "calling": 50.307, "title": 51.475, "tagline": 52.965, "listenEnd": 53.485};
-const SENTENCES = [{"text": "It's one a.m., and a reel just described your whole life.", "start": 0.45, "end": 4.528, "voice": "narrator"}, {"text": "So you search for an ADHD doctor.", "start": 4.768, "end": 7.403, "voice": "narrator"}, {"text": "And get a list that never ends.", "start": 7.643, "end": 9.718, "voice": "narrator"}, {"text": "Do they see adults?", "start": 9.958, "end": 11.394, "voice": "narrator"}, {"text": "Do they do online?", "start": 11.634, "end": 13.1, "voice": "narrator"}, {"text": "Will they actually listen?", "start": 13.34, "end": 14.911, "voice": "narrator"}, {"text": "You close the app. Again.", "start": 15.151, "end": 17.107, "voice": "narrator"}, {"text": "Next morning, you try ADHDme.", "start": 17.707, "end": 20.497, "voice": "narrator"}, {"text": "You just say what you need, in your own words.", "start": 20.737, "end": 23.59, "voice": "narrator"}, {"text": "I'm thirty-four, and I think I've had ADHD since school.", "start": 24.14, "end": 27.374, "voice": "you"}, {"text": "I need an adult assessment.", "start": 27.674, "end": 29.233, "voice": "you"}, {"text": "I work nights, so it has to be online.", "start": 29.533, "end": 31.568, "voice": "you"}, {"text": "And I'd rather see a woman.", "start": 31.868, "end": 33.315, "voice": "you"}, {"text": "It picks out what matters.", "start": 33.765, "end": 35.432, "voice": "narrator"}, {"text": "And writes it back, so you know it understood.", "start": 35.672, "end": 38.331, "voice": "narrator"}, {"text": "Then it shows you who fits, and exactly why.", "start": 38.571, "end": 41.535, "voice": "narrator"}, {"text": "Each one is trained in ADHD, and interviewed for how they practise.", "start": 41.775, "end": 46.567, "voice": "narrator"}, {"text": "You still make the call.", "start": 46.807, "end": 48.317, "voice": "narrator"}, {"text": "But this time, you know who you're calling.", "start": 48.557, "end": 50.875, "voice": "narrator"}, {"text": "ADHDme. Doctors who listen.", "start": 51.475, "end": 54.036, "voice": "narrator"}];
-const WORDS = [{"w": "It's", "t": 0.45, "s": 0}, {"w": "one", "t": 0.64, "s": 0}, {"w": "a.m.,", "t": 1.474, "s": 0}, {"w": "and", "t": 2.1, "s": 0}, {"w": "a", "t": 2.18, "s": 0}, {"w": "reel", "t": 2.32, "s": 0}, {"w": "just", "t": 2.52, "s": 0}, {"w": "described", "t": 2.88, "s": 0}, {"w": "your", "t": 3.4, "s": 0}, {"w": "whole", "t": 3.66, "s": 0}, {"w": "life.", "t": 3.92, "s": 0}, {"w": "So", "t": 4.768, "s": 1}, {"w": "you", "t": 4.918, "s": 1}, {"w": "search", "t": 5.058, "s": 1}, {"w": "for", "t": 5.318, "s": 1}, {"w": "an", "t": 5.618, "s": 1}, {"w": "ADHD", "t": 5.818, "s": 1}, {"w": "doctor.", "t": 6.538, "s": 1}, {"w": "And", "t": 7.643, "s": 2}, {"w": "get", "t": 7.773, "s": 2}, {"w": "a", "t": 7.933, "s": 2}, {"w": "list", "t": 8.073, "s": 2}, {"w": "that", "t": 8.313, "s": 2}, {"w": "never", "t": 8.653, "s": 2}, {"w": "ends.", "t": 8.973, "s": 2}, {"w": "Do", "t": 9.958, "s": 3}, {"w": "they", "t": 10.088, "s": 3}, {"w": "see", "t": 10.248, "s": 3}, {"w": "adults?", "t": 10.548, "s": 3}, {"w": "Do", "t": 11.634, "s": 4}, {"w": "they", "t": 11.744, "s": 4}, {"w": "do", "t": 11.904, "s": 4}, {"w": "online?", "t": 12.184, "s": 4}, {"w": "Will", "t": 13.34, "s": 5}, {"w": "they", "t": 13.49, "s": 5}, {"w": "actually", "t": 13.67, "s": 5}, {"w": "listen?", "t": 14.21, "s": 5}, {"w": "You", "t": 15.151, "s": 6}, {"w": "close", "t": 15.281, "s": 6}, {"w": "the", "t": 15.581, "s": 6}, {"w": "app.", "t": 15.821, "s": 6}, {"w": "Again.", "t": 16.161, "s": 6}, {"w": "Next", "t": 17.707, "s": 7}, {"w": "morning,", "t": 17.937, "s": 7}, {"w": "you", "t": 18.837, "s": 7}, {"w": "try", "t": 18.897, "s": 7}, {"w": "ADHDme.", "t": 19.197, "s": 7}, {"w": "ADHDme.", "t": 19.197, "s": 7}, {"w": "You", "t": 20.737, "s": 8}, {"w": "just", "t": 20.867, "s": 8}, {"w": "say", "t": 21.067, "s": 8}, {"w": "what", "t": 21.307, "s": 8}, {"w": "you", "t": 21.507, "s": 8}, {"w": "need,", "t": 21.667, "s": 8}, {"w": "in", "t": 21.987, "s": 8}, {"w": "your", "t": 22.487, "s": 8}, {"w": "own", "t": 22.687, "s": 8}, {"w": "words.", "t": 22.927, "s": 8}, {"w": "I'm", "t": 24.14, "s": 9}, {"w": "thirty-four,", "t": 24.31, "s": 9}, {"w": "and", "t": 24.67, "s": 9}, {"w": "I", "t": 25.25, "s": 9}, {"w": "think", "t": 25.41, "s": 9}, {"w": "I've", "t": 25.57, "s": 9}, {"w": "had", "t": 25.79, "s": 9}, {"w": "ADHD", "t": 25.95, "s": 9}, {"w": "since", "t": 26.55, "s": 9}, {"w": "school.", "t": 26.89, "s": 9}, {"w": "I", "t": 27.674, "s": 10}, {"w": "need", "t": 27.804, "s": 10}, {"w": "an", "t": 28.004, "s": 10}, {"w": "adult", "t": 28.164, "s": 10}, {"w": "assessment.", "t": 28.484, "s": 10}, {"w": "I", "t": 29.533, "s": 11}, {"w": "work", "t": 29.663, "s": 11}, {"w": "nights,", "t": 29.843, "s": 11}, {"w": "so", "t": 30.363, "s": 11}, {"w": "it", "t": 30.523, "s": 11}, {"w": "has", "t": 30.603, "s": 11}, {"w": "to", "t": 30.743, "s": 11}, {"w": "be", "t": 30.883, "s": 11}, {"w": "online.", "t": 31.003, "s": 11}, {"w": "And", "t": 31.868, "s": 12}, {"w": "I'd", "t": 31.998, "s": 12}, {"w": "rather", "t": 32.278, "s": 12}, {"w": "see", "t": 32.438, "s": 12}, {"w": "a", "t": 32.778, "s": 12}, {"w": "woman.", "t": 32.898, "s": 12}, {"w": "It", "t": 33.765, "s": 13}, {"w": "picks", "t": 33.895, "s": 13}, {"w": "out", "t": 34.135, "s": 13}, {"w": "what", "t": 34.435, "s": 13}, {"w": "matters.", "t": 34.715, "s": 13}, {"w": "And", "t": 35.672, "s": 14}, {"w": "writes", "t": 35.802, "s": 14}, {"w": "it", "t": 36.082, "s": 14}, {"w": "back,", "t": 36.282, "s": 14}, {"w": "so", "t": 36.922, "s": 14}, {"w": "you", "t": 37.062, "s": 14}, {"w": "know", "t": 37.202, "s": 14}, {"w": "it", "t": 37.362, "s": 14}, {"w": "understood.", "t": 37.522, "s": 14}, {"w": "Then", "t": 38.571, "s": 15}, {"w": "it", "t": 38.761, "s": 15}, {"w": "shows", "t": 38.921, "s": 15}, {"w": "you", "t": 39.181, "s": 15}, {"w": "who", "t": 39.421, "s": 15}, {"w": "fits,", "t": 39.541, "s": 15}, {"w": "and", "t": 39.901, "s": 15}, {"w": "exactly", "t": 40.401, "s": 15}, {"w": "why.", "t": 40.801, "s": 15}, {"w": "Each", "t": 41.775, "s": 16}, {"w": "one", "t": 41.965, "s": 16}, {"w": "is", "t": 42.205, "s": 16}, {"w": "trained", "t": 42.385, "s": 16}, {"w": "in", "t": 42.825, "s": 16}, {"w": "ADHD,", "t": 43.105, "s": 16}, {"w": "and", "t": 43.785, "s": 16}, {"w": "interviewed", "t": 44.665, "s": 16}, {"w": "for", "t": 45.105, "s": 16}, {"w": "how", "t": 45.425, "s": 16}, {"w": "they", "t": 45.625, "s": 16}, {"w": "practise.", "t": 45.961, "s": 16}, {"w": "You", "t": 46.807, "s": 17}, {"w": "still", "t": 46.937, "s": 17}, {"w": "make", "t": 47.257, "s": 17}, {"w": "the", "t": 47.537, "s": 17}, {"w": "call.", "t": 47.737, "s": 17}, {"w": "But", "t": 48.557, "s": 18}, {"w": "this", "t": 48.647, "s": 18}, {"w": "time,", "t": 48.867, "s": 18}, {"w": "you", "t": 49.527, "s": 18}, {"w": "know", "t": 49.707, "s": 18}, {"w": "who", "t": 49.867, "s": 18}, {"w": "you're", "t": 50.047, "s": 18}, {"w": "calling.", "t": 50.307, "s": 18}, {"w": "ADHDme.", "t": 51.475, "s": 19}, {"w": "ADHDme.", "t": 51.475, "s": 19}, {"w": "Doctors", "t": 52.965, "s": 19}, {"w": "who", "t": 53.205, "s": 19}, {"w": "listen.", "t": 53.485, "s": 19}];
-const VOICE_END = 54.036;
-const DURATION = 58.04;
+const BEATS = {"oneAm": 0.56, "reel": 2.117, "whole": 3.595, "search": 4.921, "doctor": 6.361, "list": 7.848, "ends": 8.728, "adults": 10.195, "online": 11.813, "cost": 13.474, "close": 14.48, "again": 15.32, "morning": 17.04, "brand": 18.26, "tick": 20.01, "boxes": 20.27, "tell": 21.59, "need": 22.27, "y34": 23.422, "yAdhd": 25.022, "school": 25.962, "nights": 27.008, "yOnline": 27.628, "woman": 30.05, "yCost": 31.542, "book": 32.362, "picks": 33.271, "matters": 34.031, "short": 36.054, "said": 38.114, "trained": 39.307, "interviewed": 41.507, "price": 43.645, "before": 44.645, "call": 46.95, "know": 48.86, "calling": 49.46, "hi": 50.973, "walsh": 52.843, "title": 54.286, "free": 55.726};
+const SENTENCES = [{"text": "It's one a.m.", "start": 0.35, "end": 1.885, "voice": "narrator"}, {"text": "A reel just described your whole life.", "start": 2.005, "end": 4.411, "voice": "narrator"}, {"text": "So you search for an ADHD doctor.", "start": 4.631, "end": 7.198, "voice": "narrator"}, {"text": "And get a list that never ends.", "start": 7.418, "end": 9.425, "voice": "narrator"}, {"text": "Do they see adults?", "start": 9.645, "end": 11.023, "voice": "narrator"}, {"text": "Do they do online?", "start": 11.243, "end": 12.684, "voice": "narrator"}, {"text": "What will it cost?", "start": 12.904, "end": 14.13, "voice": "narrator"}, {"text": "You close the app. Again.", "start": 14.35, "end": 16.23, "voice": "narrator"}, {"text": "Next morning, you try ADHDme.", "start": 16.81, "end": 19.52, "voice": "narrator"}, {"text": "No tick boxes. You just tell it what you need.", "start": 19.74, "end": 22.752, "voice": "narrator"}, {"text": "I'm thirty-four, and I think I've had ADHD since school.", "start": 23.252, "end": 26.438, "voice": "you"}, {"text": "I work nights, so online is easier.", "start": 26.698, "end": 28.68, "voice": "you"}, {"text": "I'd feel better seeing a woman.", "start": 28.94, "end": 30.452, "voice": "you"}, {"text": "And I need to know the cost before I book.", "start": 30.712, "end": 32.741, "voice": "you"}, {"text": "It picks out what matters to you.", "start": 33.141, "end": 35.114, "voice": "narrator"}, {"text": "Then builds a short list out of what you actually said.", "start": 35.364, "end": 38.607, "voice": "narrator"}, {"text": "Each one trained in ADHD, and interviewed for how they practise.", "start": 38.857, "end": 43.315, "voice": "narrator"}, {"text": "The price is on it, before you book.", "start": 43.535, "end": 45.8, "voice": "narrator"}, {"text": "You still make the call.", "start": 46.02, "end": 47.53, "voice": "narrator"}, {"text": "But this time, you know who you're calling.", "start": 47.75, "end": 50.023, "voice": "narrator"}, {"text": "Hi, I'd like to book in with Doctor Walsh.", "start": 50.973, "end": 53.176, "voice": "you"}, {"text": "ADHDme. The list is free to use.", "start": 53.756, "end": 56.725, "voice": "narrator"}];
+const WORDS = [{"w": "It's", "t": 0.35, "s": 0}, {"w": "one", "t": 0.56, "s": 0}, {"w": "a.m.", "t": 1.317, "s": 0}, {"w": "A", "t": 2.005, "s": 1}, {"w": "reel", "t": 2.117, "s": 1}, {"w": "just", "t": 2.395, "s": 1}, {"w": "described", "t": 2.735, "s": 1}, {"w": "your", "t": 3.315, "s": 1}, {"w": "whole", "t": 3.595, "s": 1}, {"w": "life.", "t": 3.875, "s": 1}, {"w": "So", "t": 4.631, "s": 2}, {"w": "you", "t": 4.761, "s": 2}, {"w": "search", "t": 4.921, "s": 2}, {"w": "for", "t": 5.161, "s": 2}, {"w": "an", "t": 5.461, "s": 2}, {"w": "ADHD", "t": 5.641, "s": 2}, {"w": "doctor.", "t": 6.361, "s": 2}, {"w": "And", "t": 7.418, "s": 3}, {"w": "get", "t": 7.548, "s": 3}, {"w": "a", "t": 7.688, "s": 3}, {"w": "list", "t": 7.848, "s": 3}, {"w": "that", "t": 8.068, "s": 3}, {"w": "never", "t": 8.428, "s": 3}, {"w": "ends.", "t": 8.728, "s": 3}, {"w": "Do", "t": 9.645, "s": 4}, {"w": "they", "t": 9.735, "s": 4}, {"w": "see", "t": 9.915, "s": 4}, {"w": "adults?", "t": 10.195, "s": 4}, {"w": "Do", "t": 11.243, "s": 5}, {"w": "they", "t": 11.353, "s": 5}, {"w": "do", "t": 11.513, "s": 5}, {"w": "online?", "t": 11.813, "s": 5}, {"w": "What", "t": 12.904, "s": 6}, {"w": "will", "t": 13.094, "s": 6}, {"w": "it", "t": 13.294, "s": 6}, {"w": "cost?", "t": 13.474, "s": 6}, {"w": "You", "t": 14.35, "s": 7}, {"w": "close", "t": 14.48, "s": 7}, {"w": "the", "t": 14.76, "s": 7}, {"w": "app.", "t": 14.98, "s": 7}, {"w": "Again.", "t": 15.32, "s": 7}, {"w": "Next", "t": 16.81, "s": 8}, {"w": "morning,", "t": 17.04, "s": 8}, {"w": "you", "t": 17.9, "s": 8}, {"w": "try", "t": 17.94, "s": 8}, {"w": "ADHDme.", "t": 18.26, "s": 8}, {"w": "ADHDme.", "t": 18.26, "s": 8}, {"w": "No", "t": 19.74, "s": 9}, {"w": "tick", "t": 20.01, "s": 9}, {"w": "boxes.", "t": 20.27, "s": 9}, {"w": "You", "t": 21.27, "s": 9}, {"w": "just", "t": 21.37, "s": 9}, {"w": "tell", "t": 21.59, "s": 9}, {"w": "it", "t": 21.81, "s": 9}, {"w": "what", "t": 21.93, "s": 9}, {"w": "you", "t": 22.09, "s": 9}, {"w": "need.", "t": 22.27, "s": 9}, {"w": "I'm", "t": 23.252, "s": 10}, {"w": "thirty-four,", "t": 23.422, "s": 10}, {"w": "and", "t": 23.862, "s": 10}, {"w": "I", "t": 24.342, "s": 10}, {"w": "think", "t": 24.502, "s": 10}, {"w": "I've", "t": 24.642, "s": 10}, {"w": "had", "t": 24.882, "s": 10}, {"w": "ADHD", "t": 25.022, "s": 10}, {"w": "since", "t": 25.582, "s": 10}, {"w": "school.", "t": 25.962, "s": 10}, {"w": "I", "t": 26.698, "s": 11}, {"w": "work", "t": 26.828, "s": 11}, {"w": "nights,", "t": 27.008, "s": 11}, {"w": "so", "t": 27.428, "s": 11}, {"w": "online", "t": 27.628, "s": 11}, {"w": "is", "t": 27.968, "s": 11}, {"w": "easier.", "t": 28.228, "s": 11}, {"w": "I'd", "t": 28.94, "s": 12}, {"w": "feel", "t": 29.13, "s": 12}, {"w": "better", "t": 29.27, "s": 12}, {"w": "seeing", "t": 29.61, "s": 12}, {"w": "a", "t": 29.85, "s": 12}, {"w": "woman.", "t": 30.05, "s": 12}, {"w": "And", "t": 30.712, "s": 13}, {"w": "I", "t": 30.822, "s": 13}, {"w": "need", "t": 30.942, "s": 13}, {"w": "to", "t": 31.082, "s": 13}, {"w": "know", "t": 31.242, "s": 13}, {"w": "the", "t": 31.382, "s": 13}, {"w": "cost", "t": 31.542, "s": 13}, {"w": "before", "t": 31.822, "s": 13}, {"w": "I", "t": 32.182, "s": 13}, {"w": "book.", "t": 32.362, "s": 13}, {"w": "It", "t": 33.141, "s": 14}, {"w": "picks", "t": 33.271, "s": 14}, {"w": "out", "t": 33.471, "s": 14}, {"w": "what", "t": 33.751, "s": 14}, {"w": "matters", "t": 34.031, "s": 14}, {"w": "to", "t": 34.411, "s": 14}, {"w": "you.", "t": 34.731, "s": 14}, {"w": "Then", "t": 35.364, "s": 15}, {"w": "builds", "t": 35.554, "s": 15}, {"w": "a", "t": 35.934, "s": 15}, {"w": "short", "t": 36.054, "s": 15}, {"w": "list", "t": 36.414, "s": 15}, {"w": "out", "t": 36.714, "s": 15}, {"w": "of", "t": 37.234, "s": 15}, {"w": "what", "t": 37.374, "s": 15}, {"w": "you", "t": 37.514, "s": 15}, {"w": "actually", "t": 37.674, "s": 15}, {"w": "said.", "t": 38.114, "s": 15}, {"w": "Each", "t": 38.857, "s": 16}, {"w": "one", "t": 39.027, "s": 16}, {"w": "trained", "t": 39.307, "s": 16}, {"w": "in", "t": 39.767, "s": 16}, {"w": "ADHD,", "t": 40.027, "s": 16}, {"w": "and", "t": 40.707, "s": 16}, {"w": "interviewed", "t": 41.507, "s": 16}, {"w": "for", "t": 41.927, "s": 16}, {"w": "how", "t": 42.227, "s": 16}, {"w": "they", "t": 42.407, "s": 16}, {"w": "practise.", "t": 42.731, "s": 16}, {"w": "The", "t": 43.535, "s": 17}, {"w": "price", "t": 43.645, "s": 17}, {"w": "is", "t": 43.965, "s": 17}, {"w": "on", "t": 44.165, "s": 17}, {"w": "it,", "t": 44.405, "s": 17}, {"w": "before", "t": 44.645, "s": 17}, {"w": "you", "t": 45.105, "s": 17}, {"w": "book.", "t": 45.325, "s": 17}, {"w": "You", "t": 46.02, "s": 18}, {"w": "still", "t": 46.15, "s": 18}, {"w": "make", "t": 46.47, "s": 18}, {"w": "the", "t": 46.75, "s": 18}, {"w": "call.", "t": 46.95, "s": 18}, {"w": "But", "t": 47.75, "s": 19}, {"w": "this", "t": 47.84, "s": 19}, {"w": "time,", "t": 48.04, "s": 19}, {"w": "you", "t": 48.76, "s": 19}, {"w": "know", "t": 48.86, "s": 19}, {"w": "who", "t": 49.04, "s": 19}, {"w": "you're", "t": 49.22, "s": 19}, {"w": "calling.", "t": 49.46, "s": 19}, {"w": "Hi,", "t": 50.973, "s": 20}, {"w": "I'd", "t": 51.483, "s": 20}, {"w": "like", "t": 51.623, "s": 20}, {"w": "to", "t": 51.743, "s": 20}, {"w": "book", "t": 51.883, "s": 20}, {"w": "in", "t": 52.023, "s": 20}, {"w": "with", "t": 52.183, "s": 20}, {"w": "Doctor", "t": 52.458, "s": 20}, {"w": "Walsh.", "t": 52.843, "s": 20}, {"w": "ADHDme.", "t": 54.286, "s": 21}, {"w": "ADHDme.", "t": 54.286, "s": 21}, {"w": "The", "t": 55.166, "s": 21}, {"w": "list", "t": 55.266, "s": 21}, {"w": "is", "t": 55.466, "s": 21}, {"w": "free", "t": 55.726, "s": 21}, {"w": "to", "t": 55.946, "s": 21}, {"w": "use.", "t": 56.146, "s": 21}];
+const VOICE_END = 56.725;
+const DURATION = 60.02;
 // @@BEATS_END
 const B = BEATS;
 
@@ -164,6 +164,16 @@ function drawNight(c, F) {
     if (on) { c.fillStyle = `rgba(242,166,89,${0.35 + 0.4 * r()})`; c.fillRect(x, y, 6, 8); }
   }
   c.fillStyle = '#1b2a32'; c.fillRect(1576, 66, 8, 308); c.fillRect(1356, 216, 448, 8);
+  // the bedside table, the lamp off, a glass of water, the charger
+  c.fillStyle = '#22323b'; rr(c, 36, 468, 310, 26, 8); c.fill(); c.fillStyle = '#1b2a32'; c.fillRect(66, 494, 250, 220);
+  c.fillStyle = 'rgba(233,214,180,0.1)'; c.fillRect(36, 468, 310, 4);
+  c.fillStyle = '#2a3d47'; c.beginPath(); c.moveTo(128, 372); c.lineTo(232, 372); c.lineTo(258, 452); c.lineTo(102, 452); c.closePath(); c.fill();
+  c.fillStyle = 'rgba(233,214,180,0.12)'; c.beginPath(); c.moveTo(212, 372); c.lineTo(232, 372); c.lineTo(258, 452); c.lineTo(236, 452); c.closePath(); c.fill();
+  c.fillStyle = '#1a272e'; c.fillRect(176, 452, 9, 10); c.beginPath(); c.ellipse(180, 466, 40, 7, 0, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(150,185,198,0.14)'; rr(c, 272, 428, 32, 40, 4); c.fill();
+  c.fillStyle = 'rgba(190,215,225,0.1)'; c.fillRect(275, 446, 26, 2);
+  c.strokeStyle = '#0d151a'; c.lineWidth = 5; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(318, 494); c.bezierCurveTo(430, 560, 520, 610, 660, 660); c.stroke();
   // the bed
   c.fillStyle = '#16222a'; c.fillRect(-400, 640, 2800, 900);
   c.fillStyle = '#1c2a33';
@@ -206,6 +216,14 @@ function drawMorning(c, F) {
     c.beginPath(); c.moveTo(x0, 420); c.lineTo(x0 + w, 420); c.lineTo(x0 + w + 900, 1300); c.lineTo(x0 + 900, 1300); c.closePath(); c.fill();
   }
   c.restore();
+  // dust turning in the light, above the table
+  for (let i = 0; i < 48; i++) {
+    const beam = i % 2, x0 = beam ? 560 : 300, bw = beam ? 120 : 210;
+    const u = 0.31 * ((hash(i * 13 + 1) + F.t * 0.01 * (0.5 + hash(i * 7 + 2))) % 1);
+    const v = clamp(hash(i * 5 + 3) + 0.06 * Math.sin(F.t * (0.4 + 0.5 * hash(i)) + i));
+    const x = x0 + u * 900 + v * bw + 10 * Math.sin(F.t * 0.35 + i), y = 420 + u * 880 - 14 * Math.sin(F.t * 0.27 + i * 0.7);
+    c.fillStyle = `rgba(255,243,218,${0.2 + 0.28 * hash(i * 3 + 7)})`; circle(c, x, y, 1.3 + 1.8 * hash(i * 11 + 5)); c.fill();
+  }
   // the table
   const tg = c.createLinearGradient(0, 700, 0, 1300);
   tg.addColorStop(0, '#E0A458'); tg.addColorStop(1, '#B98436');
@@ -453,6 +471,13 @@ function portrait(c, x, y, w, h, kind) {
     c.bezierCurveTo(cx + r * 1.35, sy + r * 0.5, cx + r * 1.5, hy + r * 1.3, cx + r * 1.15, hy - r * 0.4);
     c.closePath(); c.fill();
   }
+  if (P.style === 'bob') {
+    c.beginPath(); c.moveTo(cx - r * 1.15, hy - r * 0.4);
+    c.bezierCurveTo(cx - r * 1.38, hy + r * 0.6, cx - r * 1.28, hy + r * 1.1, cx - r * 0.98, hy + r * 1.28);
+    c.lineTo(cx + r * 0.98, hy + r * 1.28);
+    c.bezierCurveTo(cx + r * 1.28, hy + r * 1.1, cx + r * 1.38, hy + r * 0.6, cx + r * 1.15, hy - r * 0.4);
+    c.closePath(); c.fill();
+  }
   if (P.style === 'bun') { circle(c, cx + r * 0.15, hy - r * 1.22, r * 0.48); c.fill(); }
   if (P.style === 'curly') for (let i = 0; i < 11; i++) { const a = Math.PI * (0.95 + i * 0.11); circle(c, cx + Math.cos(a) * r * 1.05, hy - r * 0.15 + Math.sin(a) * r * 1.1, r * 0.42); c.fill(); }
   // shoulders, then the neck and a crew neckline
@@ -474,7 +499,7 @@ function portrait(c, x, y, w, h, kind) {
   // hair in front
   c.fillStyle = P.hair;
   c.beginPath();
-  if (P.style === 'long') {
+  if (P.style === 'long' || P.style === 'bob') {
     c.moveTo(cx - r * 1.0, hy + r * 0.35);
     c.bezierCurveTo(cx - r * 1.18, hy - r * 1.2, cx - r * 0.2, hy - r * 1.42, cx + r * 0.35, hy - r * 1.16);
     c.bezierCurveTo(cx + r * 1.0, hy - r * 0.98, cx + r * 1.15, hy - r * 0.3, cx + r * 1.0, hy + r * 0.45);
@@ -509,6 +534,8 @@ const PEOPLE = [
   { style: 'curly', bg: ['#e9d6b4', '#c9a874'], hair: '#1f1a17', skin: '#a8714f', shade: '#8d5b3d', top: '#6d3f1f' },
   { style: 'short', bg: ['#d8d1e6', '#a99cc4'], hair: '#5a4636', skin: '#d9a888', shade: '#be8b6a', top: '#25455e' },
   { style: 'bun', bg: ['#f2c9a8', '#d99a72'], hair: '#2c2420', skin: '#c48a68', shade: '#a87052', top: '#f3f7fb' },
+  { style: 'bun', bg: ['#c7d6c3', '#86a283'], hair: '#1b1512', skin: '#8d5b3d', shade: '#74472d', top: '#ead9bd' },
+  { style: 'bob', bg: ['#d9d2e8', '#a99cc4'], hair: '#16120f', skin: '#e9c6a6', shade: '#cfa283', top: '#3e5a66' },
 ];
 // the home screen, the text box you talk to
 const HOME_ROWS = ['ADHD assessment as an adult', 'My child might have ADHD', 'ADHD medication, already diagnosed', 'An ADHD coach, lived experience'];
@@ -518,13 +545,13 @@ function homeUI(c, t, F) {
   uiStatus(c, '7:43', false);
   ['What ADHD', 'support do', 'you need?'].forEach((l, i) => uiText(c, l, 16, 75 + i * 41, 34, 700, UI.ink));
   const heard = T_WORDS.filter(w => t >= w.t).length, filled = heard > 0;
-  const listening = t > B.need + 0.12 && t < B.woman + 0.9;
+  const listening = t > T.mic && t < T.micOff;
   c.fillStyle = UI.field; rr(c, 16, 202, 358, 126, 12); c.fill();
   c.strokeStyle = '#cacacd'; c.lineWidth = 1; rr(c, 16.5, 202.5, 357, 125, 12); c.stroke();
   if (!filled) uiText(c, listening ? 'Listening…' : 'Assessment, medication, coaching…', 33, 229, 17, 400, UI.ph);
   // the words that matter get marked, one phrase after another
   for (let i = 0; i < PHRASES.length; i++) {
-    const u = outCubic(inv(B.picks - 0.1 + 0.14 * i, B.picks + 0.3 + 0.14 * i, t));
+    const u = outCubic(inv(B.picks - 0.15 + 0.12 * i, B.picks + 0.23 + 0.12 * i, t));
     markPhrase(c, T_WORDS, PHRASES[i].words, u, 33, 218, 22);
   }
   uiFont(c, 17, 400); c.textBaseline = 'middle'; c.textAlign = 'left';
@@ -534,12 +561,12 @@ function homeUI(c, t, F) {
     c.fillText(w.text, 33 + w.x, 229 + w.line * 22);
   }
   c.globalAlpha = 1; c.letterSpacing = '0px';
-  // the microphone: "Speak instead"
+  // the microphone. Its listening state is the film's own: the live site needs a real microphone to show one
   if (listening) {
-    for (let k = 0; k < 3; k++) { const u = ((t - B.need) * 1.1 + k / 3) % 1; c.strokeStyle = `rgba(29,29,31,${0.3 * (1 - u)})`; c.lineWidth = 1.5; circle(c, 349, 303, 16 + 16 * u); c.stroke(); }
-    c.fillStyle = UI.ink; circle(c, 349, 303, 16 * (1 + 0.1 * kick(t - B.need - 0.12, 0.5, 18))); c.fill();
+    for (let k = 0; k < 3; k++) { const u = ((t - T.mic) * 1.1 + k / 3) % 1; c.strokeStyle = `rgba(0,102,204,${0.34 * (1 - u)})`; c.lineWidth = 1.6; circle(c, 349, 303, 12 + 14 * u); c.stroke(); }
+    c.fillStyle = 'rgba(0,102,204,0.13)'; circle(c, 349, 303, 13 * (1 + 0.12 * kick(t - T.mic, 0.5, 18))); c.fill();
   }
-  const mc = listening ? '#ffffff' : UI.grey;
+  const mc = listening ? UI.blue : UI.grey;
   c.strokeStyle = mc; c.fillStyle = mc; c.lineWidth = 1.7; c.lineCap = 'round';
   rr(c, 345, 292, 8, 14, 4); listening ? c.fill() : c.stroke();
   c.beginPath(); c.arc(349, 301, 7.5, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
@@ -563,68 +590,30 @@ function homeUI(c, t, F) {
   });
   tabBar(c);
 }
-// a step that narrows it down, optional
-// copied from the live flow; the phone's status bar pushes it down by NY
-const NARROW = [
-  { title: ['Have you had care', 'for this before?'], rows: [
-    { t: ['No, this is my first time'] }, { t: ['Yes, I’ve seen someone before'] }, { t: ['I see someone now and want a', 'change'] }] },
-  { title: ['What kind of care', 'do you want?'], rows: [
-    { t: ['Medication, or a review of it'], s: ['Psychiatrists and GPs'] },
-    { t: ['An assessment or diagnosis'], s: ['Such as ADHD or autism'] },
-    { t: ['Talking it through'], s: ['Psychologists and counsellors, with a GP', 'referral'] },
-    { t: ['I’d like to talk to someone first'] }, { t: ['I’m open to either'] }] },
-];
-const NY = 42;
-function narrowUI(c, t, step, tapAt) {
-  c.fillStyle = '#ffffff'; c.fillRect(0, 0, 390, 844);
-  uiStatus(c, '7:43', false);
-  c.save(); c.shadowColor = 'rgba(0,0,0,0.1)'; c.shadowBlur = 20; c.shadowOffsetY = 6;
-  c.fillStyle = 'rgba(255,255,255,0.95)'; circle(c, 38, 72, 22); c.fill(); c.restore();
-  c.strokeStyle = UI.ink; c.lineWidth = 2.2; c.lineCap = 'round'; c.lineJoin = 'round';
-  c.beginPath(); c.moveTo(41, 64); c.lineTo(33, 72); c.lineTo(41, 80); c.stroke();
-  uiText(c, `${step + 1} of 5`, 195, 30 + NY, 17, 600, UI.ink, 'center');
-  c.fillStyle = 'rgba(118,118,128,0.12)'; rr(c, 16, 64 + NY, 358, 4, 2); c.fill();
-  if (step > 0) { c.fillStyle = UI.ink; rr(c, 16, 64 + NY, 358 * step / 5, 4, 2); c.fill(); }
-  const N = NARROW[step];
-  N.title.forEach((l, i) => uiText(c, l, 16, 117 + NY + i * 34, 28, 700, UI.ink));
-  let y = 192 + NY;
-  const hs = N.rows.map(r => 30 + 22 * r.t.length + 21 * (r.s ? r.s.length : 0));
-  c.save();
-  c.beginPath(); c.roundRect(16, y, 358, hs.reduce((a, b) => a + b, 0), 22); c.clip();
-  c.fillStyle = UI.fill; c.fillRect(16, y, 358, 1000);
-  N.rows.forEach((r, i) => {
-    const h = hs[i];
-    let ly = y + 25.5;
-    r.t.forEach(l => { uiText(c, l, 32, ly, 17, 400, UI.ink); ly += 22; });
-    ly += 1;
-    if (r.s) r.s.forEach(l => { uiText(c, l, 32, ly, 15, 400, UI.grey); ly += 20; });
-    y += h;
-    if (i < N.rows.length - 1) { c.fillStyle = UI.line; c.fillRect(32, y - 0.5, 342, 0.7); }
-  });
-  c.restore();
-  // a text button dims while your thumb is on it
-  c.globalAlpha = tapAt == null ? 1 : 1 - 0.55 * smooth(tapAt - 0.06, tapAt, t);
-  uiText(c, 'Skip to my picks', 195, 805, 17, 600, UI.blue, 'center');
-  c.globalAlpha = 1;
-}
 // your picks: what it understood, then who fits and why
-// A demo clinician stands in for the live top pick, who is a real person.
-const DOC = {
-  name: 'Dr Erin Walsh', role: 'Psychiatrist · Telehealth', place: 'Online, anywhere in Australia', person: 0,
-  quote: '“Unhurried telehealth psychiatry for adults, with time to understand your whole story before anything is decided.”',
+// Demo clinicians stand in for the live picks, who are named people with photos.
+const PICKS = [
+  { label: 'Your top pick', n: '1 of 3', name: 'Dr Erin Walsh', role: 'Psychiatrist · Telehealth', place: 'Online, anywhere in Australia', person: 0,
+    quote: '“Unhurried telehealth psychiatry for adults, with time to understand the whole story.”', fee: '$720 first visit' },
+  { label: 'Your second pick', n: '2 of 3', name: 'Hannah Okafor', role: 'Clinical psychologist · Telehealth', place: 'Online, anywhere in Australia', person: 5,
+    quote: '“Calm, clear assessments, with every step explained before it happens.”', fee: '$290 first visit' },
+  { label: 'Your third pick', n: '3 of 3', name: 'Dr Lucy Tran', role: 'Psychiatrist · Telehealth', place: 'Online, from Melbourne', person: 6,
+    quote: '“Plain-spoken psychiatry, with real attention to how ADHD shows up at work.”', fee: '$650 first visit' },
+];
+const DOC = Object.assign({}, PICKS[0], {
   outside: ['Outside the clinic', 'Swims most mornings, and is slowly learning the cello.'],
   phone: '(02) 5550 4217',
-};
+});
 const SEARCHED = 'ADHD, a doctor with telehealth and with woman doctor.';   // what the live parser writes back for this request
-const SEARCH_KEYS = [[0], [], [4], [7, 8]];   // which of its words each of your phrases became
+const SEARCH_KEYS = [[], [0], [4], [7, 8], []];   // the words each chip became: Adults, ADHD, Telehealth, A woman, Cost first
 const HIGHLIGHTS = [
-  { title: 'Sees ADHD', sub: 'Matches what you asked for', icon: 'plus', match: 0 },
-  { title: 'Sees adults', sub: 'Matches what you asked for', icon: 'people', match: 1 },
+  { title: 'Sees ADHD', sub: 'Matches what you asked for', icon: 'plus', match: 1 },
   { title: 'Telehealth only', sub: 'Matches what you asked for', icon: 'doc', match: 2 },
+  { title: 'Sees adults', icon: 'people', match: 0 },
   { title: 'Has lived experience', sub: 'Diagnosed with ADHD herself, as an adult', icon: 'heart' },
-  { title: 'Longer appointments', icon: 'ring', interview: true },
-  { title: 'Takes time to listen', icon: 'ring', interview: true },
-  { title: 'Looks at the whole person', icon: 'ring', interview: true },
+  { title: 'Longer appointments', icon: 'ring' },
+  { title: 'Takes time to listen', icon: 'ring' },
+  { title: 'Looks at the whole person', icon: 'ring' },
 ];
 const ORDERED = 'Ordered by what you asked for: A woman clinician, By phone or telehealth and ADHD.';
 const ICONS = {   // the live site's own 24 px icons
@@ -675,14 +664,8 @@ function layoutResults(c) {
   const ord = layoutWords(c, ORDERED, 13, 400, 358);
   R = { sw, quote, qTop, qLh, out, oTop, tabsY, rows, cta, fine, ord, end: cta + 330 };
 }
-function resultsScroll(t) {
-  const a = R.rows[0].y - 150, b = R.cta - 470;
-  let s = 0;
-  s = lerp(s, 300, ease(inv(B.shows - 0.15, B.shows + 0.75, t)));
-  s = lerp(s, a, ease(inv(B.why - 0.85, B.why - 0.05, t)));
-  s = lerp(s, b, ease(inv(B.trained - 0.1, B.interviewed + 0.4, t)));
-  return s;
-}
+// the page stays at the top through the short list, then scrolls to the button for "make the call"
+function resultsScroll(t) { return lerp(0, R.cta - 470, ease(inv(T.cardsOut + 0.1, B.call + 0.05, t))); }
 function resultsUI(c, t, F) {
   c.fillStyle = '#ffffff'; c.fillRect(0, 0, 390, 844);
   const sc = resultsScroll(t);
@@ -691,13 +674,13 @@ function resultsUI(c, t, F) {
   // what it understood, written back to you
   c.fillStyle = UI.fill; rr(c, 16, 52, 358, 226, 26); c.fill();
   uiText(c, 'You searched', 32, 77, 13, 400, UI.grey);
-  const shown = Math.floor(clamp((t - (B.writes + 0.05)) / 1.0) * R.sw.length + 1e-6);
+  const shown = Math.floor(clamp((t - T.write) / 0.8) * R.sw.length + 1e-6);
   SEARCH_KEYS.forEach((k, i) => {
     if (!k.length || k[k.length - 1] >= shown) return;
-    markPhrase(c, R.sw, k, outCubic(inv(B.writes + 0.75 + 0.15 * i, B.writes + 1.15 + 0.15 * i, t)), 32, 88, 22);
+    markPhrase(c, R.sw, k, outCubic(inv(T.write + 0.6 + 0.1 * i, T.write + 1.0 + 0.1 * i, t)), 32, 88, 22);
   });
   uiFont(c, 17, 600); c.fillStyle = UI.ink; c.textBaseline = 'middle'; c.textAlign = 'left';
-  R.sw.forEach((w, i) => { if (i < shown) { c.globalAlpha = clamp((t - (B.writes + 0.05) - i / R.sw.length) / 0.08); c.fillText(w.text, 32 + w.x, 99 + w.line * 22); } });
+  R.sw.forEach((w, i) => { if (i < shown) { c.globalAlpha = clamp((t - T.write - (i / R.sw.length) * 0.8) / 0.08); c.fillText(w.text, 32 + w.x, 99 + w.line * 22); } });
   c.globalAlpha = 1; c.letterSpacing = '0px';
   c.fillStyle = '#ffffff'; rr(c, 32, 144, 55, 34, 17); c.fill(); uiText(c, 'Edit', 59.5, 161, 15, 600, UI.ink, 'center');
   c.fillStyle = '#ffffff'; rr(c, 95, 144, 94, 34, 17); c.fill(); uiText(c, 'Refine', 150, 161, 15, 600, UI.ink, 'center');
@@ -723,13 +706,13 @@ function resultsUI(c, t, F) {
   c.fillStyle = '#ffffff'; rr(c, 19, R.tabsY + 3, 88, 32, 16); c.fill(); c.restore();
   [['Highlights', 63], ['About', 135], ['Location', 203], ['Reviews', 279], ['FAQs', 344]].forEach(([l, x], i) => uiText(c, l, x, R.tabsY + 19, 13, i === 0 ? 600 : 400, UI.ink, 'center'));
   for (const h of R.rows) {
-    const m = h.match != null ? outCubic(inv(B.why - 0.05 + 0.2 * h.match, B.why + 0.4 + 0.2 * h.match, t)) : 0;
-    if (m > 0) { const hh = 44 + 20 * h.subLines.length; c.fillStyle = UI.hl; rr(c, 8, h.y - 11, 374 * m, hh, 14); c.fill(); }
+    const m = h.match != null ? outCubic(inv(linkT(h.match) + 0.25, linkT(h.match) + 0.65, t)) : 0;
+    if (m > 0) { const hh = 44 + 20 * h.subLines.length; c.fillStyle = UI.hl; rr(c, 8, h.y - 11, 374 * m, h.subLines.length ? hh - 10 : 36, 14); c.fill(); }
     icon(c, h.icon, 31, h.y + 11, UI.grey);
     uiText(c, h.title, 58, h.y + 11, 17, 400, UI.ink);
     h.subLines.forEach((l, i) => uiText(c, l, 58, h.y + 33 + i * 20, 15, 400, UI.grey));
-    if (h.match != null) {
-      const p = clamp(spring(t - (B.why + 0.15 + 0.2 * h.match), 0.45, 16), 0, 1.25);
+    if (h.match != null && h.sub) {
+      const p = clamp(spring(t - (linkT(h.match) + 0.35), 0.45, 16), 0, 1.25);
       if (p > 0) {
         c.save(); c.translate(365, h.y + 11); c.scale(p, p);
         c.strokeStyle = UI.blue; c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round';
@@ -747,7 +730,7 @@ function resultsUI(c, t, F) {
   c.beginPath(); c.moveTo(188, R.cta + 176); c.lineTo(195, R.cta + 183); c.lineTo(202, R.cta + 176); c.stroke();
   uiText(c, 'Keep scrolling for your second match', 195, R.cta + 206, 13, 400, UI.grey, 'center');
   const ow = R.ord.findIndex(w => w.text === 'A');
-  markPhrase(c, R.ord, [ow, ow + 1, ow + 2], outCubic(inv(B.interviewed + 0.2, B.interviewed + 0.7, t)), 16, R.cta + 255, 18);
+  markPhrase(c, R.ord, [ow, ow + 1, ow + 2], outCubic(inv(B.call - 0.45, B.call + 0.05, t)), 16, R.cta + 255, 18);
   uiFont(c, 13, 400); c.fillStyle = UI.grey; c.textBaseline = 'middle';
   for (const w of R.ord) c.fillText(w.text, 16 + w.x, R.cta + 264 + w.line * 18);
   c.letterSpacing = '0px';
@@ -756,22 +739,26 @@ function resultsUI(c, t, F) {
   uiStatus(c, '7:43', false);
   tabBar(c);
 }
+// the call, on speaker so it stays in your hand
 function callUI(c, t) {
   const g = c.createLinearGradient(0, 0, 0, 844);
   g.addColorStop(0, '#3b4148'); g.addColorStop(1, '#15171a');
   c.fillStyle = g; c.fillRect(0, 0, 390, 844);
   uiStatus(c, '7:44', true);
-  const lt = t - T.cta;
-  uiText(c, 'calling…', 195, 108, 17, 400, 'rgba(255,255,255,0.7)', 'center');
+  const on = t >= T.pickup, sp = t >= T.speaker, secs = Math.max(0, Math.floor(t - T.pickup));
+  uiText(c, on ? `0:${String(secs).padStart(2, '0')}` : 'calling…', 195, 108, 17, 400, 'rgba(255,255,255,0.7)', 'center');
   uiText(c, DOC.name, 195, 146, 34, 600, '#ffffff', 'center');
   uiText(c, DOC.phone, 195, 184, 17, 400, 'rgba(255,255,255,0.6)', 'center');
-  for (let k = 0; k < 3; k++) { const u = ((lt * 0.7) + k / 3) % 1; c.strokeStyle = `rgba(255,255,255,${0.22 * (1 - u)})`; c.lineWidth = 2; circle(c, 195, 330, 64 + 64 * u); c.stroke(); }
+  const lt = t - T.cta;
+  if (!on) for (let k = 0; k < 3; k++) { const u = ((lt * 0.7) + k / 3) % 1; c.strokeStyle = `rgba(255,255,255,${0.22 * (1 - u)})`; c.lineWidth = 2; circle(c, 195, 330, 64 + 64 * u); c.stroke(); }
   c.save(); circle(c, 195, 330, 64); c.clip(); portrait(c, 131, 266, 128, 128, DOC.person); c.restore();
-  // speaker, mute, keypad
-  const W0 = '#ffffff';
   [[90, 'speaker'], [195, 'mute'], [300, 'keypad']].forEach(([x, k]) => {
-    c.fillStyle = 'rgba(255,255,255,0.16)'; circle(c, x, 600, 38); c.fill();
-    c.strokeStyle = W0; c.fillStyle = W0; c.lineWidth = 2.2; c.lineCap = 'round'; c.lineJoin = 'round';
+    const act = k === 'speaker' && sp;
+    const pk = k === 'speaker' ? kick(t - T.speaker, 0.5, 18) * 0.08 : 0;
+    c.save(); c.translate(x, 600); c.scale(1 - pk, 1 - pk); c.translate(-x, -600);
+    c.fillStyle = act ? '#ffffff' : 'rgba(255,255,255,0.16)'; circle(c, x, 600, 38); c.fill();
+    const ic = act ? '#1d1d1f' : '#ffffff';
+    c.strokeStyle = ic; c.fillStyle = ic; c.lineWidth = 2.2; c.lineCap = 'round'; c.lineJoin = 'round';
     if (k === 'speaker') {
       c.beginPath(); c.moveTo(x - 14, 594); c.lineTo(x - 8, 594); c.lineTo(x, 586); c.lineTo(x, 614); c.lineTo(x - 8, 606); c.lineTo(x - 14, 606); c.closePath(); c.fill();
       c.beginPath(); c.arc(x + 2, 600, 8, -0.8, 0.8); c.stroke(); c.beginPath(); c.arc(x + 2, 600, 14, -0.8, 0.8); c.stroke();
@@ -783,6 +770,7 @@ function callUI(c, t) {
       c.beginPath(); c.moveTo(x - 13, 586); c.lineTo(x + 13, 614); c.stroke();
     }
     if (k === 'keypad') for (let r = 0; r < 3; r++) for (let q = 0; q < 3; q++) { circle(c, x - 10 + q * 10, 590 + r * 10, 2.6); c.fill(); }
+    c.restore();
     uiText(c, k, x, 656, 13, 400, 'rgba(255,255,255,0.75)', 'center');
   });
   c.fillStyle = '#eb4d3d'; circle(c, 195, 742, 38); c.fill();
@@ -938,7 +926,7 @@ function lockUI(c, t) {
 
 // ---------------------------------------------------------------- what's on the screen, when
 // the moments the thumb lands, set in buildTimeline
-const T = { splashTap: 0, find: 0, n1: 0, results: 0, cta: 0 };
+const T = { splashTap: 0, mic: 0, micOff: 0, find: 0, results: 0, write: 0, cardsOut: 0, cta: 0, speaker: 0, pickup: 0 };
 function drawScreenUI(c, F) {
   const t = F.t;
   if (t < B.search - 0.12) reelUI(c, t);
@@ -947,11 +935,7 @@ function drawScreenUI(c, F) {
   else if (t < B.morning + 0.2) lockUI(c, t);
   else {
     c.save(); c.translate(UX, 0); c.scale(UK, UK);
-    if (t < T.splashTap + 0.08) splashUI(c, t, t - (B.morning + 0.2));
-    else if (t < T.find + 0.18) homeUI(c, t, F);
-    else if (t < T.results) narrowUI(c, t, 0, T.n1);
-    else if (t < T.cta + 0.18) resultsUI(c, t, F);
-    else callUI(c, t);
+    appScreens(c, t, F);
     c.restore();
   }
   for (const w of THUMB) {
@@ -961,6 +945,47 @@ function drawScreenUI(c, F) {
     c.strokeStyle = `rgba(120,120,128,${0.35 * (1 - u)})`; c.lineWidth = 4; circle(c, w.x, w.y, 12 + 40 * u); c.stroke();
   }
 }
+// splash fades to home; results push in from the right; the call rises and settles
+function appScreens(c, t, F) {
+  const a = T.splashTap, fd = 0.28;
+  if (t < a) return splashUI(c, t, t - (B.morning + 0.2));
+  if (t < a + fd) { splashUI(c, t, t - (B.morning + 0.2)); c.globalAlpha = ease((t - a) / fd); homeUI(c, t, F); c.globalAlpha = 1; return; }
+  const p0 = T.results, pd = 0.42;
+  if (t < p0) return homeUI(c, t, F);
+  if (t < p0 + pd) {
+    const u = outCubic((t - p0) / pd);
+    c.save(); c.translate(-117 * u, 0); homeUI(c, t, F); c.fillStyle = `rgba(0,0,0,${0.12 * u})`; c.fillRect(0, 0, 390, 844); c.restore();
+    c.save(); c.translate(390 * (1 - u), 0);
+    c.shadowColor = 'rgba(0,0,0,0.2)'; c.shadowBlur = 24; c.fillStyle = '#ffffff'; c.fillRect(0, 0, 390, 844); c.shadowBlur = 0;
+    resultsUI(c, t, F); c.restore();
+    return;
+  }
+  const c0 = T.cta + 0.15, cd = 0.35;
+  if (t < c0) return resultsUI(c, t, F);
+  if (t < c0 + cd) {
+    resultsUI(c, t, F);
+    const u = ease((t - c0) / cd);
+    c.save(); c.globalAlpha = u; c.translate(195, 422); c.scale(0.94 + 0.06 * u, 0.94 + 0.06 * u); c.translate(-195, -422); callUI(c, t); c.restore();
+    return;
+  }
+  callUI(c, t);
+}
+// in daylight the thumb shades the glass a little; at night the screen is the only light, so it doesn't
+function thumbShadow(c, F) {
+  if (F.day <= 0) return;
+  const tp = thumbAt(F.t), tip = { x: tp.x + 10, y: tp.y + 16 };
+  const root = { x: 300 - SX0 + 14, y: clamp(SY0 + tp.y + 330, -120, 470) - SY0 + 22 };
+  c.save();
+  c.globalAlpha = F.day;
+  c.filter = 'blur(16px)';
+  c.strokeStyle = `rgba(20,14,10,${0.13 + 0.06 * tp.press})`; c.lineWidth = 64; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(tip.x, tip.y); c.lineTo(root.x, root.y); c.stroke();
+  c.filter = 'none';
+  const g = c.createRadialGradient(tip.x - 4, tip.y - 6, 0, tip.x - 4, tip.y - 6, 46 * (1 - 0.3 * tp.press));
+  g.addColorStop(0, `rgba(20,14,10,${0.12 + 0.12 * tp.press})`); g.addColorStop(1, 'rgba(20,14,10,0)');
+  c.fillStyle = g; c.fillRect(tip.x - 60, tip.y - 60, 120, 120);
+  c.restore();
+}
 function drawPhone(c, F, K) {
   const P = F.phone;
   c.save();
@@ -968,7 +993,10 @@ function drawPhone(c, F, K) {
   drawHandsBack(c, F, K);
   c.fillStyle = 'rgba(0,0,0,0.28)'; rr(c, -PW / 2 + 10, -PHH / 2 + 22, PW, PHH, 66); c.fill();
   c.fillStyle = '#1a1b19'; rr(c, -PW / 2, -PHH / 2, PW, PHH, 66); c.fill();
+  // the frame catches a little light; volume and side buttons
+  c.strokeStyle = `rgba(255,255,255,${0.06 + 0.06 * F.day})`; c.lineWidth = 3; rr(c, -PW / 2 + 2, -PHH / 2 + 2, PW - 4, PHH - 4, 64); c.stroke();
   c.fillStyle = '#2a2b28'; rr(c, PW / 2 - 4, -230, 8, 110, 4); c.fill();
+  rr(c, -PW / 2 - 4, -262, 8, 66, 4); c.fill(); rr(c, -PW / 2 - 4, -180, 8, 66, 4); c.fill();
   c.save();
   c.beginPath(); c.roundRect(SX0, SY0, SW, SH, 50); c.clip();
   c.translate(SX0, SY0);
@@ -976,8 +1004,9 @@ function drawPhone(c, F, K) {
     drawScreenUI(c, F);
     if (F.screenOn < 1) { c.fillStyle = `rgba(0,0,0,${1 - F.screenOn})`; c.fillRect(0, 0, SW, SH); }
   } else { c.fillStyle = '#050606'; c.fillRect(0, 0, SW, SH); }
+  thumbShadow(c, F);
   const gg = c.createLinearGradient(0, 0, SW, SH);
-  gg.addColorStop(0, 'rgba(255,255,255,0.06)'); gg.addColorStop(0.4, 'rgba(255,255,255,0)');
+  gg.addColorStop(0, `rgba(255,255,255,${0.05 + 0.03 * F.day})`); gg.addColorStop(0.4, 'rgba(255,255,255,0)');
   c.fillStyle = gg; c.fillRect(0, 0, SW, SH);
   c.restore();
   c.fillStyle = '#050505'; rr(c, -58, SY0 + 12, 116, 34, 17); c.fill();
@@ -989,7 +1018,7 @@ function drawPhone(c, F, K) {
 const BUBBLES = [
   { text: 'Do they see adults?', beat: 'adults', x: 1450, y: 330 },
   { text: 'Do they do online?', beat: 'online', x: 1500, y: 515 },
-  { text: 'Will they actually listen?', beat: 'listenQ', x: 1430, y: 700 },
+  { text: 'What will it cost?', beat: 'cost', x: 1440, y: 700 },
 ];
 function drawBubbles(c, F) {
   const t = F.t;
@@ -1008,46 +1037,154 @@ function drawBubbles(c, F) {
     c.restore();
   }
 }
+// "No tick boxes": the usual search form, somewhere else, flicked out of the way
+const FORM_ROWS = ['Adult or child', 'In person or online', 'Budget', 'Gender preference'];
+function drawForm(c, F) {
+  const t = F.t, t0 = B.tick - 0.2, t1 = B.boxes + 0.32;
+  if (t < t0 || t > t1 + 0.7) return;
+  const p = clamp(spring(t - t0, 0.5, 14), 0, 1.25), fl = inCubic(inv(t1, t1 + 0.55, t));
+  const w = 470, h = 452;
+  c.save();
+  c.translate(1450 + 980 * fl, 540 - 260 * fl); c.rotate(-0.05 + 0.75 * fl); c.scale(p, p);
+  c.fillStyle = 'rgba(0,0,0,0.16)'; rr(c, -w / 2 + 8, -h / 2 + 16, w, h, 30); c.fill();
+  c.fillStyle = '#fbfbfd'; rr(c, -w / 2, -h / 2, w, h, 30); c.fill();
+  font(c, 32, 700); c.fillStyle = '#3a3a3c'; c.textBaseline = 'middle'; c.textAlign = 'left';
+  c.fillText('Find a doctor', -w / 2 + 36, -h / 2 + 58);
+  font(c, 21, 500); c.fillStyle = '#8e8e93'; c.fillText('Tick everything that applies', -w / 2 + 36, -h / 2 + 98);
+  FORM_ROWS.forEach((r, i) => {
+    const y = -h / 2 + 160 + i * 62;
+    c.strokeStyle = '#b5b5b6'; c.lineWidth = 3; rr(c, -w / 2 + 36, y - 15, 30, 30, 7); c.stroke();
+    font(c, 25, 500); c.fillStyle = '#48484a'; c.fillText(r, -w / 2 + 86, y + 1);
+  });
+  c.fillStyle = '#d1d1d6'; rr(c, -w / 2 + 36, h / 2 - 82, w - 72, 54, 27); c.fill();
+  font(c, 23, 600); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.fillText('Search', 0, h / 2 - 54); c.textAlign = 'left';
+  c.restore();
+}
 // your words lift out of the text box as chips, then each one follows where it landed
 const PHRASES = [
+  { words: [1], chip: 'Adults' },
   { words: [7], chip: 'ADHD' },
-  { words: [13, 14], chip: 'Adult assessment' },
-  { words: [20, 21, 22, 23], chip: 'Telehealth' },
-  { words: [27, 28, 29], chip: 'A woman' },
+  { words: [14, 15, 16], chip: 'Telehealth' },
+  { words: [20, 21, 22], chip: 'A woman' },
+  { words: [28, 29, 30, 31, 32], chip: 'Cost first' },
 ];
 const ptWorld = (P, x, y) => screenToWorld(P, UX + x * UK, y * UK);
-const chipSlot = i => ({ x: 1010, y: 330 + i * 104 });
-const chipT0 = i => B.matters - 0.05 + 0.08 * i;
-const chipLife = t => 1 - smooth(B.trained - 0.1, B.trained + 0.35, t);
-// each link holds for a stretch of the story: your words, what it wrote back, what matched
-let LINKS = [];
-function buildLinks() {
-  LINKS = PHRASES.map((ph, i) => {
-    const segs = [], w = T_WORDS[ph.words[ph.words.length - 1]];
-    segs.push({ a: chipT0(i) + 0.75, b: T.find, at: () => ({ x: 33 + w.x + w.core + 4, y: 229 + w.line * 22 }) });
-    const k = SEARCH_KEYS[i];
-    if (k.length) {
-      const s = R.sw[k[k.length - 1]];
-      segs.push({ a: Math.max(T.results + 0.2, B.writes + 0.8 + 0.15 * i), b: B.shows + 0.35,
-        at: t => ({ x: 32 + s.x + s.core + 4, y: 99 + s.line * 22 - resultsScroll(t) }) });
-    }
-    if (i === 3) segs.push({ a: B.shows + 0.5, b: B.why - 0.7, at: t => ({ x: 376, y: 560 - resultsScroll(t) }) });
-    else {
-      const row = R.rows.find(r => r.match === i);
-      segs.push({ a: B.why + 0.15 + 0.2 * i, b: B.trained, at: t => ({ x: 380, y: row.y + 11 - resultsScroll(t) }) });
-    }
-    return segs;
+const CHIP_FONT = 27, CHIP_Y = 96;
+let CHIP_X = [], CHIP_W = [];
+function layoutChips(c) {
+  PHRASES.forEach((ph, i) => { CHIP_W[i] = textWidth(c, ph.chip, CHIP_FONT, 600) + 84; });
+  const total = CHIP_W.reduce((s, w) => s + w, 0) + 16 * (PHRASES.length - 1);
+  let x = cardX(0) + (3 * 390 * CARD_S + 2 * CARD_GAP - total) / 2;
+  PHRASES.forEach((ph, i) => { CHIP_X[i] = x; x += CHIP_W[i] + 16; });
+}
+const chipT0 = i => B.matters + 0.2 + 0.06 * i;
+const chipLife = t => 1 - smooth(T.cardsOut - 0.1, T.cardsOut + 0.3, t);
+function chipPos(F, i) {
+  const t = F.t, u = ease(inv(chipT0(i), chipT0(i) + 0.75, t));
+  const w0 = T_WORDS[PHRASES[i].words[0]], from = ptWorld(F.phone, 33 + w0.x, 229 + w0.line * 22);
+  return { x: lerp(from.x, CHIP_X[i], u), y: lerp(from.y, CHIP_Y, u) - Math.sin(Math.PI * u) * 70, u };
+}
+function chipBody(c, i, x, y, sc, alpha, glow) {
+  const w = CHIP_W[i];
+  c.save(); c.translate(x, y); c.scale(sc, sc); c.globalAlpha = alpha;
+  c.fillStyle = 'rgba(29,29,31,0.14)'; rr(c, 4, -22, w, 58, 29); c.fill();
+  c.fillStyle = '#ffffff'; rr(c, 0, -29, w, 58, 29); c.fill();
+  if (glow > 0) { c.strokeStyle = `rgba(0,102,204,${0.55 * glow})`; c.lineWidth = 3; rr(c, -1.5, -30.5, w + 3, 61, 30.5); c.stroke(); }
+  c.fillStyle = UI.blue; circle(c, 31, 0, 14); c.fill();
+  c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(24.5, 0); c.lineTo(29.5, 5.5); c.lineTo(38.5, -5.5); c.stroke();
+  font(c, CHIP_FONT, 600); c.fillStyle = UI.ink; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(PHRASES[i].chip, 56, 1);
+  c.restore();
+}
+// ---------------------------------------------------------------- the short list: three picks, laid out as the live page lays them out
+// rows each chip lands on: Adults, ADHD, Telehealth; "A woman" lands on the portrait, "Cost first" on the fee
+const CARD_ROWS = [
+  { title: 'Sees ADHD', sub: 'Matches what you asked for', icon: 'plus', chip: 1 },
+  { title: 'Telehealth only', sub: 'Matches what you asked for', icon: 'doc', chip: 2 },
+  { title: 'Sees adults', icon: 'people', chip: 0 },
+];
+const CARD_S = 1.05, CARD_GAP = 22, CARD_Y = 170;
+const cardX = i => 618 + i * (390 * CARD_S + CARD_GAP);
+let CARDS = [];
+function layoutCards(c) {
+  CARDS = PICKS.map(P => {
+    const quote = wrapLines(c, P.quote, 18, 400, 358, 'Newsreader');
+    let y = 392 + quote.length * 25 + 18;
+    const rows = CARD_ROWS.map(r => { const o = Object.assign({ y }, r); y += r.sub ? 64 : 46; return o; });
+    const about = `Telehealth only · ${P.fee} · Referral needed`;
+    uiFont(c, 15, 400);
+    const pre = c.measureText(`Telehealth only · `).width, fw = c.measureText(P.fee).width;
+    c.letterSpacing = '0px';
+    return { quote, rows, div: y + 6, aboutY: y + 34, about, feeX: 16 + pre, feeW: fw, h: y + 62 };
   });
 }
+const cardIn = (t, i) => ease(inv(B.short + 0.55 + 0.12 * i, B.short + 1.3 + 0.12 * i, t)) * (1 - ease(inv(T.cardsOut - 0.05 + 0.06 * (2 - i), T.cardsOut + 0.45 + 0.06 * (2 - i), t)));
+// times the chips land on the cards, the training and interview lines, and the price
+const linkT = i => B.said - 0.5 + 0.3 * i;
+function drawCard(c, F, i) {
+  const t = F.t, P = PICKS[i], L = CARDS[i], u = cardIn(t, i);
+  if (u <= 0) return;
+  const P0 = F.phone, x1 = cardX(i), y1 = CARD_Y;
+  const x0 = P0.x - 120, y0 = P0.y - 330;
+  c.save();
+  c.translate(lerp(x0, x1, u), lerp(y0, y1, u)); c.scale(CARD_S * lerp(0.55, 1, u), CARD_S * lerp(0.55, 1, u));
+  c.globalAlpha = clamp(u * 1.6);
+  c.save(); c.shadowColor = 'rgba(40,30,20,0.18)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
+  c.fillStyle = '#ffffff'; rr(c, 0, 0, 390, L.h, 30); c.fill(); c.restore();
+  uiText(c, P.label, 16, 28, 17, 600, UI.ink);
+  uiText(c, P.n, 374, 29, 15, 400, UI.grey, 'right');
+  portrait(c, 16, 48, 358, 232, P.person);
+  // "A woman" lands here
+  const wl = outCubic(inv(linkT(3) + 0.25, linkT(3) + 0.6, t));
+  if (wl > 0) { c.strokeStyle = `rgba(0,102,204,${0.8 * wl})`; c.lineWidth = 4; rr(c, 14, 46, 362, 236, 22); c.stroke(); }
+  uiText(c, P.name, 16, 305, 24, 700, UI.ink);
+  uiText(c, P.role, 16, 334, 17, 400, UI.ink);
+  uiText(c, P.place, 16, 357, 15, 400, UI.grey);
+  // the interview, in their own words
+  const qi = outCubic(inv(B.interviewed - 0.05 + 0.1 * i, B.interviewed + 0.75 + 0.1 * i, t));
+  if (qi > 0) {
+    let left = qi * L.quote.reduce((s, l) => s + textWidthUI(c, l, 18, 'Newsreader'), 0);
+    L.quote.forEach((l, k) => { const lw = textWidthUI(c, l, 18, 'Newsreader'), w = Math.min(lw, left); left -= w; if (w > 0) { c.fillStyle = UI.hl; rr(c, 14, 380 + k * 25, w + 4, 24, 5); c.fill(); } });
+  }
+  L.quote.forEach((l, k) => uiText(c, l, 16, 392 + k * 25, 18, 400, UI.ink, 'left', 'Newsreader'));
+  for (const r of L.rows) {
+    const k = CARD_ROWS.indexOf(CARD_ROWS.find(q => q.chip === r.chip));
+    let m = outCubic(inv(linkT(r.chip) + 0.25, linkT(r.chip) + 0.65, t));
+    if (r.chip === 1) m = Math.max(m, 0);
+    const bump = r.chip === 1 ? Math.sin(Math.PI * inv(B.trained - 0.05 + 0.1 * i, B.trained + 0.65 + 0.1 * i, t)) : 0;
+    if (m > 0) { c.fillStyle = `rgba(0,102,204,${0.17 + 0.16 * bump})`; rr(c, 8, r.y - 11, 374 * m, r.sub ? 64 - 10 : 36, 14); c.fill(); }
+    const tr = r.chip === 1 ? kick(t - (B.trained + 0.05 + 0.08 * i), 0.45, 14) : 0;
+    icon(c, r.icon, 31, r.y + 11, UI.grey);
+    uiText(c, r.title, 58, r.y + 11, 17, 400, UI.ink);
+    if (r.sub) uiText(c, r.sub, 58, r.y + 33, 15, 400, UI.grey);
+    const p = clamp(spring(t - (linkT(r.chip) + 0.35), 0.45, 16), 0, 1.25) * (1 + 0.35 * tr);
+    if (p > 0) {
+      c.save(); c.translate(362, r.y + 11); c.scale(p, p);
+      c.strokeStyle = UI.blue; c.lineWidth = 2.2; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath(); c.moveTo(-6.5, 0.5); c.lineTo(-2, 5); c.lineTo(6.5, -5); c.stroke(); c.restore();
+    }
+  }
+  c.fillStyle = '#e5e5ea'; c.fillRect(16, L.div, 358, 1);
+  // the price, before you book
+  const pr = outCubic(inv(B.price - 0.05 + 0.12 * i, B.price + 0.35 + 0.12 * i, t));
+  if (pr > 0) { c.fillStyle = UI.hl; rr(c, L.feeX - 3, L.aboutY - 12, (L.feeW + 6) * pr, 24, 6); c.fill(); }
+  uiText(c, L.about, 16, L.aboutY, 15, 400, UI.grey);
+  if (pr > 0) uiText(c, P.fee, L.feeX, L.aboutY, 15, 600, mixHex('#6c6c70', '#1d1d1f', pr));
+  c.restore();
+}
+function textWidthUI(c, s, size, family) { uiFont(c, size, 400, family); const w = c.measureText(s).width; c.letterSpacing = '0px'; return w; }
+// a point on card i, in the card's own points, out in the world
+function cardPt(i, x, y) { return { x: cardX(i) + x * CARD_S, y: CARD_Y + y * CARD_S }; }
 function bez(p0, p1, p2, p3, u) {
   const v = 1 - u;
   return { x: v * v * v * p0.x + 3 * v * v * u * p1.x + 3 * v * u * u * p2.x + u * u * u * p3.x, y: v * v * v * p0.y + 3 * v * v * u * p1.y + 3 * v * u * u * p2.y + u * u * u * p3.y };
 }
-function drawLink(c, from, to, grow, a, t) {
-  const p1 = { x: from.x - 150, y: from.y }, p2 = { x: to.x + 130, y: to.y };
+function drawLink(c, from, to, grow, a, t, down) {
+  const p1 = down ? { x: from.x, y: from.y + 170 } : { x: from.x - 150, y: from.y };
+  const p2 = down ? { x: to.x + 40, y: to.y - 170 } : { x: to.x + 130, y: to.y };
   const n = 48, m = Math.max(1, Math.round(n * grow));
   c.save();
-  c.setLineDash([9, 9]); c.lineDashOffset = -t * 36; c.lineWidth = 3.2; c.lineCap = 'round';
+  c.setLineDash([9, 9]); c.lineDashOffset = -t * 36; c.lineWidth = 3; c.lineCap = 'round';
   c.strokeStyle = `rgba(0,102,204,${a})`;
   c.beginPath(); c.moveTo(from.x, from.y);
   for (let k = 1; k <= m; k++) { const p = bez(from, p1, p2, to, k / n); c.lineTo(p.x, p.y); }
@@ -1056,58 +1193,76 @@ function drawLink(c, from, to, grow, a, t) {
   if (grow >= 1) { c.fillStyle = `rgba(0,102,204,${a})`; circle(c, to.x, to.y, 5.5); c.fill(); }
   c.restore();
 }
+// links into the cards run along the gap above them and down the gutters, so they never cross a face
+function roundedPoints(pts, r = 14) {
+  const out = [pts[0]];
+  for (let k = 1; k < pts.length - 1; k++) {
+    const a = pts[k - 1], b = pts[k], d = pts[k + 1];
+    const d1 = Math.hypot(b.x - a.x, b.y - a.y), d2 = Math.hypot(d.x - b.x, d.y - b.y), q = Math.min(r, d1 / 2, d2 / 2);
+    if (q < 0.5) { out.push(b); continue; }
+    const p0 = { x: b.x + (a.x - b.x) * q / d1, y: b.y + (a.y - b.y) * q / d1 }, p2 = { x: b.x + (d.x - b.x) * q / d2, y: b.y + (d.y - b.y) * q / d2 };
+    for (let s = 0; s <= 6; s++) { const u = s / 6, v = 1 - u; out.push({ x: v * v * p0.x + 2 * v * u * b.x + u * u * p2.x, y: v * v * p0.y + 2 * v * u * b.y + u * u * p2.y }); }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function drawRoute(c, pts, grow, a, t) {
+  const P = roundedPoints(pts), seg = [];
+  let total = 0;
+  for (let k = 1; k < P.length; k++) { const d = Math.hypot(P[k].x - P[k - 1].x, P[k].y - P[k - 1].y); seg.push(d); total += d; }
+  let left = total * grow;
+  c.save(); c.setLineDash([9, 9]); c.lineDashOffset = -t * 36; c.lineWidth = 2.8; c.lineCap = 'round';
+  c.strokeStyle = `rgba(0,102,204,${a})`;
+  c.beginPath(); c.moveTo(P[0].x, P[0].y);
+  for (let k = 1; k < P.length && left > 0; k++) {
+    const d = seg[k - 1];
+    if (d <= left) { c.lineTo(P[k].x, P[k].y); left -= d; } else { const u = left / d; c.lineTo(lerp(P[k - 1].x, P[k].x, u), lerp(P[k - 1].y, P[k].y, u)); left = 0; }
+  }
+  c.stroke(); c.setLineDash([]);
+  if (grow >= 1) { const e = P[P.length - 1]; c.fillStyle = `rgba(0,102,204,${a})`; circle(c, e.x, e.y, 5); c.fill(); }
+  c.restore();
+}
+function cardRoute(i, j, from) {
+  const bus = CARD_Y - 26 + 4.5 * i, gx = cardX(j) + 390 * CARD_S + CARD_GAP / 2 + (i - 2) * 4;
+  const pts = [from, { x: from.x, y: bus }, { x: gx, y: bus }];
+  const L = CARDS[j];
+  if (i === 4) {   // the fee: in from underneath, across nothing
+    const under = cardPt(j, 0, L.aboutY + 19).y, fx = cardPt(j, L.feeX + L.feeW / 2, 0).x;
+    return pts.concat([{ x: gx, y: under }, { x: fx, y: under }, { x: fx, y: cardPt(j, 0, L.aboutY + 11).y }]);
+  }
+  const y = i === 3 ? cardPt(j, 0, 164).y : cardPt(j, 0, L.rows.find(q => q.chip === i).y + 11).y;
+  return pts.concat([{ x: gx, y }, { x: cardPt(j, i === 3 ? 381 : 384, 0).x, y }]);
+}
 function drawChips(c, F) {
   const t = F.t;
-  if (t < B.picks || t > B.trained + 0.4) return;
+  if (t < chipT0(0) || t > T.cardsOut + 0.35) return;
   const life = chipLife(t);
   PHRASES.forEach((ph, i) => {
-    const u = ease(inv(chipT0(i), chipT0(i) + 0.7, t));
-    if (u <= 0) return;
-    const s = chipSlot(i), w = textWidth(c, ph.chip, 30, 600) + 92;
-    const w0 = T_WORDS[ph.words[0]], from = ptWorld(F.phone, 33 + w0.x, 229 + w0.line * 22);
-    const x = lerp(from.x, s.x, u), y = lerp(from.y, s.y, u) - Math.sin(Math.PI * u) * 80;
-    for (const sg of LINKS[i]) {
-      if (t < sg.a || t > sg.b) continue;
-      const p = sg.at(t), vis = smooth(56, 96, p.y) * (1 - smooth(728, 762, p.y));
-      const a = 0.9 * vis * (1 - smooth(sg.b - 0.2, sg.b, t)) * life;
-      if (a > 0.01) drawLink(c, { x, y }, ptWorld(F.phone, p.x, p.y), outCubic(clamp((t - sg.a) / 0.35)), a, t);
+    const q = chipPos(F, i);
+    if (q.u <= 0) return;
+    const from = { x: q.x + CHIP_W[i] / 2, y: q.y + 29 };
+    // first, into what the app wrote back
+    const k = SEARCH_KEYS[i];
+    if (k && k.length && t > T.write + 0.7) {
+      const a0 = T.write + 0.7 + 0.1 * i, a1 = B.short + 1.2, s = R.sw[k[k.length - 1]];
+      if (t < a1 + 0.25) {
+        const to = ptWorld(F.phone, 32 + s.x + s.core + 4, 99 + s.line * 22 - resultsScroll(t));
+        drawLink(c, from, to, outCubic(clamp((t - a0) / 0.35)), 0.85 * (1 - smooth(a1, a1 + 0.25, t)) * life, t, true);
+      }
     }
-    const sc = lerp(0.55, 1, u) * (1 + 0.1 * kick(t - (chipT0(i) + 0.7), 0.42, 14)) * lerp(0.85, 1, life);
-    c.save(); c.translate(x, y); c.scale(sc, sc); c.globalAlpha = life;
-    c.fillStyle = 'rgba(29,29,31,0.14)'; rr(c, 4, -24, w, 64, 32); c.fill();
-    c.fillStyle = '#ffffff'; rr(c, 0, -32, w, 64, 32); c.fill();
-    c.fillStyle = UI.blue; circle(c, 34, 0, 15); c.fill();
-    c.strokeStyle = '#ffffff'; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(27, 0); c.lineTo(32, 6); c.lineTo(42, -6); c.stroke();
-    font(c, 30, 600); c.fillStyle = UI.ink; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(ph.chip, 62, 1);
-    c.restore();
+    // then into every card
+    const lt = i === 4 ? B.price - 0.15 : linkT(i), hold = i === 4 ? 1.7 : 1.15;
+    if (t > lt && t < lt + hold + 0.4) {
+      for (let j = 0; j < 3; j++) {
+        const g = outCubic(clamp((t - lt - 0.08 * j) / 0.45)), fade = 1 - smooth(lt + hold, lt + hold + 0.4, t);
+        if (g <= 0 || cardIn(t, j) < 0.99) continue;
+        drawRoute(c, cardRoute(i, j, from), g, 0.78 * fade * life, t);
+      }
+    }
+    const pulse = kick(t - (chipT0(i) + 0.75), 0.42, 14) + (i === 1 ? kick(t - B.trained, 0.45, 12) : 0) + (i === 4 ? kick(t - (B.price - 0.15), 0.45, 12) : 0);
+    const glow = (t > lt && t < lt + hold + 0.4) ? 1 - smooth(lt + hold, lt + hold + 0.4, t) : 0;
+    chipBody(c, i, q.x, q.y, lerp(0.55, 1, q.u) * (1 + 0.1 * pulse) * lerp(0.85, 1, life), life, glow);
   });
-}
-// "interviewed for how they practise": the rows that came from the interview
-function drawInterviewNote(c, F) {
-  const t = F.t, t0 = B.interviewed - 0.05;
-  if (t < t0 || t > T.cta + 0.35) return;
-  const rows = R.rows.filter(r => r.interview), sc = resultsScroll(t);
-  const a = ptWorld(F.phone, 386, rows[0].y - 2 - sc), b = ptWorld(F.phone, 386, rows[rows.length - 1].y + 24 - sc);
-  const out = 1 - smooth(T.cta - 0.05, T.cta + 0.3, t), draw = outCubic(clamp((t - t0) / 0.45));
-  const bx = Math.max(a.x, b.x) + 34, mid = (a.y + b.y) / 2;
-  c.save(); c.globalAlpha = out;
-  c.strokeStyle = UI.blue; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round';
-  c.beginPath(); c.moveTo(a.x + 10, a.y); c.lineTo(bx, a.y); c.lineTo(bx, lerp(a.y, b.y, draw)); c.stroke();
-  if (draw >= 1) { c.beginPath(); c.moveTo(bx, b.y); c.lineTo(b.x + 10, b.y); c.stroke(); }
-  const p = clamp(spring(t - t0 - 0.3, 0.5, 14), 0, 1.2);
-  if (p > 0) {
-    c.beginPath(); c.moveTo(bx, mid); c.lineTo(bx + 40 * Math.min(1, p), mid); c.stroke();
-    const label = 'From their interview', w = textWidth(c, label, 30, 600) + 92;
-    c.translate(bx + 40, mid); c.scale(p, p);
-    c.fillStyle = 'rgba(29,29,31,0.14)'; rr(c, 4, -24, w, 64, 32); c.fill();
-    c.fillStyle = '#ffffff'; rr(c, 0, -32, w, 64, 32); c.fill();
-    c.fillStyle = UI.blue; circle(c, 34, 0, 15); c.fill();
-    c.fillStyle = '#ffffff'; rr(c, 26, -7, 16, 11, 4); c.fill();
-    c.beginPath(); c.moveTo(29, 3); c.lineTo(28, 9); c.lineTo(34, 3); c.closePath(); c.fill();
-    font(c, 30, 600); c.fillStyle = UI.ink; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(label, 62, 1);
-  }
-  c.restore();
 }
 
 // ---------------------------------------------------------------- captions and the end card
@@ -1134,14 +1289,15 @@ function drawEnd(c, F) {
     const lt = t - B.title;
     font(c, 150, 400, 'Lobster');
     const w = c.measureText('ADHDme').width, x0 = 960 - (w + 96) / 2;
-    c.save(); c.beginPath(); c.rect(x0 - 40, 330, w + 200, 240); c.clip();
+    c.save(); c.beginPath(); c.rect(x0 - 40, 300, w + 200, 240); c.clip();
     c.fillStyle = '#ffffff'; c.textBaseline = 'middle'; c.textAlign = 'left';
-    c.fillText('ADHDme', x0, 470 + (1 - outQuint(clamp(lt / 0.6))) * 220);
+    c.fillText('ADHDme', x0, 440 + (1 - outQuint(clamp(lt / 0.6))) * 220);
     c.restore();
     const lp = clamp(spring(lt - 0.3, 0.45, 14), 0, 1.2);
-    if (lp > 0) { c.save(); c.globalAlpha = clamp(lp); leaf(c, x0 + w + 58, 466, 3.2 * lp, '#ffffff', 6); c.restore(); }
-    rise(c, 'Doctors who listen', 960, 640, 52, '#e8e8e8', t - B.tagline + 0.05, { weight: 600, align: 'center' });
-    rise(c, 'ADHDme is a public good directory \u00b7 Assessment and diagnosis are made by the listed clinicians', 960, 1000, 21, '#8e8e93', t - B.tagline - 0.4, { weight: 500, align: 'center' });
+    if (lp > 0) { c.save(); c.globalAlpha = clamp(lp); leaf(c, x0 + w + 58, 436, 3.2 * lp, '#ffffff', 6); c.restore(); }
+    rise(c, 'Doctors who listen', 960, 604, 52, '#e8e8e8', t - (B.title + 0.5), { weight: 600, align: 'center' });
+    rise(c, 'The list is free to use', 960, 690, 36, '#a1a1a6', t - (B.free - 0.5), { weight: 500, align: 'center' });
+    rise(c, 'ADHDme is a public good directory · Assessment and diagnosis are made by the listed clinicians', 960, 1000, 21, '#8e8e93', t - (B.free + 0.3), { weight: 500, align: 'center' });
   }
   c.restore();
 }
@@ -1188,10 +1344,11 @@ function drawScene(c, t) {
   c.save();
   c.translate(W / 2, H / 2); c.scale(F.cam.z, F.cam.z); c.translate(-F.cam.cx, -F.cam.cy);
   const K = handColors(F.day, F.screenOn * (1 - F.day));
+  for (let i = 2; i >= 0; i--) drawCard(c, F, i);   // the picks slide out from behind the phone
   drawPhone(c, F, K);
   drawBubbles(c, F);
+  drawForm(c, F);
   drawChips(c, F);
-  drawInterviewNote(c, F);
   c.restore();
   const sweep = F.t - (B.morning - 0.3);
   if (sweep > 0 && sweep < 1.0) {
@@ -1200,21 +1357,26 @@ function drawScene(c, t) {
     g.addColorStop(0, 'rgba(255,236,200,0)'); g.addColorStop(0.5, `rgba(255,236,200,${0.55 * Math.sin(Math.PI * u)})`); g.addColorStop(1, 'rgba(255,236,200,0)');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
   }
-  caption(c, 'POV: it\'s 1:04am', 70, 92, 0.25, B.search - 0.2, t, true);
-  caption(c, 'Next morning', 70, 92, B.morning + 0.1, B.need, t, false);
+  caption(c, 'POV: it\'s 1:04am', 70, 92, 0.2, B.search - 0.2, t, true);
+  caption(c, 'Next morning', 70, 92, B.morning + 0.1, B.tick - 0.25, t, false);
   drawEnd(c, F);
   c.restore();
 }
 
 // ---------------------------------------------------------------- timeline
 function buildTimeline() {
-  // the thumb lands on the app's own buttons, in the gaps between lines
-  // the live flow: Find my provider, one optional question ("Skip to my picks"), your picks
-  T.splashTap = B.say - 0.35;
-  T.find = B.matters + 0.3;
-  T.n1 = T.find + 0.55;
-  T.results = T.n1 + 0.13;
-  T.cta = B.call + 0.15;
+  // taps land in the gaps between lines. The live flow asks one optional question
+  // after Find my provider; the film cuts straight to the picks.
+  T.splashTap = B.brand + 1.05;
+  T.mic = B.tell + 0.1;
+  T.micOff = B.book + 0.62;
+  T.find = B.matters + 1.25;
+  T.results = T.find + 0.12;
+  T.write = T.results + 0.32;
+  T.cardsOut = B.before + 1.2;
+  T.cta = B.call + 0.2;
+  T.speaker = B.calling + 0.3;
+  T.pickup = B.hi - 0.45;
   const scr = (x, y) => ({ x: UX + x * UK, y: y * UK });
 
   addKey(CAM_KEYS, 0, B.reel, { cx: 960, cy: 545, z: 1.12 }, u => u);
@@ -1224,28 +1386,26 @@ function buildTimeline() {
   addKey(CAM_KEYS, B.adults - 0.35, 0.9, { cx: 1060, cy: 560, z: 0.98 });
   addKey(CAM_KEYS, B.close, 1.4, { cx: 1000, cy: 590, z: 0.92 });
   addKey(CAM_KEYS, B.morning - 0.2, 1.0, { cx: 960, cy: 560, z: 1.0 });
-  addKey(CAM_KEYS, B.say - 0.3, 1.3, { cx: 960, cy: 420, z: 1.42 });
-  addKey(CAM_KEYS, B.y34 + 0.2, B.woman - B.y34, { cx: 960, cy: 430, z: 1.5 }, u => u);
-  addKey(CAM_KEYS, B.picks - 0.25, 1.1, { cx: 880, cy: 588, z: 1.1 });
-  addKey(CAM_KEYS, B.writes + 0.15, 1.0, { cx: 860, cy: 470, z: 1.22 });
-  addKey(CAM_KEYS, B.shows - 0.2, 1.0, { cx: 880, cy: 540, z: 1.16 });
-  addKey(CAM_KEYS, B.trained - 0.1, 1.0, { cx: 640, cy: 540, z: 1.32 });
-  addKey(CAM_KEYS, B.interviewed - 0.35, 0.9, { cx: 900, cy: 545, z: 1.16 });
-  addKey(CAM_KEYS, B.call - 0.2, 0.9, { cx: 930, cy: 600, z: 1.3 });
-  addKey(CAM_KEYS, B.calling - 0.2, 1.4, { cx: 900, cy: 500, z: 1.0 });
+  addKey(CAM_KEYS, B.tick - 0.35, 0.8, { cx: 1090, cy: 560, z: 0.97 });     // room for the form
+  addKey(CAM_KEYS, B.tell - 0.2, 1.2, { cx: 960, cy: 425, z: 1.42 });       // in on the text box
+  addKey(CAM_KEYS, B.y34 + 0.2, B.book - B.y34, { cx: 960, cy: 432, z: 1.52 }, u => u);
+  addKey(CAM_KEYS, B.matters + 0.15, 1.15, { cx: 960, cy: 540, z: 1.0 });    // out, for the short list
+  addKey(CAM_KEYS, T.cardsOut + 0.05, 1.0, { cx: 960, cy: 560, z: 1.24 });  // back to the phone
+  addKey(CAM_KEYS, B.calling - 0.2, 1.4, { cx: 960, cy: 545, z: 1.1 });
   seal(CAM_KEYS, CAM0);
 
   addKey(PH_KEYS, B.adults - 0.35, 0.9, { x: 720, y: 610, r: -0.06 });
   addKey(PH_KEYS, B.close, 1.2, { x: 800, y: 680, r: -0.02 });
   addKey(PH_KEYS, B.morning - 0.25, 1.0, { x: 960, y: 610, r: 0.03 });
-  addKey(PH_KEYS, B.say - 0.3, 1.2, { x: 960, y: 590, r: 0.0, k: 1.04 });
-  addKey(PH_KEYS, B.picks - 0.25, 1.1, { x: 600, y: 600, r: -0.03, k: 0.98 });
-  addKey(PH_KEYS, B.call - 0.2, 0.9, { x: 930, y: 600, r: 0.0, k: 1.0 });
-  addKey(PH_KEYS, B.calling + 0.05, 1.1, { x: 1650, y: -380, r: 0.55, k: 1.6 });
+  addKey(PH_KEYS, B.tell - 0.25, 1.1, { x: 960, y: 590, r: 0.0, k: 1.04 });
+  addKey(PH_KEYS, B.matters + 0.17, 1.1, { x: 304, y: 592, r: -0.012, k: 0.95 });
+  addKey(PH_KEYS, T.cardsOut + 0.05, 1.0, { x: 960, y: 600, r: 0.0, k: 1.0 });
+  addKey(PH_KEYS, B.hi - 0.3, 1.6, { x: 960, y: 612, r: 0.02, k: 1.0 });
   seal(PH_KEYS, PH0);
 
   const W2 = [];
   const wp = (t, x, y, o = {}) => W2.push(Object.assign({ t, x, y }, o));
+  const rest = (t, mv = 0.4) => wp(t, 405, 905, { move: mv });
   wp(0, 330, 760);
   wp(B.whole - 0.1, 392, 470, { tap: true, move: 0.35 });
   wp(B.whole + 0.12, 392, 470, { tap: true, move: 0.05 });
@@ -1262,24 +1422,20 @@ function buildTimeline() {
   wp(B.ends + 0.7, 330, 300, { move: 0.25 });
   wp(B.adults, 340, 780, { move: 0.4 });
   const sp = scr(195, 520); wp(T.splashTap, sp.x, sp.y, { tap: true, move: 0.45 });
+  rest(T.splashTap + 0.6);
   // dictation is a toggle: tap to start, rest at the edge while you talk, tap to stop
-  const mic = scr(349, 303); wp(B.need + 0.12, mic.x, mic.y, { tap: true, move: 0.45 });
-  wp(B.need + 0.8, 405, 905, { move: 0.5 });
-  wp(B.woman + 0.85, mic.x, mic.y, { tap: true, move: 0.5 });
-  wp(B.woman + 1.45, 405, 905, { move: 0.45 });
-  const fb = scr(195, 365); wp(T.find, fb.x, fb.y, { tap: true, move: 0.4 });
-  const sk = scr(195, 805); wp(T.n1, sk.x, sk.y, { tap: true, move: 0.42 });
-  wp(T.results + 0.5, 405, 905, { move: 0.4 });
-  // two swipes up: to who fits, then to why
-  wp(B.shows - 0.2, 330, 760, { move: 0.3 }); wp(B.shows + 0.45, 330, 470, { move: 0.6 });
-  wp(B.why - 0.9, 330, 780, { move: 0.35 }); wp(B.why - 0.1, 330, 420, { move: 0.75 });
-  wp(B.why + 0.5, 405, 905, { move: 0.4 });
-  // a slow drag through how she practises
-  wp(B.trained - 0.15, 330, 760, { move: 0.35 }); wp(B.interviewed + 0.4, 330, 690, { move: 2.6 });
-  wp(B.interviewed + 0.9, 405, 905, { move: 0.4 });
-  const cta = () => { const y = R.cta + 25 - (R.cta - 470); return scr(195, y); };
-  const cp = cta(); wp(T.cta, cp.x, cp.y, { tap: true, move: 0.45 });
-  wp(T.cta + 0.6, 405, 905, { move: 0.4 });
+  const mic = scr(349, 303); wp(T.mic, mic.x, mic.y, { tap: true, move: 0.45 });
+  rest(T.mic + 0.7, 0.5);
+  wp(T.micOff, mic.x, mic.y, { tap: true, move: 0.5 });
+  rest(T.micOff + 0.55, 0.45);
+  const fb = scr(195, 365); wp(T.find, fb.x, fb.y, { tap: true, move: 0.42 });
+  rest(T.results + 0.55);
+  // a swipe up to the button, then the call
+  wp(T.cardsOut + 0.25, 330, 760, { move: 0.35 }); wp(B.call - 0.05, 330, 470, { move: 0.8 });
+  const cp = scr(195, 495); wp(T.cta, cp.x, cp.y, { tap: true, move: 0.3 });
+  rest(T.cta + 0.55);
+  const spk = scr(90, 600); wp(T.speaker, spk.x, spk.y, { tap: true, move: 0.45 });
+  rest(T.speaker + 0.6);
   THUMB = W2.sort((a, b) => a.t - b.t);
 }
 
@@ -1300,21 +1456,26 @@ function buildSfx() {
   add(B.morning + 0.2, 'roomDay', 0);
   add(B.morning + 0.25, 'chime', -5);
   add(T.splashTap, 'tap', -4);
-  add(B.need + 0.12, 'mic', -3);
+  add(B.tick - 0.15, 'card', -7);
+  add(B.boxes + 0.42, 'flick', -5);
+  add(T.mic, 'tap', -5); add(T.mic + 0.02, 'mic', -3);
   for (const w of T_WORDS) add(w.t + 0.02, 'tick', -19);
-  add(B.woman + 0.85, 'tap', -5); add(B.woman + 0.87, 'micOff', -6);
-  PHRASES.forEach((p, i) => add(B.picks - 0.05 + 0.14 * i, 'marker', -8));
-  PHRASES.forEach((p, i) => { add(chipT0(i), 'flick', -12); add(chipT0(i) + 0.7, 'pop', -6); });
-  add(T.find, 'tap', -3); add(T.find + 0.2, 'card', -9); add(T.n1, 'tap', -4);
-  add(T.results + 0.02, 'card', -7);
-  add(B.writes + 0.05, 'zip', -10);
-  SEARCH_KEYS.forEach((k, i) => { if (k.length) add(B.writes + 0.8 + 0.15 * i, 'marker', -10); });
-  add(B.shows + 0.1, 'swipe', -7); add(B.why - 0.6, 'swipe', -7);
-  for (let i = 0; i < 3; i++) add(B.why + 0.15 + 0.2 * i, 'ding', -8);
-  add(B.trained - 0.05, 'swipe', -10);
-  add(B.interviewed + 0.25, 'pop', -7);
+  add(T.micOff, 'tap', -5); add(T.micOff + 0.02, 'micOff', -6);
+  PHRASES.forEach((p, i) => add(B.picks - 0.1 + 0.12 * i, 'marker', -8));
+  PHRASES.forEach((p, i) => { add(chipT0(i) + 0.05, 'flick', -13); add(chipT0(i) + 0.75, 'pop', -6); });
+  add(T.find, 'tap', -3); add(T.results + 0.08, 'swipe', -11);
+  add(T.write, 'zip', -10);
+  [0, 1, 2].forEach(i => add(B.short + 0.67 + 0.12 * i, 'card', -7));
+  [0, 1, 2, 3].forEach(i => add(linkT(i) + 0.38, 'marker', -9));
+  add(B.trained + 0.08, 'ding', -8);
+  add(B.interviewed + 0.1, 'marker', -10);
+  add(B.price - 0.1, 'pop', -7); add(B.price + 0.3, 'ding', -9);
+  add(T.cardsOut + 0.05, 'whoosh', -10);
+  add(T.cardsOut + 0.4, 'swipe', -9);
   add(T.cta, 'tap', -3);
   add(T.cta + 0.45, 'ringback', -6);
+  add(T.speaker, 'tap', -5);
+  add(T.pickup, 'pickup', -4);
   add(B.title - 0.3, 'whoosh', -8);
   add(B.title + 0.35, 'reveal', -3);
   return ev.sort((a, b) => a.t - b.t);
@@ -1330,13 +1491,14 @@ async function init() {
   await document.fonts.load('400 40px Lobster');
   await document.fonts.load('400 20px Newsreader');
   initPost();
-  const you = SENTENCES.map((s, i) => (s.voice === 'you' ? i : -1)).filter(i => i >= 0);
+  const you = SENTENCES.map((s, i) => (s.voice === 'you' && s.start < B.picks ? i : -1)).filter(i => i >= 0);   // what you tell the app, not the call
   const ws = WORDS.filter(w => you.includes(w.s));
   const lay = layoutWords(sctx, ws.map(w => w.w).join(' '), 17, 400, 326);
   T_WORDS = lay.map((l, i) => Object.assign(l, { t: ws[i].t }));
   layoutResults(sctx);
+  layoutChips(sctx);
+  layoutCards(sctx);
   buildTimeline();
-  buildLinks();
   window.SFX = buildSfx();
   window.DURATION = DURATION; window.FPS = FPS; window.BEATS = B; window.RW = { start: 0 };
 }

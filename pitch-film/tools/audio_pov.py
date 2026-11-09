@@ -106,13 +106,18 @@ def sfx_pov(kind, k, B):
         return np.sin(A.phase_of(110 + 90 * np.exp(-t / 0.015))) * np.exp(-t / 0.06) + A.lowpass(r.standard_normal(len(t)), 1500) * np.exp(-t / 0.02) * 0.5
     if kind == "ding":
         return A.bell(midi(91), 1.6, 0.9, 0.7)
-    if kind == "ringback":  # an Australian ringing tone: 425 Hz at 25 Hz, ring-ring, pause
-        d = 3.4
+    if kind == "ringback":  # an Australian ringing tone: 425 Hz at 25 Hz, ring-ring, pause, until someone picks up
+        d = B.get("_ring", 3.4)
         t = tt(d)
         tone = np.sin(2 * np.pi * 425 * t) * (0.55 + 0.45 * np.sin(2 * np.pi * 25 * t))
         gate = ((t % 3.0) < 0.4) | (((t % 3.0) >= 0.6) & ((t % 3.0) < 1.0))
         g = sig.convolve(gate.astype(float), np.ones(240) / 240, mode="same")
         return phone_speaker(tone * g) * np.clip((d - t) / 0.3, 0, 1)
+    if kind == "pickup":  # the line opens: a click, then a moment of the room at the other end
+        t = tt(0.6)
+        click = A.highpass(r.standard_normal(len(t)), 2000) * np.exp(-t / 0.004)
+        line = A.bandpass(r.standard_normal(len(t)), 300, 3400) * 0.06 * np.clip(t / 0.05, 0, 1) * np.exp(-t / 0.35)
+        return phone_speaker(click + line)
     if kind == "tick":
         return A.sfx("tick", k, B) * 0.6
     return A.sfx(kind, k, B)
@@ -128,11 +133,11 @@ ROOT = {"Bm9": 35, "Gmaj7": 43, "Em9": 40, "F#m7": 42, "D": 38, "Dmaj9": 38, "Gm
 
 def music_pov(B, length):
     plan = [
-        (0.0, "Bm9", 900, 1), (B["search"] - 0.2, "Gmaj7", 900, 1), (B["adults"] - 0.2, "Em9", 850, 1), (B["listenQ"] - 0.2, "F#m7", 800, 1),
+        (0.0, "Bm9", 900, 1), (B["search"] - 0.2, "Gmaj7", 900, 1), (B["adults"] - 0.2, "Em9", 850, 1), (B["cost"] - 0.2, "F#m7", 800, 1),
         (B["close"], "Bm9", 500, 0),
-        (B["morning"] - 0.1, "Dmaj9", 1800, 1), (B["say"] - 0.1, "Gmaj9", 1900, 2), (B["y34"] - 0.3, "Dmaj9", 1500, 1),
-        (B["woman"] - 0.2, "Bm9", 1500, 1), (B["picks"] - 0.1, "Gmaj9", 2100, 3), (B["writes"] - 0.2, "A6", 2200, 3),
-        (B["trained"] - 0.2, "Bm9", 2200, 3), (B["interviewed"] - 0.2, "Gmaj9", 2200, 3), (B["call"] - 0.2, "Asus4", 2000, 2),
+        (B["morning"] - 0.1, "Dmaj9", 1800, 1), (B["tick"] - 0.1, "Gmaj9", 1900, 2), (B["y34"] - 0.3, "Dmaj9", 1500, 1),
+        (B["woman"] - 0.2, "Bm9", 1500, 1), (B["picks"] - 0.1, "Gmaj9", 2100, 3), (B["short"] - 0.2, "A6", 2200, 3),
+        (B["trained"] - 0.2, "Bm9", 2200, 3), (B["price"] - 0.2, "Gmaj9", 2200, 3), (B["call"] - 0.2, "Asus4", 2000, 2),
         (B["know"] - 0.2, "A", 2100, 1), (B["title"] - 0.05, "Dmaj9", 2600, 1),
     ]
     out = np.zeros((length, 2))
@@ -232,8 +237,12 @@ def main():
 
     base = {"roomNight": -26, "roomDay": -26, "note": -16, "like": -9, "tap": -11, "key": -13, "whoosh": -9, "swipe": -10, "bubble": -7,
             "lock": -6, "morning": -8, "chime": -8, "flick": -9, "mic": -8, "micOff": -10, "tick": -20, "marker": -10, "pop": -9,
-            "card": -8, "zip": -10, "stamp": -8, "ding": -7, "ringback": -9, "reveal": -6}
+            "card": -8, "zip": -10, "stamp": -8, "ding": -7, "ringback": -9, "pickup": -9, "reveal": -6}
     fx = np.zeros((length, 2))
+    ring = [e["t"] for e in ev["sfx"] if e["kind"] == "ringback"]
+    pick = [e["t"] for e in ev["sfx"] if e["kind"] == "pickup"]
+    if ring and pick:
+        B["_ring"] = pick[0] - ring[0]
     counts = {}
     for e in ev["sfx"]:
         kind = e["kind"]
@@ -247,7 +256,7 @@ def main():
         peak_off = 0.0 if long else np.argmax(env) / SR
         level = min(ref + base[kind] + 0.5 * e.get("gain", 0), ref - 4)
         y = y * gain_db(level - A.short_rms_db(y).max())
-        pan = 0.0 if long or kind in ("ringback", "reveal", "morning") else ((k * 0.37) % 1.2 - 0.6) * 0.4
+        pan = 0.0 if long or kind in ("ringback", "pickup", "reveal", "morning") else ((k * 0.37) % 1.2 - 0.6) * 0.4
         t_peak = e["t"] if long else round(e["t"] * FPS) / FPS
         start = int(round((t_peak - peak_off) * SR))
         ys = A.stereo(y, pan)
@@ -259,7 +268,7 @@ def main():
     m_lufs = meter.integrated_loudness(mus[: int(B["title"] * SR)])
     mus *= gain_db(v_lufs - 7 - m_lufs)
     tl = np.arange(length) / SR
-    duck = 1 - (1 - gain_db(-3)) * (np.clip((tl - (B["y34"] - 0.4)) / 0.4, 0, 1) * np.clip(((B["woman"] + 0.9) - tl) / 0.4, 0, 1))
+    duck = 1 - (1 - gain_db(-3)) * (np.clip((tl - (B["y34"] - 0.4)) / 0.4, 0, 1) * np.clip(((B["book"] + 0.6) - tl) / 0.4, 0, 1))
     swell = 1 + (gain_db(5) - 1) * np.clip((tl - (B["title"] - 0.2)) / 1.2, 0, 1)
     mus *= (duck * swell)[:, None]
 
@@ -267,7 +276,7 @@ def main():
     for _ in range(4):
         lufs = meter.integrated_loudness(mix)
         mix *= gain_db(-14.0 - lufs)
-        mix = A.limiter(mix, -2.6)  # AAC adds ~0.15 dB; the encoded file stays under -2.2 dBTP
+        mix = A.limiter(mix, -3.0)  # AAC rings up to ~0.6 dB on sibilants; the encoded file stays under -2.2 dBTP
     lufs = meter.integrated_loudness(mix)
     tp = A.true_peak(mix)
     sf.write(build / "soundtrack.wav", mix.astype(np.float32), SR, subtype="PCM_24")

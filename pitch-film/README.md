@@ -7,10 +7,10 @@ no CSS animation, and every random number is seeded. They share one toolchain
 
 | | `space/` | `pov/` |
 |---|---|---|
-| Idea | "What if ADHD help was specific?" HELP is a fogged Sun; the search spreads darkness to your pin; ADHDme rewinds it | You, at 1am, then the next morning: the endless list, then telling ADHDme what you need and seeing who fits, and why |
+| Idea | "What if ADHD help was specific?" HELP is a fogged Sun; the search spreads darkness to your pin; ADHDme rewinds it | You, at 1am: the endless list and three questions nobody answers. The next morning you tell ADHDme what you need, it builds a short list of three from your own words, and you make the call |
 | Look | Flat space explainer: Fredoka, captions in caps, a WebGL globe | Your hands, your phone, your room. The phone shows ADHDme mode as it ships on wattlehealth.vercel.app: its layout, colours, icons and fonts (Inter, Newsreader, Lobster) |
-| Voices | One narrator | Narrator, plus "you" speaking into the app |
-| Length | 60.0 s | 58.0 s |
+| Voices | One narrator | Narrator, plus "you" speaking into the app and on the phone |
+| Length | 60.0 s | 60.0 s |
 | Contact sheet | `space/contact-sheet.jpg` | `pov/contact-sheet.jpg` |
 
 ## What the films claim, and what they don't
@@ -31,69 +31,84 @@ good directory. Assessment and diagnosis are made by the listed clinicians."
 ### How `pov/` follows the live app
 
 The phone screens were measured from ADHDme mode on wattlehealth.vercel.app in
-an iPhone-sized viewport (390 x 844 pt) and redrawn in those points: the home
-screen, the first "narrow it down" question, and the results page with its
-"You searched" card, highlights and fine print. Words, colours, icons, type
-sizes and spacing are the live site's. The film departs from it in these
-places, on purpose:
+an iPhone-sized viewport (390 x 844 pt) and redrawn in those points: the
+splash, the home screen and its text box, and the results page with its "You
+searched" card, highlights and fine print. Words, colours, icons, type sizes
+and spacing are the live site's. The persona's own words were run through the
+live app, and what it wrote back is what the film shows. The film departs from
+it in these places, on purpose:
 
-- **The clinician is a demo profile.** The live top pick for this request is a
-  named psychiatrist with a photo, and the film shouldn't put a quote or a
-  phone call on someone who hasn't agreed to be in it. It shows "Dr Erin
-  Walsh", an illustrated portrait, a written-for-the-film quote, and
-  (02) 5550 4217, a number from the range ACMA sets aside for fiction. The
-  fine print says "Demo profile".
+- **The clinicians are demo profiles.** The live picks for this request are
+  named clinicians with photos, and the film shouldn't put a quote or a phone
+  call on people who haven't agreed to be in it. The three picks (Dr Erin
+  Walsh, Hannah Okafor, Dr Lucy Tran) have illustrated portraits, quotes and
+  first-visit fees written for the film, and the number on the call,
+  (02) 5550 4217, is from the range ACMA sets aside for fiction. The fine print
+  says "Demo profile".
+- **The short list is laid out side by side.** The live page stacks its three
+  picks ("Your top pick 1 of 3", "Your second pick 2 of 3", ...) one under the
+  other. The film slides them out of the phone as three cards, each laid out
+  like the page's own section for that pick.
+- **The question step is cut for time.** After "Find my provider" the live app
+  asks one optional question, which you can skip. The film goes straight to
+  the picks.
+- **The price line is the About tab's.** On the live page the fee sits in the
+  About tab ("Telehealth only · $880 first visit · Referral needed") and in the
+  FAQs ("What does the first visit cost?"). The film puts that line on each
+  card, without the live page's "Open to new patients".
 - **No reviews box and no appointment time.** The live page shows a star
   rating and "Next free Tue, 10 Nov at 11:00 am". The film drops the rating
   (a testimonial) and the time (availability, which CX44 says a directory
-  can't promise). The button says "Call the clinic to book". "Taking new
-  patients" is left out of the highlights for the same reason.
+  can't promise). The button says "Call the clinic to book".
 - **The listening state is designed, not copied.** A headless browser can't
-  open the microphone, so the dark mic button, its rings and the "Listening…"
-  placeholder are the film's own.
-- **The status bar.** The film draws one, and moves the question screen down
-  below it.
+  open the microphone, so the blue mic, its rings and the "Listening…"
+  placeholder are the film's own. So are the highlights behind your words and
+  the chips and links outside the phone: they explain the match, and aren't
+  part of the app.
+- **The status bar.** The film draws one.
 
 Kept exactly as the live site has it:
 
 - "You searched" reads "ADHD, a doctor with telehealth and with woman doctor."
-  That is what the live parser wrote back for this request, word for word. It
-  also leaves out the adult assessment, even though "Sees adults" matches.
-  Both are worth fixing in the product. The film shows what it does today.
+  That is what the live parser wrote back for these words, word for word. It
+  leaves out the cost, even though the page does show a fee. Worth fixing in
+  the product; the film shows what it does today.
 - "A woman" is a real match: the live results say "Ordered by what you asked
-  for: A woman clinician".
+  for: A woman clinician, By phone or telehealth and ADHD."
 
 Two details still rest on assumptions:
 
-- `pov/`: "From their interview" brackets Longer appointments, Takes time to
-  listen and Looks at the whole person. The film assumes those highlights come
-  from the clinician interview.
+- `pov/`: the "Adults" chip comes from "I'm thirty-four". The live parser
+  doesn't mark "Sees adults" as a match for these words, so on the cards and
+  the phone it is linked and highlighted, but has no "Matches what you asked
+  for" line and no tick.
 - `space/`: the CITY tag ("your age, your city") assumes location is a match
   field. The repo confirms online or in person, but never a location filter.
 
 ## Script: `pov/`
 
 Voices are kokoro-onnx, run locally. The narrator is a 60/40 blend of `bm_george`
-and `am_michael`; "you" is a 60/40 blend of `af_heart` and `bf_emma`. Word times
-come from faster-whisper. The bold word fires the event.
+and `am_michael` at 172 wpm; "you" is a 60/40 blend of `af_heart` and `bf_emma`.
+Word times come from faster-whisper. The bold word fires the event.
 
 | Time | Who | Line | What it triggers |
 |---|---|---|---|
-| 0.45 | narrator | It's **one a.m.**, and a **reel** just described your **whole** life. | POV caption; the reel's six half-finished tasks; a double-tap like |
-| 4.77 | narrator | So you **search** for an ADHD **doctor**. | You type "adhd doctor near me", key by key |
-| 7.64 | narrator | And get a **list** that never **ends**. | Results load; your thumb flicks, and flicks again |
-| 9.96 | narrator | Do they see **adults**? Do they do **online**? Will they actually **listen**? | Three questions pop out beside the phone |
-| 15.15 | narrator | You **close** the app. **Again**. | 1:47am, the screen goes dark, so does the room |
-| 17.71 | narrator | Next **morning**, you try **ADHDme**. | Light sweeps in; the kitchen table; ADHDme's splash |
-| 20.74 | narrator | You just **say** what you **need**, in your own **words**. | You tap the mic: "Listening…" |
-| 24.14 | you | I'm **thirty-four**, and I think I've had **ADHD** since **school**. I need an **adult assessment**. I work **nights**, so it has to be **online**. And I'd rather see a **woman**. | Your words appear in the text box as you say them; you tap the mic to stop |
-| 33.77 | narrator | It **picks** out what **matters**. | Four phrases are marked, then lift out as chips |
-| 35.67 | narrator | And **writes** it back, so you know it **understood**. | Find my provider, one question, Skip to my picks; "You searched" writes itself and links to the chips |
-| 38.57 | narrator | Then it **shows** you who **fits**, and exactly **why**. | The top pick, linked to "A woman"; then the "Matches what you asked for" rows light up, each linked to its chip |
-| 41.77 | narrator | Each one is **trained** in ADHD, and **interviewed** for how they practise. | The chips go; "From their interview" brackets three highlights |
-| 46.81 | narrator | You still make the **call**. | Call the clinic to book |
-| 48.56 | narrator | But this time, you **know** who you're **calling**. | Calling Dr Erin Walsh; the phone goes to your ear |
-| 51.48 | narrator | **ADHDme**. Doctors who **listen**. | ADHDme's splash, full screen; the standard line |
+| 0.35 | narrator | It's **one a.m.** A **reel** just described your **whole** life. | POV caption; the reel's six half-finished tasks; a double-tap like |
+| 4.63 | narrator | So you **search** for an ADHD **doctor**. | You type "adhd doctor near me", key by key |
+| 7.42 | narrator | And get a **list** that never **ends**. | Results load; your thumb flicks, and flicks again |
+| 9.64 | narrator | Do they see **adults**? Do they do **online**? What will it **cost**? | Three questions pop out beside the phone |
+| 14.35 | narrator | You **close** the app. **Again**. | 1:47am, the screen goes dark, so does the room |
+| 16.81 | narrator | Next **morning**, you try **ADHDme**. | Light sweeps in; the kitchen table; ADHDme's splash |
+| 19.74 | narrator | No **tick** **boxes**. You just **tell** it what you need. | The usual search form pops up beside the phone and is flicked away; you tap the mic |
+| 23.25 | you | I'm **thirty-four**, and I think I've had ADHD since **school**. I work **nights**, so **online** is easier. I'd feel better seeing a **woman**. And I need to know the **cost** before I **book**. | Your words appear in the text box as you say them; you tap the mic to stop |
+| 33.14 | narrator | It **picks** out what **matters** to you. | Five phrases are marked, then lift out as chips: Adults, ADHD, Telehealth, A woman, Cost first |
+| 35.36 | narrator | Then builds a **short** list out of what you actually **said**. | Find my provider; "You searched" writes itself and links to the chips; three picks slide out of the phone; every chip links into every card |
+| 38.86 | narrator | Each one **trained** in ADHD, and **interviewed** for how they practise. | The "Sees ADHD" rows brighten; each pick's quote is marked |
+| 43.53 | narrator | The **price** is on it, **before** you book. | "Cost first" links to each first-visit fee |
+| 46.02 | narrator | You still make the **call**. | The picks slide back; you scroll to Call the clinic to book |
+| 47.75 | narrator | But this time, you **know** who you're **calling**. | Calling Dr Erin Walsh; Australian ringback; you put it on speaker |
+| 50.97 | you | **Hi**, I'd like to book in with Doctor **Walsh**. | The call connects |
+| 53.76 | narrator | **ADHDme**. The list is **free** to use. | ADHDme's splash, full screen: Doctors who listen; the list is free to use; the standard line |
 
 ## Script: `space/`
 
@@ -153,7 +168,9 @@ to see any single frame.
 - **App screens (`pov/`).** Each screen is drawn in the live site's points and
   scaled into the phone, so a measurement taken off the site can be typed in as
   is. The highlight behind your words is the site's blue at 17% and grows left
-  to right, one phrase after another.
+  to right, one phrase after another. Links from the chips into the cards run
+  along the gap above them and down the gutters between them, so none crosses
+  a face or a line of text.
 - **Render.** Headless Chromium, with WebGL on SwiftShader and the 2D canvas on the
   CPU. Two subframes are blended per frame (shutter 0.6). Vignette and grain are
   re-randomised 24 times a second. Encoded with libx264 at CRF 16 (master) and

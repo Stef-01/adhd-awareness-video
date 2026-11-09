@@ -56,7 +56,7 @@ def main():
     if missing:
         sys.exit(f"beats not found: {missing}")
 
-    duration = round(built["voiceEnd"] + 4.0, 2)
+    duration = round(built["voiceEnd"] + cfg.get("tail", 4.0), 2)   # the end card holds this long after the last word
     html = ROOT / "index.html"
     src = html.read_text()
     block = ("// @@BEATS_START\n"
