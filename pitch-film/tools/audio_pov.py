@@ -128,11 +128,11 @@ ROOT = {"Bm9": 35, "Gmaj7": 43, "Em9": 40, "F#m7": 42, "D": 38, "Dmaj9": 38, "Gm
 
 def music_pov(B, length):
     plan = [
-        (0.0, "Bm9", 900, 1), (B["search"] - 0.2, "Gmaj7", 900, 1), (B["adults"] - 0.2, "Em9", 850, 1), (B["cost"] - 0.2, "F#m7", 800, 1),
+        (0.0, "Bm9", 900, 1), (B["search"] - 0.2, "Gmaj7", 900, 1), (B["adults"] - 0.2, "Em9", 850, 1), (B["listenQ"] - 0.2, "F#m7", 800, 1),
         (B["close"], "Bm9", 500, 0),
-        (B["morning"] - 0.1, "Dmaj9", 1800, 1), (B["tick"] - 0.1, "Gmaj9", 1900, 2), (B["y34"] - 0.3, "Dmaj9", 1500, 1),
-        (B["woman"] - 0.2, "Bm9", 1500, 1), (B["picks"] - 0.1, "Gmaj9", 2100, 3), (B["short"] - 0.2, "A6", 2200, 3),
-        (B["trained"] - 0.2, "Bm9", 2200, 3), (B["price"] - 0.2, "Gmaj9", 2200, 3), (B["call"] - 0.2, "Asus4", 2000, 2),
+        (B["morning"] - 0.1, "Dmaj9", 1800, 1), (B["say"] - 0.1, "Gmaj9", 1900, 2), (B["y34"] - 0.3, "Dmaj9", 1500, 1),
+        (B["woman"] - 0.2, "Bm9", 1500, 1), (B["picks"] - 0.1, "Gmaj9", 2100, 3), (B["writes"] - 0.2, "A6", 2200, 3),
+        (B["trained"] - 0.2, "Bm9", 2200, 3), (B["interviewed"] - 0.2, "Gmaj9", 2200, 3), (B["call"] - 0.2, "Asus4", 2000, 2),
         (B["know"] - 0.2, "A", 2100, 1), (B["title"] - 0.05, "Dmaj9", 2600, 1),
     ]
     out = np.zeros((length, 2))
@@ -259,7 +259,7 @@ def main():
     m_lufs = meter.integrated_loudness(mus[: int(B["title"] * SR)])
     mus *= gain_db(v_lufs - 7 - m_lufs)
     tl = np.arange(length) / SR
-    duck = 1 - (1 - gain_db(-3)) * (np.clip((tl - (B["y34"] - 0.4)) / 0.4, 0, 1) * np.clip(((B["book"] + 0.6) - tl) / 0.4, 0, 1))
+    duck = 1 - (1 - gain_db(-3)) * (np.clip((tl - (B["y34"] - 0.4)) / 0.4, 0, 1) * np.clip(((B["woman"] + 0.9) - tl) / 0.4, 0, 1))
     swell = 1 + (gain_db(5) - 1) * np.clip((tl - (B["title"] - 0.2)) / 1.2, 0, 1)
     mus *= (duck * swell)[:, None]
 

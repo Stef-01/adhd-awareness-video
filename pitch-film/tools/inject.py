@@ -5,7 +5,7 @@ up again here from the per-word times, so a beat can be added to
 narration.json without generating the voice again.
 
     python3 pitch-film/tools/inject.py --film pitch-film/space --font assets/fredoka-latin.woff2
-    python3 pitch-film/tools/inject.py --film pitch-film/pov --font inter=assets/Inter-latin.woff2 --font slab=assets/RobotoSlab-latin.woff2
+    python3 pitch-film/tools/inject.py --film pitch-film/pov --font inter=assets/Inter-latin.woff2 --font lobster=assets/Lobster-latin.woff2 --font newsreader=assets/Newsreader-latin.woff2
 
 A named font fills `url(@@FONT:name@@) format('woff2') /*font:name*/` in the page
 (and refills it later); an unnamed one replaces the page's single embedded font.
