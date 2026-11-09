@@ -8,6 +8,7 @@ film=${1:-space}
 x=(-c:v libx264 -preset medium -b:v 6M -maxrate 9M -bufsize 12M -pix_fmt yuv420p
    -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv)
 ffmpeg -hide_banner -loglevel error -y -i "adhdme-$film-master.mp4" "${x[@]}" -pass 1 -passlogfile "share-$film" -an -f mp4 /dev/null
-ffmpeg -hide_banner -loglevel error -y -i "adhdme-$film-master.mp4" "${x[@]}" -pass 2 -passlogfile "share-$film" -c:a aac -b:a 192k -movflags +faststart "adhdme-$film-share.mp4"
+# audio straight from the WAV master: AAC re-encoded from AAC overshoots the -2.2 dBTP ceiling
+ffmpeg -hide_banner -loglevel error -y -i "adhdme-$film-master.mp4" -i ../build/soundtrack.wav -map 0:v -map 1:a "${x[@]}" -pass 2 -passlogfile "share-$film" -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart "adhdme-$film-share.mp4"
 rm -f "share-$film"*.log*
 ls -la "adhdme-$film-share.mp4"
