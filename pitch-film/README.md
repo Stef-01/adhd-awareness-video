@@ -1,6 +1,6 @@
 # ADHDme pitch films
 
-Two pitch films about ADHDme, each drawn entirely in code as one HTML file.
+Pitch films about ADHDme, each drawn entirely in code as one HTML file.
 `window.seek(t)` draws frame `t` and nothing else moves the picture: no timers,
 no CSS animation, and every random number is seeded. They share one toolchain
 (`tools/`) for voice, timing, rendering, sound and encoding.
@@ -79,9 +79,10 @@ Kept exactly as the live site has it:
 Two details still rest on assumptions:
 
 - `pov/`: the "Adults" chip comes from "I'm thirty-four". The live parser
-  doesn't mark "Sees adults" as a match for these words, so on the cards and
-  the phone it is linked and highlighted, but has no "Matches what you asked
-  for" line and no tick.
+  doesn't mark "Sees adults" as a match for these words, so on the phone that
+  row has no "Matches what you asked for" line and no tick. On the cards,
+  which are the film's own layer, it is linked, highlighted and ticked like
+  the other rows.
 - `space/`: the CITY tag ("your age, your city") assumes location is a match
   field. The repo confirms online or in person, but never a location filter.
 
@@ -109,6 +110,51 @@ Word times come from faster-whisper. The bold word fires the event.
 | 47.75 | narrator | But this time, you **know** who you're **calling**. | Calling Dr Erin Walsh; Australian ringback; you put it on speaker |
 | 50.97 | you | **Hi**, I'd like to book in with Doctor **Walsh**. | The call connects |
 | 53.76 | narrator | **ADHDme**. The list is **free** to use. | ADHDme's splash, full screen: Doctors who listen; the list is free to use; the standard line |
+
+## `pov-menopause/`: the same film, for someone else
+
+The same 60-second POV film, told for a different person: a South Asian woman
+of 51, in perimenopause, who has always been scattered and now can't cope, and
+wants to know whether it's menopause or ADHD. Her words were run through the
+live app too. It wrote back "Menopause and perimenopause and ADHD, a doctor
+with woman doctor and with hindi-speaking.", ordered its picks by "A woman
+clinician, Hindi-speaking and menopause and perimenopause", and its picks
+carry "Sees menopause and perimenopause" as a highlight and their languages in
+the FAQs. The film uses all of that, word for word.
+
+What changes from `pov/`:
+
+- **Her night.** 3am, awake again, a reel asking "is it menopause, or ADHD?",
+  the search "adhd or menopause", a fan on the bedside table, and three
+  questions: "Do they know menopause?", "Do they speak Hindi?", "What will it
+  cost?"
+- **Her chips.** Menopause, A woman, ADHD, Speaks Hindi, Cost first.
+- **Her picks.** Dr Asha Varma (GP), Dr Priya Menon (psychiatrist) and
+  Dr Clare Hughes (GP), all demo profiles. Each card shows the languages from
+  its listing, and "Speaks Hindi" links only to the two who do.
+- **Her voice.** kokoro-onnx's Hindi voice `hf_beta`, 75/25 with `bf_emma`,
+  reading English. Whisper hears 151 of 158 script words through the mix; the
+  misses are numerals and spellings.
+- **The text box scrolls** as she talks, as the live one does past five lines,
+  and the "You searched" card grows to three lines.
+
+| Time | Who | Line |
+|---|---|---|
+| 0.20 | narrator | Three a.m. Awake again. A reel asks: menopause, or ADHD? |
+| 5.61 | narrator | You search for a doctor who knows both. And get a list that never ends. |
+| 10.35 | narrator | Do they know menopause? Do they speak Hindi? What will it cost? |
+| 14.99 | narrator | You close the app. Again. Next morning, you try ADHDme. |
+| 20.19 | narrator | No tick boxes. You just tell it what you need. |
+| 23.53 | her | I'm fifty-one. I've always been scattered, but since perimenopause, I can't cope. I'd like a woman who understands ADHD and menopause. Someone who speaks Hindi would help. And I need the cost before I book. |
+| 35.18 | narrator | It picks out what matters to you. Then builds a short list from what you said. |
+| 39.95 | narrator | Each one trained in ADHD, and interviewed for how they practise. The price is on it, before you book. |
+| 46.99 | narrator | You still make the call. But this time, you know who you're calling. |
+| 51.55 | her | Hi, I'd like to book in with Doctor Varma. |
+| 54.20 | narrator | ADHDme. The list is free to use. |
+
+The film doesn't say whether it is menopause or ADHD. It shows her finding
+clinicians who see both, and the standard line still closes it. Rebuild it as
+`pov/`, with `--film pov-menopause` and `FILM=pov-menopause`.
 
 ## Script: `space/`
 

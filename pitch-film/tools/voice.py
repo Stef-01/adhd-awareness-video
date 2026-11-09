@@ -27,7 +27,7 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parents[1] / "space"
 BUILD = ROOT / "build"
-NUMBERS = {"40": "forty", "1": "one", "2": "two", "34": "thirtyfour"}
+NUMBERS = {"40": "forty", "1": "one", "2": "two", "3": "three", "34": "thirtyfour", "51": "fiftyone"}
 
 
 def norm(tok):
