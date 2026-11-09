@@ -38,10 +38,11 @@ sizes and spacing are the live site's. The film departs from it in these
 places, on purpose:
 
 - **The clinician is a demo profile.** The live top pick for this request is a
-  real psychiatrist with a photo. The film shows "Dr Erin Walsh", an
-  illustrated portrait, a written-for-the-film quote, and (02) 5550 4217, a
-  number from the range ACMA sets aside for fiction. The fine print says
-  "Demo profile".
+  named psychiatrist with a photo, and the film shouldn't put a quote or a
+  phone call on someone who hasn't agreed to be in it. It shows "Dr Erin
+  Walsh", an illustrated portrait, a written-for-the-film quote, and
+  (02) 5550 4217, a number from the range ACMA sets aside for fiction. The
+  fine print says "Demo profile".
 - **No reviews box and no appointment time.** The live page shows a star
   rating and "Next free Tue, 10 Nov at 11:00 am". The film drops the rating
   (a testimonial) and the time (availability, which CX44 says a directory
