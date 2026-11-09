@@ -1,0 +1,9 @@
+{
+  "name": "adhdme-pitch-film",
+  "private": true,
+  "type": "module",
+  "description": "Renders index.html frame by frame. See README.md.",
+  "devDependencies": {
+    "playwright-core": "1.55.0"
+  }
+}

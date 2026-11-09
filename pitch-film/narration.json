@@ -1,0 +1,198 @@
+{
+  "voice": "bm_george:0.6,am_michael:0.4",
+  "targetWpm": 165,
+  "gap": 0.24,
+  "revealBeat": 0.36,
+  "lead": 0.35,
+  "say": {
+    "ADHDme": "ADHD me"
+  },
+  "sentences": [
+    {
+      "text": "What if ADHD help was specific?",
+      "beats": {
+        "specific": "specific"
+      }
+    },
+    {
+      "text": "Right now, help is everywhere.",
+      "beats": {
+        "everywhere": "everywhere"
+      }
+    },
+    {
+      "text": "And it's vague.",
+      "beats": {
+        "vague": "vague"
+      }
+    },
+    {
+      "text": "You are seen.",
+      "beats": {
+        "seen": "seen"
+      }
+    },
+    {
+      "text": "You are valid.",
+      "beats": {
+        "valid": "valid"
+      }
+    },
+    {
+      "text": "Every story matters.",
+      "beats": {
+        "matters": "matters"
+      }
+    },
+    {
+      "text": "All true.",
+      "beats": {
+        "allTrue": "true"
+      }
+    },
+    {
+      "text": "But then you go looking for an actual doctor.",
+      "beats": {
+        "but": "but",
+        "you": "you",
+        "doctor": "doctor",
+        "looking": "looking"
+      }
+    },
+    {
+      "text": "Directories that list everyone.",
+      "beats": {
+        "directories": "directories",
+        "everyone": "everyone"
+      }
+    },
+    {
+      "text": "So you open a tab.",
+      "beats": {
+        "tab": "tab"
+      }
+    },
+    {
+      "text": "Then another.",
+      "beats": {
+        "another": "another"
+      }
+    },
+    {
+      "text": "Then forty.",
+      "beats": {
+        "forty": "forty"
+      }
+    },
+    {
+      "text": "Then a form asks you to describe your brain in a dropdown.",
+      "beats": {
+        "form": "form",
+        "brain": "brain",
+        "dropdown": "dropdown",
+        "asks": "asks"
+      }
+    },
+    {
+      "text": "And for an ADHD brain, that's where the search goes dark.",
+      "beats": {
+        "search": "search",
+        "dark": "dark",
+        "and14": "and",
+        "brain2": "brain",
+        "where": "where"
+      }
+    },
+    {
+      "text": "ADHDme flips it.",
+      "reveal": true,
+      "beats": {
+        "brand": "adhdme",
+        "flips": "flips"
+      }
+    },
+    {
+      "text": "You just talk.",
+      "beats": {
+        "talk": "talk",
+        "just": "just"
+      }
+    },
+    {
+      "text": "Out loud, in your own words.",
+      "beats": {
+        "loud": "loud",
+        "words": "words"
+      }
+    },
+    {
+      "text": "We listen for what matters.",
+      "beats": {
+        "listen": "listen"
+      }
+    },
+    {
+      "text": "Your age, your city, what's actually going on.",
+      "beats": {
+        "age": "age",
+        "city": "city",
+        "goingOn": "on"
+      }
+    },
+    {
+      "text": "Then we match you with doctors who treat people like you.",
+      "beats": {
+        "match": "match",
+        "doctors": "doctors",
+        "likeYou": "you#2",
+        "people": "people"
+      }
+    },
+    {
+      "text": "Not everyone.",
+      "beats": {
+        "notEveryone": "everyone"
+      }
+    },
+    {
+      "text": "A shortlist.",
+      "beats": {
+        "shortlist": "shortlist"
+      }
+    },
+    {
+      "text": "So you stop scrolling, and start with someone who fits.",
+      "beats": {
+        "scrolling": "scrolling",
+        "fits": "fits",
+        "stop": "stop",
+        "someone": "someone"
+      }
+    },
+    {
+      "text": "Help that's specific.",
+      "beats": {
+        "specific2": "specific"
+      }
+    },
+    {
+      "text": "In your own voice.",
+      "beats": {
+        "voice": "voice"
+      }
+    },
+    {
+      "text": "ADHDme.",
+      "beats": {
+        "title": "adhdme"
+      }
+    },
+    {
+      "text": "ADHD care, matched by voice.",
+      "beats": {
+        "tagline": "care",
+        "matched": "matched"
+      }
+    }
+  ]
+}
