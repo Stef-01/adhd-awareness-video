@@ -30,12 +30,12 @@ const Chart: React.FC<{ a: number; b: number; muted: string }> = ({
     <text x={X0} y={1340} fontFamily={grotesk} fontWeight={700} fontSize={34} fill={muted}>
       what life still demands
     </text>
-    <polyline points={trace(oest, a)} fill="none" stroke="#E9D6B4" strokeWidth={13} strokeLinecap="round" />
-    <polyline points={trace(cope, b)} fill="none" stroke="#B0632C" strokeWidth={13} strokeLinecap="round" />
-    <text x={X0} y={TOP + 118} fontFamily={grotesk} fontWeight={700} fontSize={36} fill="#E9D6B4" opacity={a}>
+    <polyline points={trace(oest, a)} fill="none" stroke="#FFF0B5" strokeWidth={13} strokeLinecap="round" />
+    <polyline points={trace(cope, b)} fill="none" stroke="#9660D8" strokeWidth={13} strokeLinecap="round" />
+    <text x={X0} y={TOP + 118} fontFamily={grotesk} fontWeight={700} fontSize={36} fill="#FFF0B5" opacity={a}>
       oestrogen
     </text>
-    <text x={X0} y={TOP + 30} fontFamily={grotesk} fontWeight={700} fontSize={36} fill="#B0632C" opacity={b}>
+    <text x={X0} y={TOP + 30} fontFamily={grotesk} fontWeight={700} fontSize={36} fill="#9660D8" opacity={b}>
       what you can hold together
     </text>
     <text x={X0} y={BOT + 54} fontFamily={grotesk} fontWeight={600} fontSize={32} fill={muted}>
@@ -50,16 +50,16 @@ const Chart: React.FC<{ a: number; b: number; muted: string }> = ({
 const CantHold: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="Cant hold a thought" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Cant hold a thought" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Chart a={smooth((frame - 26) / 70)} b={0} muted="#898781" />
+        <Chart a={smooth((frame - 26) / 70)} b={0} muted="#8F829A" />
       </svg>
       <Interactive.Div
         name="Hook"
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 104, lineHeight: 0.98,
-          letterSpacing: -4, color: "#FBFAF7",
+          letterSpacing: -4, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 28], ["0px 28px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -73,16 +73,16 @@ const CantHold: React.FC = () => {
 const TheDrop: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="The drop" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The drop" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Chart a={1} b={smooth((frame - 20) / 80)} muted="#898781" />
+        <Chart a={1} b={smooth((frame - 20) / 80)} muted="#8F829A" />
       </svg>
       <Interactive.Div
         name="Beat"
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 96, lineHeight: 1.0,
-          letterSpacing: -3, color: "#FBFAF7",
+          letterSpacing: -3, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -99,7 +99,7 @@ const Scaffolding: React.FC = () => {
     <AbsoluteFill
       name="Scaffolding gave"
       style={{
-        backgroundColor: "#B0632C", display: "flex", flexDirection: "column",
+        backgroundColor: "#D4BCFF", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 90, paddingRight: 90, gap: 44,
       }}
     >
@@ -107,7 +107,7 @@ const Scaffolding: React.FC = () => {
         name="Beat"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 800, fontSize: 100,
-          lineHeight: 0.99, letterSpacing: -4, color: "#191A17",
+          lineHeight: 0.99, letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           scale: interpolate(frame, [0, 34], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1), output: "perceptual-scale" }),
         }}
@@ -118,7 +118,7 @@ const Scaffolding: React.FC = () => {
         name="Sub"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 500, fontSize: 54,
-          lineHeight: 1.26, color: "#FBFAF7",
+          lineHeight: 1.26, color: "#4F3076",
           opacity: interpolate(frame, [30, 54], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [30, 62], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -131,7 +131,7 @@ const Scaffolding: React.FC = () => {
 };
 
 export const D05Perimenopause: React.FC = () => (
-  <AbsoluteFill name="D05 The second missed window" style={{ backgroundColor: "#191A17" }}>
+  <AbsoluteFill name="D05 The second missed window" style={{ backgroundColor: "#2B193D" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={140} name="Cant hold"><CantHold /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />

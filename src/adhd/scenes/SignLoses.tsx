@@ -20,7 +20,7 @@ export const SignLoses: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Sign: loses everything" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Sign: loses everything" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -37,35 +37,35 @@ export const SignLoses: React.FC = () => {
             >
               {g.kind === "hat" ? (
                 <g>
-                  <ellipse cx={0} cy={16} rx={68} ry={20} fill="#E9D6B4" />
-                  <path d="M -38 16 A 38 40 0 0 1 38 16 Z" fill="#E9D6B4" />
-                  <rect x={-38} y={4} width={76} height={12} fill="#B0632C" />
+                  <ellipse cx={0} cy={16} rx={68} ry={20} fill="#FFF0B5" />
+                  <path d="M -38 16 A 38 40 0 0 1 38 16 Z" fill="#FFF0B5" />
+                  <rect x={-38} y={4} width={76} height={12} fill="#9660D8" />
                 </g>
               ) : null}
               {g.kind === "lunchbox" ? (
                 <g>
-                  <rect x={-52} y={-34} width={104} height={72} rx={12} fill="#E9D6B4" />
-                  <rect x={-18} y={-52} width={36} height={20} rx={9} fill="#E9D6B4" />
-                  <rect x={-52} y={-6} width={104} height={10} fill="#B0632C" />
+                  <rect x={-52} y={-34} width={104} height={72} rx={12} fill="#FFF0B5" />
+                  <rect x={-18} y={-52} width={36} height={20} rx={9} fill="#FFF0B5" />
+                  <rect x={-52} y={-6} width={104} height={10} fill="#9660D8" />
                 </g>
               ) : null}
               {g.kind === "bottle" ? (
                 <g>
-                  <rect x={-24} y={-40} width={48} height={92} rx={14} fill="#E9D6B4" />
-                  <rect x={-14} y={-58} width={28} height={22} rx={7} fill="#B0632C" />
+                  <rect x={-24} y={-40} width={48} height={92} rx={14} fill="#FFF0B5" />
+                  <rect x={-14} y={-58} width={28} height={22} rx={7} fill="#9660D8" />
                 </g>
               ) : null}
               {g.kind === "jumper" ? (
                 <g>
-                  <rect x={-40} y={-32} width={80} height={78} rx={14} fill="#B0632C" />
-                  <rect x={-72} y={-30} width={34} height={26} rx={12} fill="#B0632C" />
-                  <rect x={38} y={-30} width={34} height={26} rx={12} fill="#B0632C" />
+                  <rect x={-40} y={-32} width={80} height={78} rx={14} fill="#9660D8" />
+                  <rect x={-72} y={-30} width={34} height={26} rx={12} fill="#9660D8" />
+                  <rect x={38} y={-30} width={34} height={26} rx={12} fill="#9660D8" />
                 </g>
               ) : null}
               {g.kind === "reader" ? (
                 <g>
-                  <rect x={-46} y={-32} width={92} height={68} rx={8} fill="#E9D6B4" />
-                  <rect x={-6} y={-32} width={10} height={68} fill="#191A17" />
+                  <rect x={-46} y={-32} width={92} height={68} rx={8} fill="#FFF0B5" />
+                  <rect x={-6} y={-32} width={10} height={68} fill="#2B193D" />
                 </g>
               ) : null}
             </g>
@@ -84,7 +84,7 @@ export const SignLoses: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [0, 12], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -107,7 +107,7 @@ export const SignLoses: React.FC = () => {
           fontSize: 104,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [4, 22], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -134,7 +134,7 @@ export const SignLoses: React.FC = () => {
           fontWeight: 500,
           fontSize: 50,
           lineHeight: 1.3,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [30, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

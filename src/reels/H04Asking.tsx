@@ -169,12 +169,12 @@ const TheSentence: React.FC = () => {
 
 /** Scene two. Why the sentence was wrong in the first place. */
 const AtNine: React.FC = () => (
-  <AbsoluteFill name="At nine" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="At nine" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={78}>
         The forty-year-olds diagnosed this year were exactly like this at nine.
       </Beat>
-      <Sub at={54} color={T.paper} size={58}>
+      <Sub at={54} color={T.deep} size={58}>
         Nobody was checking.
       </Sub>
     </Payoff>

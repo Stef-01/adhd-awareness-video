@@ -46,11 +46,11 @@ const Page: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) => {
         return (
           <g key={quote} opacity={on} transform={`translate(0 ${(1 - on) * 26})`}>
             <rect x={110} y={1080 + i * 200} width={860} height={172} rx={22} fill={w.panel} />
-            <Stars n={stars} fill={last ? w.accent : "#E9D6B4"} dim="#46453F" x={172} y={1146 + i * 200} />
-            <text x={170} y={1204 + i * 200} fontFamily={grotesk} fontWeight={700} fontSize={44} fill="#FBFAF7">
+            <Stars n={stars} fill={last ? w.accent : "#FFF0B5"} dim="#553F6B" x={172} y={1146 + i * 200} />
+            <text x={170} y={1204 + i * 200} fontFamily={grotesk} fontWeight={700} fontSize={44} fill="#FFFDF8">
               {quote}
             </text>
-            <text x={170} y={1244 + i * 200} fontFamily={grotesk} fontWeight={500} fontSize={30} fill="#898781">
+            <text x={170} y={1244 + i * 200} fontFamily={grotesk} fontWeight={500} fontSize={30} fill="#8F829A">
               {who}
             </text>
           </g>

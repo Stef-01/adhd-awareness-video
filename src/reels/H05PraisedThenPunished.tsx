@@ -44,16 +44,16 @@ const TheSpike: React.FC = () => {
   const clap = smooth((frame - 92) / 28);
 
   return (
-    <AbsoluteFill name="The spike" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The spike" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <line x1={X0} y1={MID} x2={X1} y2={MID} stroke="#35342E" strokeWidth={5} />
+        <line x1={X0} y1={MID} x2={X1} y2={MID} stroke="#47325C" strokeWidth={5} />
         <polyline
           points={curve(draw)}
           fill="none"
-          stroke="#E9D6B4"
+          stroke="#FFF0B5"
           strokeWidth={11}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -68,7 +68,7 @@ const TheSpike: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={40}
-            fill="#E0A458"
+            fill="#D4BCFF"
             opacity={clap * (1 - i * 0.18)}
           >
             {w}
@@ -81,7 +81,7 @@ const TheSpike: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#898781"
+          fill="#8F829A"
           opacity={smooth((frame - 34) / 24)}
         >
           the all-nighter
@@ -100,7 +100,7 @@ const TheSpike: React.FC = () => {
           fontSize: 104,
           lineHeight: 1.0,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -123,7 +123,7 @@ const TheSpike: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 108, 26),
         }}
       >
@@ -139,24 +139,24 @@ const TheFourDays: React.FC = () => {
   const draw = 0.52 + smooth((frame - 26) / 76) * 0.48;
 
   return (
-    <AbsoluteFill name="The four days" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The four days" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <line x1={X0} y1={MID} x2={X1} y2={MID} stroke="#8A5A16" strokeWidth={5} opacity={0.5} />
+        <line x1={X0} y1={MID} x2={X1} y2={MID} stroke="#7137B4" strokeWidth={5} opacity={0.5} />
         <rect
           x={X0 + (X1 - X0) * 0.52}
           y={MID}
           width={(X1 - X0) * 0.48 * Math.min(1, smooth((frame - 30) / 70))}
           height={168}
-          fill="#B0632C"
+          fill="#9660D8"
           opacity={0.16}
         />
         <polyline
           points={curve(draw)}
           fill="none"
-          stroke="#191A17"
+          stroke="#2B193D"
           strokeWidth={11}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -168,7 +168,7 @@ const TheFourDays: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={36}
-          fill="#6D3F1F"
+          fill="#4F3076"
           opacity={smooth((frame - 88) / 26)}
         >
           the four days after
@@ -187,7 +187,7 @@ const TheFourDays: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -210,7 +210,7 @@ const TheFourDays: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 100, 26),
         }}
       >
@@ -227,7 +227,7 @@ const TheDeal: React.FC = () => {
     <AbsoluteFill
       name="The deal"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -246,7 +246,7 @@ const TheDeal: React.FC = () => {
           fontSize: 96,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -267,7 +267,7 @@ const TheDeal: React.FC = () => {
           fontWeight: 700,
           fontSize: 60,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 34, 24),
           translate: interpolate(frame, [34, 66], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -285,7 +285,7 @@ const TheDeal: React.FC = () => {
 export const H05PraisedThenPunished: React.FC = () => (
   <AbsoluteFill
     name="H05 Praised, then punished"
-    style={{ backgroundColor: "#191A17" }}
+    style={{ backgroundColor: "#2B193D" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={164} name="The spike">

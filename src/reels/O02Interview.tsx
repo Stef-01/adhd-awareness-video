@@ -29,7 +29,7 @@ const Checklist: React.FC<{ shown: number; yes: boolean; title: string; scene: n
           <g key={t} opacity={on}>
             <rect x={130} y={1080 + i * 130} width={820} height={104} rx={16} fill={w.panel} />
             <g transform={`translate(196 ${1132 + i * 130})`}>
-              <circle cx={0} cy={0} r={32} fill={yes ? w.accent : "#52514E"} />
+              <circle cx={0} cy={0} r={32} fill={yes ? w.accent : "#4C3F58"} />
               {yes ? (
                 <path d="M -14 1 L -4 12 L 14 -10" stroke={w.base} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" fill="none" />
               ) : (
@@ -39,7 +39,7 @@ const Checklist: React.FC<{ shown: number; yes: boolean; title: string; scene: n
                 </g>
               )}
             </g>
-            <text x={258} y={1148 + i * 130} fontFamily={grotesk} fontWeight={700} fontSize={42} fill="#FBFAF7">
+            <text x={258} y={1148 + i * 130} fontFamily={grotesk} fontWeight={700} fontSize={42} fill="#FFFDF8">
               {t}
             </text>
           </g>

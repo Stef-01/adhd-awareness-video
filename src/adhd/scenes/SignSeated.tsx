@@ -15,21 +15,21 @@ export const SignSeated: React.FC = () => {
   const wig = Math.sin(frame * 0.34) * smooth(frame / 20);
 
   return (
-    <AbsoluteFill name="Sign: cannot stay seated" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Sign: cannot stay seated" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={0} y={1740} width={1080} height={12} fill="#191A17" />
+        <rect x={0} y={1740} width={1080} height={12} fill="#2B193D" />
         <g>
-          <rect x={370} y={1452} width={390} height={44} rx={12} fill="#191A17" />
-          <rect x={716} y={1140} width={44} height={320} rx={12} fill="#191A17" />
-          <rect x={386} y={1496} width={34} height={250} rx={10} fill="#191A17" />
-          <rect x={710} y={1496} width={34} height={250} rx={10} fill="#191A17" />
+          <rect x={370} y={1452} width={390} height={44} rx={12} fill="#2B193D" />
+          <rect x={716} y={1140} width={44} height={320} rx={12} fill="#2B193D" />
+          <rect x={386} y={1496} width={34} height={250} rx={10} fill="#2B193D" />
+          <rect x={710} y={1496} width={34} height={250} rx={10} fill="#2B193D" />
         </g>
         <g transform={`translate(${526 + wig * 13} ${1372 - hop * 214}) scale(2.7)`}>
           <Kid
-            color="#B0632C"
+            color="#9660D8"
             armL={22 + hop * 66 + wig * 14}
             armR={-22 - hop * 66 - wig * 14}
             legL={hop * 30 + wig * 8}
@@ -51,7 +51,7 @@ export const SignSeated: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#8A5A16",
+          color: "#7137B4",
           opacity: interpolate(frame, [0, 12], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -74,7 +74,7 @@ export const SignSeated: React.FC = () => {
           fontSize: 104,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [4, 22], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -101,7 +101,7 @@ export const SignSeated: React.FC = () => {
           fontWeight: 500,
           fontSize: 50,
           lineHeight: 1.3,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [30, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

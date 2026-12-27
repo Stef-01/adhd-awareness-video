@@ -23,7 +23,7 @@ const TheReport: React.FC = () => {
   const lift = smooth((frame - 16) / 40);
 
   return (
-    <AbsoluteFill name="The report" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The report" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -35,12 +35,12 @@ const TheReport: React.FC = () => {
             width={576}
             height={614}
             rx={16}
-            fill="#FBFAF7"
-            stroke="#8A5A16"
+            fill="#FFFDF8"
+            stroke="#7137B4"
             strokeWidth={5}
             opacity={lift}
           />
-          <rect x={252} y={1120} width={576} height={20} rx={10} fill="#B0632C" opacity={lift} />
+          <rect x={252} y={1120} width={576} height={20} rx={10} fill="#9660D8" opacity={lift} />
           <text
             x={540}
             y={1300}
@@ -48,7 +48,7 @@ const TheReport: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={40}
-            fill="#191A17"
+            fill="#2B193D"
             opacity={smooth((frame - 40) / 26)}
           >
             Senate inquiry
@@ -60,7 +60,7 @@ const TheReport: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={500}
             fontSize={32}
-            fill="#8A5A16"
+            fill="#7137B4"
             opacity={smooth((frame - 52) / 26)}
           >
             into ADHD assessment and support
@@ -72,7 +72,7 @@ const TheReport: React.FC = () => {
             fontFamily={slab}
             fontWeight={700}
             fontSize={128}
-            fill="#191A17"
+            fill="#2B193D"
             opacity={smooth((frame - 64) / 26)}
           >
             2023
@@ -84,7 +84,7 @@ const TheReport: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={500}
             fontSize={26}
-            fill="#8A5A16"
+            fill="#7137B4"
             opacity={smooth((frame - 86) / 26)}
           >
             Community Affairs References Committee
@@ -104,7 +104,7 @@ const TheReport: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -126,7 +126,7 @@ const WhatItFound: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="What it found" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="What it found" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -136,7 +136,7 @@ const WhatItFound: React.FC = () => {
           const on = smooth((frame - 24 - i * 26) / 28);
           return (
             <g key={f} opacity={on}>
-              <rect x={150} y={y} width={16} height={104} rx={8} fill="#E0A458" />
+              <rect x={150} y={y} width={16} height={104} rx={8} fill="#D4BCFF" />
               <text
                 x={210}
                 y={y + 76}
@@ -144,7 +144,7 @@ const WhatItFound: React.FC = () => {
                 fontWeight={800}
                 fontSize={72}
                 letterSpacing={-2}
-                fill="#FBFAF7"
+                fill="#FFFDF8"
               >
                 {f}
               </text>
@@ -165,7 +165,7 @@ const WhatItFound: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -188,7 +188,7 @@ const WhatItFound: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 120, 26),
         }}
       >
@@ -205,7 +205,7 @@ const NotThisYear: React.FC = () => {
     <AbsoluteFill
       name="Not this year"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -224,7 +224,7 @@ const NotThisYear: React.FC = () => {
           fontSize: 100,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -245,7 +245,7 @@ const NotThisYear: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 32, 24),
           translate: interpolate(frame, [32, 64], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -263,7 +263,7 @@ const NotThisYear: React.FC = () => {
 export const V05TheInquiry: React.FC = () => (
   <AbsoluteFill
     name="V05 What the inquiry found"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={158} name="The report">

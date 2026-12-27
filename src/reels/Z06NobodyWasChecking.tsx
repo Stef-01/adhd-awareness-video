@@ -174,7 +174,7 @@ const NobodyChecked: React.FC = () => {
     <AbsoluteFill
       name="Nobody checked"
       style={{
-        backgroundColor: T.ember,
+        backgroundColor: T.band,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -192,7 +192,7 @@ const NobodyChecked: React.FC = () => {
           fontWeight: 700,
           fontSize: 58,
           lineHeight: 1.18,
-          color: T.soft,
+          color: T.deep,
           opacity: IN(frame, 0, 18),
         }}
       >

@@ -22,7 +22,7 @@ export const WrappedCard: React.FC<{
       const last = i === stats.length - 1;
       return (
         <g key={label} opacity={on} transform={`translate(0 ${(1 - on) * 24})`}>
-          <text x={186} y={1116 + i * 142} fontFamily={grotesk} fontWeight={600} fontSize={38} fill="#FBFAF7">
+          <text x={186} y={1116 + i * 142} fontFamily={grotesk} fontWeight={600} fontSize={38} fill="#FFFDF8">
             {label}
           </text>
           <text
@@ -32,7 +32,7 @@ export const WrappedCard: React.FC<{
             fontFamily={slab}
             fontWeight={700}
             fontSize={last ? 92 : 64}
-            fill={last ? w.accent : "#FBFAF7"}
+            fill={last ? w.accent : "#FFFDF8"}
           >
             {n}
           </text>

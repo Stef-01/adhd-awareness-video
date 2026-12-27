@@ -13,12 +13,12 @@ export const Cost: React.FC = () => {
   const gap = smooth((frame - 30) / 54);
 
   return (
-    <AbsoluteFill name="The cost" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="The cost" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={92} y={1394} width={896} height={8} fill="#191A17" />
+        <rect x={92} y={1394} width={896} height={8} fill="#2B193D" />
         {[0, 1, 2, 3, 4, 5, 6].map((y) => (
           <g key={y}>
             <rect
@@ -26,7 +26,7 @@ export const Cost: React.FC = () => {
               y={1370}
               width={8}
               height={56}
-              fill="#191A17"
+              fill="#2B193D"
               opacity={smooth((frame - (12 + y * 5)) / 16)}
             />
           </g>
@@ -37,7 +37,7 @@ export const Cost: React.FC = () => {
           width={745 * gap}
           height={28}
           rx={14}
-          fill="#191A17"
+          fill="#2B193D"
         />
         <text
           x={100}
@@ -45,7 +45,7 @@ export const Cost: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={44}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 74) / 20)}
         >
           the years nobody asked
@@ -64,7 +64,7 @@ export const Cost: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -91,7 +91,7 @@ export const Cost: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [84, 108], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

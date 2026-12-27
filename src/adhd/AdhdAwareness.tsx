@@ -27,7 +27,7 @@ export const AdhdAwareness: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Campaign" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Campaign" style={{ backgroundColor: "#FFF0B5" }}>
       <TransitionSeries>
         <TransitionSeries.Sequence durationInFrames={85} name="Logo bumper">
           <LogoBumper />
@@ -140,7 +140,7 @@ export const AdhdAwareness: React.FC = () => {
           top: 0,
           width: 1080,
           height: 12,
-          backgroundColor: "rgba(25, 26, 23, 0.14)",
+          backgroundColor: "rgba(43, 25, 61, 0.14)",
         }}
       />
       <Interactive.Div
@@ -150,7 +150,7 @@ export const AdhdAwareness: React.FC = () => {
           left: 0,
           top: 0,
           height: 12,
-          backgroundColor: "#B0632C",
+          backgroundColor: "#9660D8",
           width: interpolate(frame, [0, 1799], ["0px", "1080px"], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

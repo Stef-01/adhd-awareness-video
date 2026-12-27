@@ -14,14 +14,14 @@ export const Underneath: React.FC = () => {
   const lift = smooth((frame - 74) / 46);
 
   return (
-    <AbsoluteFill name="Look underneath" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Look underneath" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
         {/* What was there all along */}
         <g opacity={smooth((frame - 84) / 34)}>
-          <rect x={130} y={1330} width={820} height={230} rx={26} fill="#B0632C" />
+          <rect x={130} y={1330} width={820} height={230} rx={26} fill="#9660D8" />
           <text
             x={540}
             y={1420}
@@ -29,7 +29,7 @@ export const Underneath: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={800}
             fontSize={82}
-            fill="#191A17"
+            fill="#2B193D"
           >
             ADHD
           </text>
@@ -40,7 +40,7 @@ export const Underneath: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={500}
             fontSize={38}
-            fill="#4A2A10"
+            fill="#33204A"
           >
             untreated since roughly forever
           </text>
@@ -48,7 +48,7 @@ export const Underneath: React.FC = () => {
 
         {/* The label that gets handed out first */}
         <g transform={`translate(0 ${-lift * 300})`} opacity={1 - lift * 0.86}>
-          <rect x={130} y={1330} width={820} height={230} rx={26} fill="#191A17" />
+          <rect x={130} y={1330} width={820} height={230} rx={26} fill="#2B193D" />
           <text
             x={540}
             y={1440}
@@ -56,7 +56,7 @@ export const Underneath: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={800}
             fontSize={70}
-            fill="#E9D6B4"
+            fill="#FFF0B5"
           >
             Anxiety. Depression.
           </text>
@@ -67,7 +67,7 @@ export const Underneath: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={500}
             fontSize={38}
-            fill="#8F8D86"
+            fill="#9385A0"
           >
             treated on its own for years
           </text>
@@ -86,7 +86,7 @@ export const Underneath: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -113,7 +113,7 @@ export const Underneath: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [26, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

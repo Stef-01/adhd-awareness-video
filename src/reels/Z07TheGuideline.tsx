@@ -115,12 +115,12 @@ const TheWall: React.FC = () => {
 };
 
 const Noted: React.FC = () => (
-  <AbsoluteFill name="Noted" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Noted" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={80}>
         The Senate recommended that governments invest in implementing it.
       </Beat>
-      <Sub at={54} color={T.paper} size={60}>
+      <Sub at={54} color={T.deep} size={60}>
         That recommendation was &ldquo;noted&rdquo;.
       </Sub>
     </Payoff>

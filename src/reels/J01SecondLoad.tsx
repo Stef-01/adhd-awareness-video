@@ -41,27 +41,27 @@ const Explainer: React.FC = () => {
   const ground = 1561 + drop * 262;
 
   return (
-    <AbsoluteFill name="The second load" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The second load" style={{ backgroundColor: "#FFF0B5" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         {/* What everyone agrees is the load */}
         <g opacity={smooth((frame - 20) / 30)}>
-          <Box y={1118} label="dinner, bins, forms" fill="#191A17" text="#E9D6B4" />
-          <Box y={1032} label="who needs what, when" fill="#191A17" text="#E9D6B4" />
-          <Box y={946} label="everyone else&rsquo;s calendar" fill="#191A17" text="#E9D6B4" />
+          <Box y={1118} label="dinner, bins, forms" fill="#2B193D" text="#FFF0B5" />
+          <Box y={1032} label="who needs what, when" fill="#2B193D" text="#FFF0B5" />
+          <Box y={946} label="everyone else&rsquo;s calendar" fill="#2B193D" text="#FFF0B5" />
         </g>
 
         <g transform="translate(540 1400) scale(2.3)">
-          <Adult color="#191A17" armL={164} armR={-164} legL={5} legR={-5} />
+          <Adult color="#2B193D" armL={164} armR={-164} legL={5} legR={-5} />
         </g>
 
         {/* What was under the floor */}
         <g opacity={drop}>
-          <Box y={1568} label="remembering to remember" fill="#B0632C" text="#191A17" />
-          <Box y={1654} label="starting anything at all" fill="#B0632C" text="#191A17" />
-          <Box y={1740} label="hiding how hard it is" fill="#B0632C" text="#191A17" />
+          <Box y={1568} label="remembering to remember" fill="#9660D8" text="#2B193D" />
+          <Box y={1654} label="starting anything at all" fill="#9660D8" text="#2B193D" />
+          <Box y={1740} label="hiding how hard it is" fill="#9660D8" text="#2B193D" />
         </g>
 
-        <rect x={0} y={ground} width={1080} height={10} fill="#191A17" opacity={1 - drop * 0.7} />
+        <rect x={0} y={ground} width={1080} height={10} fill="#2B193D" opacity={1 - drop * 0.7} />
       </svg>
 
       <Interactive.Div
@@ -69,7 +69,7 @@ const Explainer: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#191A17",
+          letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 16, 166, 186], [0, 1, 1, 0], {
             extrapolateLeft: "clamp", extrapolateRight: "clamp",
             easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1)],
@@ -84,7 +84,7 @@ const Explainer: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#191A17",
+          letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [190, 212, 356, 376], [0, 1, 1, 0], {
             extrapolateLeft: "clamp", extrapolateRight: "clamp",
             easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1)],
@@ -99,7 +99,7 @@ const Explainer: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#191A17",
+          letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [380, 402], [0, 1], {
             extrapolateLeft: "clamp", extrapolateRight: "clamp",
             easing: Easing.bezier(0.16, 1, 0.3, 1),
@@ -114,7 +114,7 @@ const Explainer: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 596, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 500, fontSize: 54, lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [428, 452], [0, 1], {
             extrapolateLeft: "clamp", extrapolateRight: "clamp",
             easing: Easing.bezier(0.16, 1, 0.3, 1),
@@ -132,7 +132,7 @@ const Explainer: React.FC = () => {
 };
 
 export const J01SecondLoad: React.FC = () => (
-  <AbsoluteFill name="J01 The second mental load" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="J01 The second mental load" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={378} name="Explainer">
         <Explainer />

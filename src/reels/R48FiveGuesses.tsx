@@ -33,15 +33,15 @@ const Grid: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) => {
               width={840}
               height={124}
               rx={18}
-              fill={right ? w.accent : "#35342E"}
+              fill={right ? w.accent : "#47325C"}
             />
-            <text x={172} y={1040 + i * 152} fontFamily={slab} fontWeight={700} fontSize={40} fill={right ? "#191A17" : "#898781"}>
+            <text x={172} y={1040 + i * 152} fontFamily={slab} fontWeight={700} fontSize={40} fill={right ? "#2B193D" : "#8F829A"}>
               {year}
             </text>
-            <text x={324} y={1042 + i * 152} fontFamily={grotesk} fontWeight={800} fontSize={52} fill={right ? "#191A17" : "#FBFAF7"}>
+            <text x={324} y={1042 + i * 152} fontFamily={grotesk} fontWeight={800} fontSize={52} fill={right ? "#2B193D" : "#FFFDF8"}>
               {guess}
             </text>
-            <text x={912} y={1040 + i * 152} textAnchor="end" fontFamily={grotesk} fontWeight={600} fontSize={34} fill={right ? "#191A17" : "#898781"}>
+            <text x={912} y={1040 + i * 152} textAnchor="end" fontFamily={grotesk} fontWeight={600} fontSize={34} fill={right ? "#2B193D" : "#8F829A"}>
               {verdict}
             </text>
           </g>

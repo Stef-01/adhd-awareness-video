@@ -87,10 +87,10 @@ const TheFeed: React.FC = () => {
 };
 
 const NotWhereYouStop: React.FC = () => (
-  <AbsoluteFill name="Not where you stop" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Not where you stop" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>Self-recognition is not self-diagnosis.</Beat>
-      <Sub at={48} color={T.paper} size={58}>
+      <Sub at={48} color={T.deep} size={58}>
         A video can be where you notice. It cannot be where you stop.
       </Sub>
     </Payoff>

@@ -34,7 +34,7 @@ export const Cancelling: React.FC = () => {
   const m = smooth((frame - 116) / 54);
 
   return (
-    <AbsoluteFill name="The two cancel out" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The two cancel out" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -43,7 +43,7 @@ export const Cancelling: React.FC = () => {
           <polyline
             points={trace(above, m, drawA)}
             fill="none"
-            stroke="#B0632C"
+            stroke="#9660D8"
             strokeWidth={14}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -51,7 +51,7 @@ export const Cancelling: React.FC = () => {
           <polyline
             points={trace(below, m, drawB)}
             fill="none"
-            stroke="#E9D6B4"
+            stroke="#FFF0B5"
             strokeWidth={14}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -62,7 +62,7 @@ export const Cancelling: React.FC = () => {
           y1={CENTRE}
           x2={LEFT + SPAN}
           y2={CENTRE}
-          stroke="#FBFAF7"
+          stroke="#FFFDF8"
           strokeWidth={14}
           strokeLinecap="round"
           opacity={smooth((m - 0.68) / 0.32)}
@@ -75,7 +75,7 @@ export const Cancelling: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={44}
-            fill="#B0632C"
+            fill="#9660D8"
           >
             Ability
           </text>
@@ -87,7 +87,7 @@ export const Cancelling: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={44}
-            fill="#E9D6B4"
+            fill="#FFF0B5"
           >
             Executive function
           </text>
@@ -99,7 +99,7 @@ export const Cancelling: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={44}
-            fill="#FBFAF7"
+            fill="#FFFDF8"
           >
             What everyone else sees
           </text>
@@ -118,7 +118,7 @@ export const Cancelling: React.FC = () => {
           fontSize: 108,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -145,7 +145,7 @@ export const Cancelling: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [162, 184], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

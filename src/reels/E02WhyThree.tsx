@@ -27,7 +27,7 @@ const Visits: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) =>
             <text x={168} y={1082 + i * 220} fontFamily={slab} fontWeight={700} fontSize={46} fill={w.accent}>
               {title}
             </text>
-            <text x={168} y={1146 + i * 220} fontFamily={grotesk} fontWeight={500} fontSize={38} fill={w.base === "#191A17" ? "#FBFAF7" : "#FBFAF7"}>
+            <text x={168} y={1146 + i * 220} fontFamily={grotesk} fontWeight={500} fontSize={38} fill={w.base === "#2B193D" ? "#FFFDF8" : "#FFFDF8"}>
               {note}
             </text>
           </g>

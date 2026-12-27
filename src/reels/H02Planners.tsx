@@ -53,16 +53,16 @@ const Planners: React.FC<{ fill: number; cover: string; page: string; accent: st
 const NinePlanners: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="Nine planners" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Nine planners" style={{ backgroundColor: "#FFF0B5" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Planners fill={smooth((frame - 16) / 120)} cover="#191A17" page="#FBFAF7" accent="#B0632C" />
+        <Planners fill={smooth((frame - 16) / 120)} cover="#2B193D" page="#FFFDF8" accent="#9660D8" />
       </svg>
       <Interactive.Div
         name="Hook"
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#191A17",
+          letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 28], ["0px 28px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -76,16 +76,16 @@ const NinePlanners: React.FC = () => {
 const BuiltForOthers: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="Built for others" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Built for others" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Planners fill={1} cover="#E9D6B4" page="#24251F" accent="#B0632C" />
+        <Planners fill={1} cover="#FFF0B5" page="#3C2854" accent="#9660D8" />
       </svg>
       <Interactive.Div
         name="Beat"
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 96, lineHeight: 1.0,
-          letterSpacing: -3, color: "#FBFAF7",
+          letterSpacing: -3, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -102,7 +102,7 @@ const NotYourFailure: React.FC = () => {
     <AbsoluteFill
       name="Not your failure"
       style={{
-        backgroundColor: "#B0632C", display: "flex", flexDirection: "column",
+        backgroundColor: "#D4BCFF", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 90, paddingRight: 90, gap: 46,
       }}
     >
@@ -110,7 +110,7 @@ const NotYourFailure: React.FC = () => {
         name="Beat"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 800, fontSize: 112,
-          lineHeight: 0.97, letterSpacing: -4, color: "#191A17",
+          lineHeight: 0.97, letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           scale: interpolate(frame, [0, 34], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1), output: "perceptual-scale" }),
         }}
@@ -121,7 +121,7 @@ const NotYourFailure: React.FC = () => {
         name="Sub"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 500, fontSize: 58,
-          lineHeight: 1.26, color: "#FBFAF7",
+          lineHeight: 1.26, color: "#4F3076",
           opacity: interpolate(frame, [30, 54], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [30, 62], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -133,7 +133,7 @@ const NotYourFailure: React.FC = () => {
 };
 
 export const H02Planners: React.FC = () => (
-  <AbsoluteFill name="H02 Nine planners" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="H02 Nine planners" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={119} name="Nine planners"><NinePlanners /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />

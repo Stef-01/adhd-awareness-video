@@ -17,7 +17,7 @@ export const AlwaysBehind: React.FC = () => {
   const tread = (frame * 5.2) % 92;
 
   return (
-    <AbsoluteFill name="Always behind" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="Always behind" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -30,7 +30,7 @@ export const AlwaysBehind: React.FC = () => {
 
         <g transform={`translate(540 1449) scale(2.3)`}>
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={54 + gait * 30}
             armR={-54 - gait * 30}
             legL={-28 * gait}
@@ -40,7 +40,7 @@ export const AlwaysBehind: React.FC = () => {
           />
         </g>
 
-        <rect x={150} y={1610} width={780} height={62} rx={31} fill="#191A17" />
+        <rect x={150} y={1610} width={780} height={62} rx={31} fill="#2B193D" />
         <g clipPath="url(#behind-belt)">
           {Array.from({ length: 11 }, (_, i) => (
             <rect
@@ -49,15 +49,15 @@ export const AlwaysBehind: React.FC = () => {
               y={1610}
               width={30}
               height={62}
-              fill="#B0632C"
+              fill="#7137B4"
               opacity={0.32}
             />
           ))}
         </g>
-        <rect x={168} y={1672} width={44} height={112} rx={14} fill="#191A17" />
-        <rect x={868} y={1672} width={44} height={112} rx={14} fill="#191A17" />
-        <rect x={868} y={1370} width={30} height={250} rx={12} fill="#191A17" />
-        <rect x={806} y={1352} width={154} height={28} rx={14} fill="#191A17" />
+        <rect x={168} y={1672} width={44} height={112} rx={14} fill="#2B193D" />
+        <rect x={868} y={1672} width={44} height={112} rx={14} fill="#2B193D" />
+        <rect x={868} y={1370} width={30} height={250} rx={12} fill="#2B193D" />
+        <rect x={806} y={1352} width={154} height={28} rx={14} fill="#2B193D" />
       </svg>
 
       <Interactive.Div
@@ -72,7 +72,7 @@ export const AlwaysBehind: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -99,7 +99,7 @@ export const AlwaysBehind: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [30, 54], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -128,7 +128,7 @@ export const AlwaysBehind: React.FC = () => {
           fontSize: 76,
           lineHeight: 1.06,
           letterSpacing: -2,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [112, 136], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

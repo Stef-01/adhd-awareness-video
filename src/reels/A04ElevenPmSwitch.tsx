@@ -42,12 +42,12 @@ const FlatDay: React.FC = () => {
   }
 
   return (
-    <AbsoluteFill name="Flat day" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Flat day" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <line x1={X0} y1={BASE} x2={X1} y2={BASE} stroke="#35342E" strokeWidth={5} />
+        <line x1={X0} y1={BASE} x2={X1} y2={BASE} stroke="#47325C" strokeWidth={5} />
 
         {["8am", "12pm", "4pm", "8pm", "11pm"].map((t, i) => {
           const x = X0 + (i / 4) * (X1 - X0);
@@ -60,7 +60,7 @@ const FlatDay: React.FC = () => {
               fontFamily={grotesk}
               fontWeight={600}
               fontSize={32}
-              fill={i === 4 ? "#E0A458" : "#898781"}
+              fill={i === 4 ? "#D4BCFF" : "#8F829A"}
               opacity={smooth((frame - 24 - i * 14) / 22)}
             >
               {t}
@@ -71,7 +71,7 @@ const FlatDay: React.FC = () => {
         <polyline
           points={pts.join(" ")}
           fill="none"
-          stroke="#E9D6B4"
+          stroke="#FFF0B5"
           strokeWidth={10}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -84,7 +84,7 @@ const FlatDay: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={64}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={spike}
         >
           11:04 pm
@@ -103,7 +103,7 @@ const FlatDay: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -132,7 +132,7 @@ const TheSwitch: React.FC = () => {
     <AbsoluteFill
       name="The switch"
       style={{
-        backgroundColor: "#E9D6B4",
+        backgroundColor: "#FFF0B5",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -153,7 +153,7 @@ const TheSwitch: React.FC = () => {
             fontSize: 84,
             lineHeight: 1.02,
             letterSpacing: -3,
-            color: i === 2 ? "#B0632C" : "#191A17",
+            color: i === 2 ? "#9660D8" : "#2B193D",
             opacity: IN(frame, i * 42, 22),
             translate: interpolate(
               frame,
@@ -181,7 +181,7 @@ const Anyway: React.FC = () => {
     <AbsoluteFill
       name="Anyway"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         justifyContent: "center",
         alignItems: "flex-start",
@@ -200,7 +200,7 @@ const Anyway: React.FC = () => {
           fontSize: 116,
           lineHeight: 0.96,
           letterSpacing: -5,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.9, 1], {
             extrapolateLeft: "clamp",
@@ -221,7 +221,7 @@ const Anyway: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.26,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 34, 24),
           translate: interpolate(frame, [34, 66], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -239,7 +239,7 @@ const Anyway: React.FC = () => {
 export const A04ElevenPmSwitch: React.FC = () => (
   <AbsoluteFill
     name="A04 The 11pm switch"
-    style={{ backgroundColor: "#191A17" }}
+    style={{ backgroundColor: "#2B193D" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={172} name="Flat day">

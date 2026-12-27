@@ -62,7 +62,7 @@ export const WheelReel: React.FC<{ spec: WheelSpec }> = ({ spec }) => {
               <g key={label}>
                 <path
                   d={arc(i)}
-                  fill={hit ? w.accent : dark ? "#191A17" : "#FBFAF7"}
+                  fill={hit ? w.accent : dark ? "#2B193D" : "#FFFDF8"}
                   stroke={w.accent}
                   strokeWidth={5}
                 />
@@ -73,7 +73,7 @@ export const WheelReel: React.FC<{ spec: WheelSpec }> = ({ spec }) => {
                   fontFamily={grotesk}
                   fontWeight={700}
                   fontSize={wedges.length > 8 ? 26 : 30}
-                  fill={hit || !dark ? "#191A17" : "#FBFAF7"}
+                  fill={hit || !dark ? "#2B193D" : "#FFFDF8"}
                   transform={
                     // The winner is the one word that has to be legible, so it
                     // counter-rotates and stays level under the pointer.

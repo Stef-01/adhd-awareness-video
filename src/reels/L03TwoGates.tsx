@@ -155,10 +155,10 @@ const TwoGates: React.FC = () => (
 );
 
 const StillCatchingUp: React.FC = () => (
-  <AbsoluteFill name="Still catching up" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Still catching up" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>We are still catching up with that.</Beat>
-      <Sub at={48} color={T.paper} size={56}>
+      <Sub at={48} color={T.deep} size={56}>
         Everyone else is being diagnosed now, at forty.
       </Sub>
     </Payoff>

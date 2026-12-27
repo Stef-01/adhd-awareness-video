@@ -24,7 +24,7 @@ const Layers: React.FC<{ peel: number; scene: number }> = ({ peel, scene }) => {
       {SHED.map((t, i) => (
         <g key={t} transform={`translate(${(0 - 520) * peel} ${-40 * peel})`} opacity={1 - peel}>
           <rect x={110} y={930 + i * 92} width={420} height={72} rx={36} fill={w.panel} />
-          <text x={146} y={978 + i * 92} fontFamily={grotesk} fontWeight={700} fontSize={34} fill="#FBFAF7">
+          <text x={146} y={978 + i * 92} fontFamily={grotesk} fontWeight={700} fontSize={34} fill="#FFFDF8">
             {t}
           </text>
         </g>
@@ -32,7 +32,7 @@ const Layers: React.FC<{ peel: number; scene: number }> = ({ peel, scene }) => {
       {KEEP.map((t, i) => (
         <g key={t} opacity={smooth((peel - 0.35) / 0.5)}>
           <rect x={560} y={930 + i * 92} width={420} height={72} rx={36} fill={w.accent} />
-          <text x={596} y={978 + i * 92} fontFamily={grotesk} fontWeight={700} fontSize={34} fill={w.base === "#E9D6B4" ? "#191A17" : "#191A17"}>
+          <text x={596} y={978 + i * 92} fontFamily={grotesk} fontWeight={700} fontSize={34} fill={w.base === "#FFF0B5" ? "#2B193D" : "#2B193D"}>
             {t}
           </text>
         </g>

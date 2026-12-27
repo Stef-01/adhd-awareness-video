@@ -17,7 +17,7 @@ export const WhyExists: React.FC = () => {
     <AbsoluteFill
       name="Why ADHDme exists"
       style={{
-        backgroundColor: "#E9D6B4",
+        backgroundColor: "#FFF0B5",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -35,7 +35,7 @@ export const WhyExists: React.FC = () => {
           fontSize: 124,
           lineHeight: 0.96,
           letterSpacing: -5,
-          color: "#191A17",
+          color: "#2B193D",
           maxWidth: 900,
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
@@ -69,7 +69,7 @@ export const WhyExists: React.FC = () => {
           }),
         }}
       >
-        <Logo size={330} inkColor="#191A17" squareColor="#B0632C" jitter={jitter} />
+        <Logo size={330} inkColor="#2B193D" squareColor="#9660D8" jitter={jitter} />
       </Interactive.Div>
 
       <Interactive.Div
@@ -80,7 +80,7 @@ export const WhyExists: React.FC = () => {
           fontWeight: 500,
           fontSize: 56,
           lineHeight: 1.28,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [64, 88], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -104,7 +104,7 @@ export const WhyExists: React.FC = () => {
           fontWeight: 700,
           fontSize: 56,
           lineHeight: 1.24,
-          color: "#7A4520",
+          color: "#5F3E88",
           opacity: interpolate(frame, [100, 124], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

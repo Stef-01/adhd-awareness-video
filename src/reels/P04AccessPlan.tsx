@@ -127,10 +127,10 @@ const TheCorridor: React.FC = () => {
 };
 
 const NeedsDocumentation: React.FC = () => (
-  <AbsoluteFill name="Needs documentation" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Needs documentation" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>Extra time. Alternative formats. Extensions without begging.</Beat>
-      <Sub at={52} color={T.paper} size={56}>
+      <Sub at={52} color={T.deep} size={56}>
         It needs documentation — which needs an assessment.
       </Sub>
     </Payoff>

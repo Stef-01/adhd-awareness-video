@@ -19,7 +19,7 @@ export const LogoOpen: React.FC = () => {
     <AbsoluteFill
       name="Logo open"
       style={{
-        backgroundColor: "#E9D6B4",
+        backgroundColor: "#FFF0B5",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -32,7 +32,7 @@ export const LogoOpen: React.FC = () => {
       >
         <g transform={`translate(300 ${1520 + shift * 6}) scale(2.3)`}>
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={12 + shift * 8}
             armR={-12 - shift * 8}
             legL={5}
@@ -42,7 +42,7 @@ export const LogoOpen: React.FC = () => {
         </g>
         <g transform={`translate(790 ${1524 - shift * 6}) scale(2.3)`}>
           <Adult
-            color="#B0632C"
+            color="#9660D8"
             armL={-10 - shift * 8}
             armR={10 + shift * 8}
             legL={-4}
@@ -72,8 +72,8 @@ export const LogoOpen: React.FC = () => {
       >
         <Logo
           size={430}
-          inkColor="#191A17"
-          squareColor="#B0632C"
+          inkColor="#2B193D"
+          squareColor="#9660D8"
           jitter={jitter}
           letterReveal={interpolate(frame, [8, 32], [0, 1], {
             extrapolateLeft: "clamp",

@@ -25,11 +25,11 @@ const Doc: React.FC<{ scroll: number; ticked: number; scene: number }> = ({
   const w = wayFor(C, scene);
   return (
     <g>
-      <rect x={110} y={1040} width={860} height={600} rx={20} fill="#FBFAF7" />
-      <text x={158} y={1118} fontFamily={slab} fontWeight={700} fontSize={36} fill="#191A17">
+      <rect x={110} y={1040} width={860} height={600} rx={20} fill="#FFFDF8" />
+      <text x={158} y={1118} fontFamily={slab} fontWeight={700} fontSize={36} fill="#2B193D">
         TERMS OF STAYING UNDIAGNOSED
       </text>
-      <rect x={158} y={1140} width={764} height={4} fill="#DAD3C2" />
+      <rect x={158} y={1140} width={764} height={4} fill="#EBE4D4" />
       <defs>
         <clipPath id="r32-clip">
           <rect x={130} y={1160} width={820} height={456} />
@@ -50,7 +50,7 @@ const Doc: React.FC<{ scroll: number; ticked: number; scene: number }> = ({
                 fontWeight: 500,
                 fontSize: 33,
                 lineHeight: 1.3,
-                color: i === 4 ? "#B0632C" : "#52514E",
+                color: i === 4 ? "#9660D8" : "#4C3F58",
               }}
             >
               {c}

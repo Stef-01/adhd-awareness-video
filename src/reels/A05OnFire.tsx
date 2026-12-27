@@ -53,12 +53,12 @@ const ThreeWeeks: React.FC = () => {
   const days = Math.min(21, Math.floor(smooth((frame - 20) / 96) * 21));
 
   return (
-    <AbsoluteFill name="Three weeks" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Three weeks" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <Ring pct={0.012} track="#DFDDD6" arc="#B0632C" cy={1310} />
+        <Ring pct={0.012} track="#EBE4D4" arc="#9660D8" cy={1310} />
         <text
           x={540}
           y={1290}
@@ -66,7 +66,7 @@ const ThreeWeeks: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={130}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 26) / 24)}
         >
           0%
@@ -78,7 +78,7 @@ const ThreeWeeks: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={38}
-          fill="#8A5A16"
+          fill="#7137B4"
           opacity={smooth((frame - 40) / 24)}
         >
           {`day ${days} of 21`}
@@ -93,7 +93,7 @@ const ThreeWeeks: React.FC = () => {
             height={44}
             rx={9}
             fill="none"
-            stroke="#8A5A16"
+            stroke="#7137B4"
             strokeWidth={4}
             opacity={i < days ? 0.9 : 0.25}
           />
@@ -112,7 +112,7 @@ const ThreeWeeks: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -135,7 +135,7 @@ const ThreeWeeks: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 96, 26),
         }}
       >
@@ -151,12 +151,12 @@ const NightBefore: React.FC = () => {
   const burn = smooth((frame - 34) / 74);
 
   return (
-    <AbsoluteFill name="Night before" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Night before" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <Ring pct={burn} track="#35342E" arc="#E0A458" cy={1330} />
+        <Ring pct={burn} track="#47325C" arc="#D4BCFF" cy={1330} />
         <text
           x={540}
           y={1310}
@@ -164,7 +164,7 @@ const NightBefore: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={130}
-          fill="#FBFAF7"
+          fill="#FFFDF8"
         >
           {`${Math.round(burn * 100)}%`}
         </text>
@@ -175,7 +175,7 @@ const NightBefore: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={38}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={smooth((frame - 40) / 24)}
         >
           one night
@@ -194,7 +194,7 @@ const NightBefore: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -217,7 +217,7 @@ const NightBefore: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 112, 26),
         }}
       >
@@ -234,7 +234,7 @@ const NotAStrength: React.FC = () => {
     <AbsoluteFill
       name="Not a strength"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -253,7 +253,7 @@ const NotAStrength: React.FC = () => {
           fontSize: 104,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -274,7 +274,7 @@ const NotAStrength: React.FC = () => {
           fontWeight: 700,
           fontSize: 64,
           lineHeight: 1.14,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 30, 24),
           translate: interpolate(frame, [30, 62], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -292,7 +292,7 @@ const NotAStrength: React.FC = () => {
 export const A05OnFire: React.FC = () => (
   <AbsoluteFill
     name="A05 Only when it's on fire"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={162} name="Three weeks">

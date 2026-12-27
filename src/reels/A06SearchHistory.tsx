@@ -30,7 +30,7 @@ const SearchBar: React.FC<{ typed: string; rows: number; scene: number }> = ({
       <rect x={110} y={1104} width={860} height={116} rx={58} fill={w.panel} />
       <circle cx={196} cy={1162} r={22} fill="none" stroke={w.accent} strokeWidth={8} />
       <line x1={212} y1={1178} x2={232} y2={1198} stroke={w.accent} strokeWidth={8} strokeLinecap="round" />
-      <text x={256} y={1178} fontFamily={grotesk} fontWeight={500} fontSize={44} fill="#FBFAF7">
+      <text x={256} y={1178} fontFamily={grotesk} fontWeight={500} fontSize={44} fill="#FFFDF8">
         {typed}
       </text>
       {QUERIES.map((q, i) => {
@@ -38,8 +38,8 @@ const SearchBar: React.FC<{ typed: string; rows: number; scene: number }> = ({
         return (
           <g key={q} opacity={on}>
             <rect x={110} y={1246 + i * 108} width={860} height={96} rx={16} fill={w.panel} opacity={0.55} />
-            <circle cx={176} cy={1294 + i * 108} r={14} fill="none" stroke="#898781" strokeWidth={6} />
-            <text x={222} y={1310 + i * 108} fontFamily={grotesk} fontWeight={500} fontSize={42} fill={i === 4 ? w.accent : "#C3C2B7"}>
+            <circle cx={176} cy={1294 + i * 108} r={14} fill="none" stroke="#8F829A" strokeWidth={6} />
+            <text x={222} y={1310 + i * 108} fontFamily={grotesk} fontWeight={500} fontSize={42} fill={i === 4 ? w.accent : "#CFC4B1"}>
               {q}
             </text>
           </g>

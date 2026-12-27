@@ -20,22 +20,22 @@ const Report: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) =>
   const w = wayFor(C, scene);
   return (
     <g>
-      <rect x={120} y={950} width={840} height={720} rx={16} fill="#FBFAF7" />
-      <text x={168} y={1032} fontFamily={slab} fontWeight={700} fontSize={44} fill="#191A17">
+      <rect x={120} y={950} width={840} height={720} rx={16} fill="#FFFDF8" />
+      <text x={168} y={1032} fontFamily={slab} fontWeight={700} fontSize={44} fill="#2B193D">
         REPORT
       </text>
-      <rect x={168} y={1058} width={744} height={5} fill="#C3C2B7" />
+      <rect x={168} y={1058} width={744} height={5} fill="#CFC4B1" />
       {REMARKS.map(([subject, note], i) => {
         const on = smooth((shown * 200 - i * 36) / 32);
         return (
           <g key={subject} opacity={on}>
-            <text x={168} y={1146 + i * 148} fontFamily={grotesk} fontWeight={800} fontSize={40} fill="#191A17">
+            <text x={168} y={1146 + i * 148} fontFamily={grotesk} fontWeight={800} fontSize={40} fill="#2B193D">
               {subject}
             </text>
-            <text x={168} y={1200 + i * 148} fontFamily={grotesk} fontWeight={500} fontSize={36} fill="#696B65">
+            <text x={168} y={1200 + i * 148} fontFamily={grotesk} fontWeight={500} fontSize={36} fill="#5E5269">
               {note}
             </text>
-            <rect x={168} y={1226 + i * 148} width={744} height={3} fill="#E9D6B4" />
+            <rect x={168} y={1226 + i * 148} width={744} height={3} fill="#FFF0B5" />
           </g>
         );
       })}
@@ -47,7 +47,7 @@ const Report: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) =>
         fontFamily={grotesk}
         fontWeight={800}
         fontSize={34}
-        fill="#FBFAF7"
+        fill="#FFFDF8"
         opacity={smooth((shown * 200 - 160) / 30)}
       >
         1996

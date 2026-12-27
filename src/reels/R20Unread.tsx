@@ -34,13 +34,13 @@ const Inbox: React.FC<{ n: number; split: number; scene: number }> = ({
         fontFamily={slab}
         fontWeight={700}
         fontSize={n > 9999 ? 52 : 62}
-        fill="#191A17"
+        fill="#2B193D"
       >
         {n.toLocaleString("en-AU")}
       </text>
       {/* what the number is actually made of */}
       <g opacity={split}>
-        <rect x={150} y={1440} width={780} height={70} rx={35} fill="#35342E" />
+        <rect x={150} y={1440} width={780} height={70} rx={35} fill="#47325C" />
         <rect x={150} y={1440} width={780 * 0.9956} height={70} rx={35} fill={w.accent} />
         <text x={150} y={1570} fontFamily={grotesk} fontWeight={700} fontSize={40} fill={w.ink}>
           read

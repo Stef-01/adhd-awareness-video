@@ -14,26 +14,26 @@ export const TwoBars: React.FC = () => {
   const growB = smooth((frame - 62) / 40);
 
   return (
-    <AbsoluteFill name="Two bars" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Two bars" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={92} y={1706} width={896} height={10} fill="#191A17" />
+        <rect x={92} y={1706} width={896} height={10} fill="#2B193D" />
 
         <rect
           x={150}
           y={1706 - 690 * growA}
           width={296}
           height={690 * growA}
-          fill="#B0632C"
+          fill="#9660D8"
         />
         <rect
           x={634}
           y={1706 - 132 * growB}
           width={296}
           height={132 * growB}
-          fill="#191A17"
+          fill="#2B193D"
         />
 
         <g opacity={smooth((frame - 108) / 22)}>
@@ -42,7 +42,7 @@ export const TwoBars: React.FC = () => {
             y1={1372}
             x2={988}
             y2={1372}
-            stroke="#191A17"
+            stroke="#2B193D"
             strokeWidth={6}
             strokeDasharray="18 16"
           />
@@ -53,7 +53,7 @@ export const TwoBars: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={36}
-            fill="#6D3F1F"
+            fill="#4F3076"
           >
             everyone else
           </text>
@@ -66,7 +66,7 @@ export const TwoBars: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={46}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 40) / 20)}
         >
           What you can do
@@ -78,7 +78,7 @@ export const TwoBars: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={46}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 76) / 20)}
         >
           Getting it done
@@ -97,7 +97,7 @@ export const TwoBars: React.FC = () => {
           fontSize: 108,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -124,7 +124,7 @@ export const TwoBars: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.3,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [124, 148], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

@@ -27,12 +27,12 @@ const Fridge: React.FC<{ open: number; scene: number }> = ({ open, scene }) => {
         const on = smooth((open * 200 - i * 32) / 30);
         return (
           <g key={item} opacity={on}>
-            <rect x={200} y={1010 + i * 148} width={680} height={5} fill="#46453F" />
-            <rect x={228} y={1030 + i * 148} width={92} height={82} rx={10} fill="#E9D6B4" />
-            <text x={348} y={1072 + i * 148} fontFamily={grotesk} fontWeight={700} fontSize={38} fill="#FBFAF7">
+            <rect x={200} y={1010 + i * 148} width={680} height={5} fill="#553F6B" />
+            <rect x={228} y={1030 + i * 148} width={92} height={82} rx={10} fill="#FFF0B5" />
+            <text x={348} y={1072 + i * 148} fontFamily={grotesk} fontWeight={700} fontSize={38} fill="#FFFDF8">
               {item}
             </text>
-            <text x={348} y={1112 + i * 148} fontFamily={grotesk} fontWeight={600} fontSize={30} fill="#B0632C">
+            <text x={348} y={1112 + i * 148} fontFamily={grotesk} fontWeight={600} fontSize={30} fill="#9660D8">
               {`best before ${date}`}
             </text>
           </g>

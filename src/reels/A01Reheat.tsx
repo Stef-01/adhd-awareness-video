@@ -19,24 +19,24 @@ const Microwave: React.FC<{ count: number; body: string; glow: number }> = ({
 }) => (
   <g>
     <rect x={200} y={1180} width={680} height={430} rx={22} fill={body} />
-    <rect x={232} y={1214} width={392} height={362} rx={12} fill="#100C09" />
+    <rect x={232} y={1214} width={392} height={362} rx={12} fill="#1C0F2B" />
     <rect
       x={232}
       y={1214}
       width={392}
       height={362}
       rx={12}
-      fill="#E9D6B4"
+      fill="#FFF0B5"
       opacity={0.12 + glow * 0.3}
     />
     {/* The mug, going round again */}
     <g transform="translate(400 1440)">
-      <rect x={-64} y={-92} width={128} height={140} rx={14} fill="#FBFAF7" />
-      <rect x={-64} y={-92} width={128} height={26} rx={10} fill="#B0632C" />
-      <path d="M 64 -60 A 34 34 0 0 1 64 8" stroke="#FBFAF7" strokeWidth={16} fill="none" />
-      <ellipse cx={0} cy={56} rx={78} ry={16} fill="#232620" />
+      <rect x={-64} y={-92} width={128} height={140} rx={14} fill="#FFFDF8" />
+      <rect x={-64} y={-92} width={128} height={26} rx={10} fill="#9660D8" />
+      <path d="M 64 -60 A 34 34 0 0 1 64 8" stroke="#FFFDF8" strokeWidth={16} fill="none" />
+      <ellipse cx={0} cy={56} rx={78} ry={16} fill="#33204A" />
     </g>
-    <rect x={664} y={1246} width={186} height={92} rx={10} fill="#100C09" />
+    <rect x={664} y={1246} width={186} height={92} rx={10} fill="#1C0F2B" />
     <text
       x={757}
       y={1312}
@@ -44,7 +44,7 @@ const Microwave: React.FC<{ count: number; body: string; glow: number }> = ({
       fontFamily={slab}
       fontWeight={700}
       fontSize={58}
-      fill="#B0632C"
+      fill="#9660D8"
     >
       {`x${count}`}
     </text>
@@ -56,7 +56,7 @@ const Microwave: React.FC<{ count: number; body: string; glow: number }> = ({
         width={46}
         height={46}
         rx={8}
-        fill="#35342E"
+        fill="#47325C"
       />
     ))}
   </g>
@@ -73,9 +73,9 @@ const TheReheats: React.FC = () => {
   );
 
   return (
-    <AbsoluteFill name="The reheats" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The reheats" style={{ backgroundColor: "#FFF0B5" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Microwave count={count} body="#191A17" glow={Math.min(1, glow)} />
+        <Microwave count={count} body="#2B193D" glow={Math.min(1, glow)} />
         <text
           x={540}
           y={1760}
@@ -83,7 +83,7 @@ const TheReheats: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={104}
-          fill="#191A17"
+          fill="#2B193D"
         >
           {TIMES[idx]}
         </text>
@@ -93,7 +93,7 @@ const TheReheats: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 104, lineHeight: 0.98,
-          letterSpacing: -4, color: "#191A17",
+          letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 28], ["0px 28px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -107,16 +107,16 @@ const TheReheats: React.FC = () => {
 const StillNine: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="Still nine" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Still nine" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Microwave count={4} body="#E9D6B4" glow={0} />
+        <Microwave count={4} body="#FFF0B5" glow={0} />
       </svg>
       <Interactive.Div
         name="Beat"
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 104, lineHeight: 0.98,
-          letterSpacing: -4, color: "#FBFAF7",
+          letterSpacing: -4, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -127,7 +127,7 @@ const StillNine: React.FC = () => {
         name="Sub"
         style={{
           position: "absolute", left: 90, top: 600, maxWidth: 780,
-          fontFamily: grotesk, fontWeight: 500, fontSize: 56, lineHeight: 1.26, color: "#E9D6B4",
+          fontFamily: grotesk, fontWeight: 500, fontSize: 56, lineHeight: 1.26, color: "#FFF0B5",
           opacity: interpolate(frame, [44, 68], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
       >
@@ -143,7 +143,7 @@ const TimeBlind: React.FC = () => {
     <AbsoluteFill
       name="Time blind"
       style={{
-        backgroundColor: "#B0632C", display: "flex", flexDirection: "column",
+        backgroundColor: "#D4BCFF", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 90, paddingRight: 90, gap: 46,
       }}
     >
@@ -151,7 +151,7 @@ const TimeBlind: React.FC = () => {
         name="Beat"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 800, fontSize: 118,
-          lineHeight: 0.96, letterSpacing: -5, color: "#191A17",
+          lineHeight: 0.96, letterSpacing: -5, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           scale: interpolate(frame, [0, 34], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1), output: "perceptual-scale" }),
         }}
@@ -162,7 +162,7 @@ const TimeBlind: React.FC = () => {
         name="Sub"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 500, fontSize: 58,
-          lineHeight: 1.26, color: "#FBFAF7",
+          lineHeight: 1.26, color: "#4F3076",
           opacity: interpolate(frame, [32, 56], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [32, 64], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -174,7 +174,7 @@ const TimeBlind: React.FC = () => {
 };
 
 export const A01Reheat: React.FC = () => (
-  <AbsoluteFill name="A01 The fourth reheat" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="A01 The fourth reheat" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={126} name="The reheats"><TheReheats /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />

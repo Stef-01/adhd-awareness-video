@@ -35,18 +35,18 @@ const NoteList: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) 
         const last = i === 4;
         return (
           <g key={title} opacity={on}>
-            <rect x={172} y={1014 + i * 124} width={736} height={3} fill="#35342E" />
+            <rect x={172} y={1014 + i * 124} width={736} height={3} fill="#47325C" />
             <text
               x={172}
               y={1076 + i * 124}
               fontFamily={grotesk}
               fontWeight={700}
               fontSize={40}
-              fill={last ? w.accent : "#FBFAF7"}
+              fill={last ? w.accent : "#FFFDF8"}
             >
               {title}
             </text>
-            <text x={172} y={1114 + i * 124} fontFamily={grotesk} fontWeight={500} fontSize={28} fill="#898781">
+            <text x={172} y={1114 + i * 124} fontFamily={grotesk} fontWeight={500} fontSize={28} fill="#8F829A">
               {date}
             </text>
           </g>

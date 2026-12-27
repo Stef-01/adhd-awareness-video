@@ -12,14 +12,14 @@ const TheDismissal: React.FC = () => {
     <AbsoluteFill
       name="The dismissal"
       style={{
-        backgroundColor: "#E9D6B4", display: "flex", flexDirection: "column",
+        backgroundColor: "#FFF0B5", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 84, paddingRight: 84,
       }}
     >
       <Interactive.Div
         name="Quote"
         style={{
-          maxWidth: 800, backgroundColor: "#191A17", color: "#E9D6B4",
+          maxWidth: 800, backgroundColor: "#2B193D", color: "#FFF0B5",
           fontFamily: grotesk, fontWeight: 700, fontSize: 76, lineHeight: 1.14,
           paddingTop: 40, paddingBottom: 40, paddingLeft: 44, paddingRight: 44,
           borderRadius: 52, borderBottomLeftRadius: 6,
@@ -39,15 +39,15 @@ const FullStop: React.FC = () => {
   // The full stop after "hormonal" stretches out into an arrow.
   const grow = smooth((frame - 56) / 56);
   return (
-    <AbsoluteFill name="Full stop or arrow" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Full stop or arrow" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <text x={120} y={1220} fontFamily={grotesk} fontWeight={800} fontSize={130} letterSpacing={-5} fill="#FBFAF7">
+        <text x={120} y={1220} fontFamily={grotesk} fontWeight={800} fontSize={130} letterSpacing={-5} fill="#FFFDF8">
           hormonal
         </text>
-        <rect x={710} y={1178} width={44 + 300 * grow} height={44} rx={22} fill="#B0632C" />
+        <rect x={710} y={1178} width={44 + 300 * grow} height={44} rx={22} fill="#9660D8" />
         <path
           d={`M ${754 + 300 * grow} 1200 L ${700 + 300 * grow} 1148 L ${700 + 300 * grow} 1252 Z`}
-          fill="#B0632C"
+          fill="#9660D8"
           opacity={grow}
         />
       </svg>
@@ -56,7 +56,7 @@ const FullStop: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 96, lineHeight: 1.0,
-          letterSpacing: -3, color: "#FBFAF7",
+          letterSpacing: -3, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -67,7 +67,7 @@ const FullStop: React.FC = () => {
         name="Sub"
         style={{
           position: "absolute", left: 90, top: 620, maxWidth: 780,
-          fontFamily: grotesk, fontWeight: 500, fontSize: 54, lineHeight: 1.26, color: "#E9D6B4",
+          fontFamily: grotesk, fontWeight: 500, fontSize: 54, lineHeight: 1.26, color: "#FFF0B5",
           opacity: interpolate(frame, [68, 92], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
       >
@@ -83,7 +83,7 @@ const WhereItStarts: React.FC = () => {
     <AbsoluteFill
       name="Where it starts"
       style={{
-        backgroundColor: "#B0632C", display: "flex", flexDirection: "column",
+        backgroundColor: "#D4BCFF", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 90, paddingRight: 90, gap: 44,
       }}
     >
@@ -91,7 +91,7 @@ const WhereItStarts: React.FC = () => {
         name="Beat"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 800, fontSize: 104,
-          lineHeight: 0.98, letterSpacing: -4, color: "#191A17",
+          lineHeight: 0.98, letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           scale: interpolate(frame, [0, 34], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1), output: "perceptual-scale" }),
         }}
@@ -102,7 +102,7 @@ const WhereItStarts: React.FC = () => {
         name="Sub"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 500, fontSize: 54,
-          lineHeight: 1.26, color: "#FBFAF7",
+          lineHeight: 1.26, color: "#4F3076",
           opacity: interpolate(frame, [30, 54], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [30, 62], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -114,7 +114,7 @@ const WhereItStarts: React.FC = () => {
 };
 
 export const D09Hormonal: React.FC = () => (
-  <AbsoluteFill name="D09 You're probably just hormonal" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="D09 You're probably just hormonal" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={126} name="The dismissal"><TheDismissal /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />

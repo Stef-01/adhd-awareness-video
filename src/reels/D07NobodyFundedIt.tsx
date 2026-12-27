@@ -22,17 +22,17 @@ const TheShelf: React.FC = () => {
   const frame = useReelFrame();
   const BOT = 1620;
   const bars = [
-    { label: "ADHD in boys", h: 470, color: "#E9D6B4", at: 26 },
-    { label: "ADHD and hormones", h: 34, color: "#E0A458", at: 62 },
+    { label: "ADHD in boys", h: 470, color: "#FFF0B5", at: 26 },
+    { label: "ADHD and hormones", h: 34, color: "#D4BCFF", at: 62 },
   ];
 
   return (
-    <AbsoluteFill name="The shelf" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The shelf" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <line x1={96} y1={BOT} x2={984} y2={BOT} stroke="#898781" strokeWidth={5} />
+        <line x1={96} y1={BOT} x2={984} y2={BOT} stroke="#8F829A" strokeWidth={5} />
 
         {bars.map((b, i) => {
           const g = smooth((frame - b.at) / 40);
@@ -54,7 +54,7 @@ const TheShelf: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={34}
-                fill="#898781"
+                fill="#8F829A"
                 opacity={g}
               >
                 {b.label}
@@ -70,7 +70,7 @@ const TheShelf: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={smooth((frame - 104) / 26)}
         >
           almost nothing
@@ -89,7 +89,7 @@ const TheShelf: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -116,7 +116,7 @@ const TheExclusion: React.FC = () => {
   const womenPerDecade = [0, 0, 0, 1, 3, 5, 6];
 
   return (
-    <AbsoluteFill name="The exclusion" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The exclusion" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -131,7 +131,7 @@ const TheExclusion: React.FC = () => {
                   cx={x}
                   cy={1190 + r * 54}
                   r={17}
-                  fill="#191A17"
+                  fill="#2B193D"
                   opacity={smooth((frame - 16 - c * 9 - r * 3) / 22)}
                 />
               ))}
@@ -143,8 +143,8 @@ const TheExclusion: React.FC = () => {
                     cx={x + 46}
                     cy={1190 + r * 54}
                     r={17}
-                    fill={filled ? "#B0632C" : "none"}
-                    stroke="#B0632C"
+                    fill={filled ? "#9660D8" : "none"}
+                    stroke="#9660D8"
                     strokeWidth={4}
                     opacity={
                       (filled ? 1 : 0.34) *
@@ -160,7 +160,7 @@ const TheExclusion: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={32}
-                fill="#6D3F1F"
+                fill="#4F3076"
                 opacity={smooth((frame - 26 - c * 9) / 22)}
               >
                 {d}
@@ -175,7 +175,7 @@ const TheExclusion: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={34}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 30) / 24)}
         >
           men
@@ -186,7 +186,7 @@ const TheExclusion: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={34}
-          fill="#B0632C"
+          fill="#9660D8"
           opacity={smooth((frame - 70) / 24)}
         >
           women
@@ -205,7 +205,7 @@ const TheExclusion: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -228,7 +228,7 @@ const TheExclusion: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 118, 26),
         }}
       >
@@ -249,7 +249,7 @@ const TheSwap: React.FC = () => {
   const out = smooth((frame - 84) / 26);
 
   return (
-    <AbsoluteFill name="The swap" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="The swap" style={{ backgroundColor: "#D4BCFF" }}>
       <div
         style={{
           position: "absolute",
@@ -268,7 +268,7 @@ const TheSwap: React.FC = () => {
             fontSize: 96,
             lineHeight: 1.0,
             letterSpacing: -4,
-            color: "#191A17",
+            color: "#2B193D",
             opacity: IN(frame, 0, 18) * (1 - out),
           }}
         >
@@ -281,7 +281,7 @@ const TheSwap: React.FC = () => {
               height: 12,
               borderRadius: 6,
               width: `${strike * 100}%`,
-              backgroundColor: "#191A17",
+              backgroundColor: "#2B193D",
             }}
           />
         </Interactive.Div>
@@ -296,7 +296,7 @@ const TheSwap: React.FC = () => {
             fontSize: 100,
             lineHeight: 0.99,
             letterSpacing: -4,
-            color: "#FBFAF7",
+            color: "#4F3076",
             opacity: out,
             translate: interpolate(frame, [84, 116], ["0px 26px", "0px 0px"], {
               extrapolateLeft: "clamp",
@@ -315,7 +315,7 @@ const TheSwap: React.FC = () => {
 export const D07NobodyFundedIt: React.FC = () => (
   <AbsoluteFill
     name="D07 Why nobody has studied this"
-    style={{ backgroundColor: "#191A17" }}
+    style={{ backgroundColor: "#2B193D" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={180} name="The shelf">

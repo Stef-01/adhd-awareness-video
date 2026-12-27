@@ -23,28 +23,28 @@ const BinNight: React.FC = () => {
   const past = smooth((frame - 92) / 34);
 
   return (
-    <AbsoluteFill name="Bin night" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Bin night" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
         {/* The kitchen window, and the kerb beyond it */}
-        <rect x={120} y={1140} width={840} height={430} rx={18} fill="#FBFAF7" stroke="#191A17" strokeWidth={7} />
-        <line x1={540} y1={1140} x2={540} y2={1570} stroke="#191A17" strokeWidth={7} />
-        <line x1={140} y1={1700} x2={940} y2={1700} stroke="#191A17" strokeWidth={7} />
+        <rect x={120} y={1140} width={840} height={430} rx={18} fill="#FFFDF8" stroke="#2B193D" strokeWidth={7} />
+        <line x1={540} y1={1140} x2={540} y2={1570} stroke="#2B193D" strokeWidth={7} />
+        <line x1={140} y1={1700} x2={940} y2={1700} stroke="#2B193D" strokeWidth={7} />
 
         {/* Two of them, inside, not thinking about it */}
         <g transform={`translate(330 ${1500 + swayA * 4}) scale(1.9)`} opacity={smooth((frame - 12) / 26)}>
-          <Adult color="#191A17" armL={14} armR={-14} legL={5} legR={-5} lean={swayA} />
+          <Adult color="#2B193D" armL={14} armR={-14} legL={5} legR={-5} lean={swayA} />
         </g>
         <g transform={`translate(748 ${1500 + swayB * 4}) scale(1.9)`} opacity={smooth((frame - 26) / 26)}>
-          <Adult color="#191A17" armL={-12} armR={12} legL={-5} legR={5} lean={swayB} />
+          <Adult color="#2B193D" armL={-12} armR={12} legL={-5} legR={5} lean={swayB} />
         </g>
 
         {/* The bin. Still by the house. */}
         <g transform="translate(880 1640)" opacity={smooth((frame - 44) / 26)}>
-          <rect x={-42} y={-96} width={84} height={96} rx={10} fill="#B0632C" />
-          <rect x={-50} y={-110} width={100} height={20} rx={9} fill="#B0632C" />
+          <rect x={-42} y={-96} width={84} height={96} rx={10} fill="#9660D8" />
+          <rect x={-50} y={-110} width={100} height={20} rx={9} fill="#9660D8" />
         </g>
 
         <text
@@ -53,7 +53,7 @@ const BinNight: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill={past > 0.5 ? "#8A8781" : "#191A17"}
+          fill={past > 0.5 ? "#8F829A" : "#2B193D"}
           opacity={smooth((frame - 60) / 26)}
         >
           {past > 0.5 ? "Wednesday" : "Tuesday"}
@@ -72,7 +72,7 @@ const BinNight: React.FC = () => {
           fontSize: 104,
           lineHeight: 1.0,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -95,7 +95,7 @@ const BinNight: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.14,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: IN(frame, 96, 26),
         }}
       >
@@ -117,7 +117,7 @@ const NeverFinished: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="Never finished" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Never finished" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -134,8 +134,8 @@ const NeverFinished: React.FC = () => {
                 width={620}
                 height={104}
                 rx={44}
-                fill={left ? "#24251F" : "none"}
-                stroke={left ? "#35342E" : "#E0A458"}
+                fill={left ? "#3C2854" : "none"}
+                stroke={left ? "#47325C" : "#D4BCFF"}
                 strokeWidth={4}
               />
               <text
@@ -144,7 +144,7 @@ const NeverFinished: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={34}
-                fill={left ? "#E9D6B4" : "#E0A458"}
+                fill={left ? "#FFF0B5" : "#D4BCFF"}
               >
                 {h}
               </text>
@@ -165,7 +165,7 @@ const NeverFinished: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -187,7 +187,7 @@ const NobodyBroken: React.FC = () => {
     <AbsoluteFill
       name="Nobody broken"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -205,7 +205,7 @@ const NobodyBroken: React.FC = () => {
           fontWeight: 700,
           fontSize: 58,
           lineHeight: 1.18,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 0, 18),
         }}
       >
@@ -221,7 +221,7 @@ const NobodyBroken: React.FC = () => {
           fontSize: 98,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 26, 20),
           scale: interpolate(frame, [26, 60], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -240,7 +240,7 @@ const NobodyBroken: React.FC = () => {
 export const K05TwoOfYou: React.FC = () => (
   <AbsoluteFill
     name="K05 Two of you in one house"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={166} name="Bin night">

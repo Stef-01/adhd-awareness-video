@@ -38,7 +38,7 @@ const Explainer: React.FC = () => {
   const move = smooth((frame - 460) / 66);
 
   return (
-    <AbsoluteFill name="What ADHDme does" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="What ADHDme does" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="-135 20 1350 2400"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -51,7 +51,7 @@ const Explainer: React.FC = () => {
             <g key={i} transform={`translate(${tx} ${ty})`} opacity={appear(i) * dim}>
               <g transform={`scale(${1.5 * appear(i)})`}>
                 <Adult
-                  color={d.keep && vet > 0 ? "#B0632C" : "#191A17"}
+                  color={d.keep && vet > 0 ? "#9660D8" : "#2B193D"}
                   armL={12}
                   armR={-12}
                   legL={5}
@@ -60,10 +60,10 @@ const Explainer: React.FC = () => {
               </g>
               {d.keep ? (
                 <g transform={`translate(46 -118) scale(${vet})`}>
-                  <circle cx={0} cy={0} r={30} fill="#191A17" />
+                  <circle cx={0} cy={0} r={30} fill="#2B193D" />
                   <path
                     d="M -13 1 L -4 11 L 13 -10"
-                    stroke="#E9D6B4"
+                    stroke="#FFF0B5"
                     strokeWidth={7}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -77,7 +77,7 @@ const Explainer: React.FC = () => {
 
         {/* The standard, once they're in a row */}
         <g opacity={smooth((frame - 540) / 34)}>
-          <rect x={150} y={1446} width={780} height={8} rx={4} fill="#191A17" />
+          <rect x={150} y={1446} width={780} height={8} rx={4} fill="#2B193D" />
         </g>
       </svg>
 
@@ -93,7 +93,7 @@ const Explainer: React.FC = () => {
           fontSize: 110,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 16, 276, 296], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -119,7 +119,7 @@ const Explainer: React.FC = () => {
           fontWeight: 500,
           fontSize: 56,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [40, 62, 276, 296], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -146,7 +146,7 @@ const Explainer: React.FC = () => {
           fontSize: 110,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [300, 320, 436, 456], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -172,7 +172,7 @@ const Explainer: React.FC = () => {
           fontWeight: 500,
           fontSize: 56,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [330, 352, 436, 456], [0, 1, 1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -200,7 +200,7 @@ const Explainer: React.FC = () => {
           fontSize: 110,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [460, 482], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -220,7 +220,7 @@ const Explainer: React.FC = () => {
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 58,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: interpolate(frame, [496, 518], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -240,7 +240,7 @@ const Explainer: React.FC = () => {
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 58,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: interpolate(frame, [524, 546], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -260,7 +260,7 @@ const Explainer: React.FC = () => {
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 58,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: interpolate(frame, [552, 574], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -276,7 +276,7 @@ const Explainer: React.FC = () => {
 
 export const E01WhatWeDo: React.FC = () => {
   return (
-    <AbsoluteFill name="E01 What ADHDme does" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="E01 What ADHDme does" style={{ backgroundColor: "#FFF0B5" }}>
       <TransitionSeries>
         <TransitionSeries.Sequence durationInFrames={462} name="Explainer">
           <Explainer />

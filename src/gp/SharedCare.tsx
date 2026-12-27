@@ -13,7 +13,7 @@ export const SharedCare: React.FC = () => {
   const road = smooth((frame - 44) / 62);
 
   return (
-    <AbsoluteFill name="Shared care" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Shared care" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -23,7 +23,7 @@ export const SharedCare: React.FC = () => {
           y1={1360}
           x2={940}
           y2={1360}
-          stroke="#35342E"
+          stroke="#47325C"
           strokeWidth={16}
           strokeLinecap="round"
         />
@@ -32,13 +32,13 @@ export const SharedCare: React.FC = () => {
           y1={1360}
           x2={140 + 800 * road}
           y2={1360}
-          stroke="#E9D6B4"
+          stroke="#FFF0B5"
           strokeWidth={16}
           strokeLinecap="round"
         />
 
         <g opacity={smooth((frame - 24) / 20)}>
-          <circle cx={200} cy={1360} r={40} fill="#B0632C" />
+          <circle cx={200} cy={1360} r={40} fill="#9660D8" />
           <text
             x={200}
             y={1284}
@@ -46,7 +46,7 @@ export const SharedCare: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={36}
-            fill="#B0632C"
+            fill="#9660D8"
           >
             specialist
           </text>
@@ -57,7 +57,7 @@ export const SharedCare: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={500}
             fontSize={30}
-            fill="#8F8D86"
+            fill="#9385A0"
           >
             diagnosis
           </text>
@@ -71,7 +71,7 @@ export const SharedCare: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={36}
-            fill="#E9D6B4"
+            fill="#FFF0B5"
           >
             your GP, from here on
           </text>
@@ -82,7 +82,7 @@ export const SharedCare: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={500}
             fontSize={30}
-            fill="#8F8D86"
+            fill="#9385A0"
           >
             reviews, adjustments, the long haul
           </text>
@@ -101,7 +101,7 @@ export const SharedCare: React.FC = () => {
           fontSize: 106,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -128,7 +128,7 @@ export const SharedCare: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [26, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -156,7 +156,7 @@ export const SharedCare: React.FC = () => {
           fontWeight: 500,
           fontSize: 32,
           lineHeight: 1.35,
-          color: "#898781",
+          color: "#8F829A",
           opacity: interpolate(frame, [120, 144], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

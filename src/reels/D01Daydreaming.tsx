@@ -28,7 +28,7 @@ const Somewhere: React.FC = () => {
   const recede = 1 - smooth((frame - 74) / 46) * 0.78;
 
   return (
-    <AbsoluteFill name="Somewhere else" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Somewhere else" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -42,7 +42,7 @@ const Somewhere: React.FC = () => {
                 transform={`translate(${x} ${1470 - Math.abs(beat) * 36}) scale(2.0)`}
               >
                 <Kid
-                  color="#E9D6B4"
+                  color="#FFF0B5"
                   armL={44 + beat * 34}
                   armR={-44 - beat * 34}
                   legL={-26 * beat}
@@ -57,7 +57,7 @@ const Somewhere: React.FC = () => {
         {/* Her. Barely moving, hands in lap, looking at nothing in particular. */}
         <g transform="translate(614 1500) scale(2.2)">
           <Kid
-            color="#E9D6B4"
+            color="#FFF0B5"
             armL={-4 + sway * 3}
             armR={4 - sway * 3}
             legL={-6}
@@ -80,7 +80,7 @@ const Somewhere: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -104,7 +104,7 @@ const Somewhere: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 82, 24),
           translate: interpolate(frame, [82, 112], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -130,15 +130,15 @@ const TheGate: React.FC = () => {
   const herWalk = smooth((frame - 40) / 64);
 
   return (
-    <AbsoluteFill name="The gate" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The gate" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
         {/* The gate: a doorway marked "referred" */}
-        <rect x={742} y={1160} width={22} height={430} rx={11} fill="#191A17" />
-        <rect x={946} y={1160} width={22} height={430} rx={11} fill="#191A17" />
-        <rect x={742} y={1160} width={226} height={22} rx={11} fill="#191A17" />
+        <rect x={742} y={1160} width={22} height={430} rx={11} fill="#2B193D" />
+        <rect x={946} y={1160} width={22} height={430} rx={11} fill="#2B193D" />
+        <rect x={742} y={1160} width={226} height={22} rx={11} fill="#2B193D" />
         <text
           x={855}
           y={1122}
@@ -146,7 +146,7 @@ const TheGate: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={40}
-          fill="#6D3F1F"
+          fill="#4F3076"
         >
           referred
         </text>
@@ -155,7 +155,7 @@ const TheGate: React.FC = () => {
           y1={1590}
           x2={1020}
           y2={1590}
-          stroke="#191A17"
+          stroke="#2B193D"
           strokeWidth={6}
         />
 
@@ -170,7 +170,7 @@ const TheGate: React.FC = () => {
               opacity={1 - smooth((t - 0.86) / 0.14)}
             >
               <Kid
-                color="#B0632C"
+                color="#9660D8"
                 armL={40 + beat * 30}
                 armR={-40 - beat * 30}
                 legL={-24 * beat}
@@ -186,7 +186,7 @@ const TheGate: React.FC = () => {
           opacity={smooth((frame - 34) / 26)}
         >
           <Kid
-            color="#191A17"
+            color="#2B193D"
             armL={-4}
             armR={4}
             legL={-5}
@@ -208,7 +208,7 @@ const TheGate: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -231,7 +231,7 @@ const TheGate: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 62, 26),
           translate: interpolate(frame, [62, 96], ["0px 22px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -253,7 +253,7 @@ const NotReferred: React.FC = () => {
     <AbsoluteFill
       name="Not referred"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -272,7 +272,7 @@ const NotReferred: React.FC = () => {
           fontSize: 104,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -293,7 +293,7 @@ const NotReferred: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.26,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 32, 24),
           translate: interpolate(frame, [32, 64], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -311,7 +311,7 @@ const NotReferred: React.FC = () => {
 export const D01Daydreaming: React.FC = () => (
   <AbsoluteFill
     name="D01 It looked like daydreaming"
-    style={{ backgroundColor: "#191A17" }}
+    style={{ backgroundColor: "#2B193D" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={150} name="Somewhere else">

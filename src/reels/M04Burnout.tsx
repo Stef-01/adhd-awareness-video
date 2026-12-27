@@ -94,10 +94,10 @@ const TheList: React.FC = () => (
 );
 
 const RestAlone: React.FC = () => (
-  <AbsoluteFill name="Rest alone" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Rest alone" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>Rest helps.</Beat>
-      <Sub at={44} color={T.paper} size={58}>
+      <Sub at={44} color={T.deep} size={58}>
         Rest alone usually does not fix it — and naming it as burnout rather
         than depression changes what gets tried.
       </Sub>

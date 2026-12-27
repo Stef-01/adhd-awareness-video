@@ -19,7 +19,7 @@ export const Curated: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="The curated list" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The curated list" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -33,18 +33,18 @@ export const Curated: React.FC = () => {
               transform={`translate(${-60 + 60 * inn} ${c.y})`}
               opacity={inn}
             >
-              <rect x={92} y={0} width={896} height={150} rx={20} fill="#24251F" />
-              <circle cx={188} cy={75} r={44} fill="#E9D6B4" />
-              <circle cx={188} cy={62} r={17} fill="#24251F" />
+              <rect x={92} y={0} width={896} height={150} rx={20} fill="#3C2854" />
+              <circle cx={188} cy={75} r={44} fill="#FFF0B5" />
+              <circle cx={188} cy={62} r={17} fill="#3C2854" />
               <path
                 d="M 160 100 A 30 30 0 0 1 216 100 Z"
-                fill="#24251F"
+                fill="#3C2854"
               />
               <g transform={`translate(908 75) scale(${tick})`}>
-                <circle cx={0} cy={0} r={38} fill="#B0632C" />
+                <circle cx={0} cy={0} r={38} fill="#9660D8" />
                 <path
                   d="M -17 2 L -5 15 L 18 -13"
-                  stroke="#191A17"
+                  stroke="#2B193D"
                   strokeWidth={9}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -69,7 +69,7 @@ export const Curated: React.FC = () => {
             fontWeight: 700,
             fontSize: 40,
             lineHeight: 1.2,
-            color: "#FBFAF7",
+            color: "#FFFDF8",
             opacity: interpolate(frame, [c.start + 20, c.start + 40], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -93,7 +93,7 @@ export const Curated: React.FC = () => {
           fontSize: 106,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -120,7 +120,7 @@ export const Curated: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.28,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [18, 42], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

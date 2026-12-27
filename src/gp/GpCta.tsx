@@ -16,7 +16,7 @@ export const GpCta: React.FC = () => {
   const jitter = Math.sin(frame * 0.24) * settle;
 
   return (
-    <AbsoluteFill name="GP call to action" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="GP call to action" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -27,7 +27,7 @@ export const GpCta: React.FC = () => {
             transform={`translate(${x} ${1768 + Math.sin(frame * 0.16 + i * 1.6) * 8 * settle}) scale(1.9)`}
           >
             <Adult
-              color="#191A17"
+              color="#2B193D"
               armL={12 + Math.sin(frame * 0.16 + i * 1.6) * 7 * settle}
               armR={-12 - Math.sin(frame * 0.16 + i * 1.6) * 7 * settle}
               legL={5}
@@ -50,7 +50,7 @@ export const GpCta: React.FC = () => {
           fontSize: 118,
           lineHeight: 0.96,
           letterSpacing: -5,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -78,7 +78,7 @@ export const GpCta: React.FC = () => {
           fontWeight: 500,
           fontSize: 56,
           lineHeight: 1.28,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [20, 44], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -101,8 +101,8 @@ export const GpCta: React.FC = () => {
           position: "absolute",
           left: 90,
           top: 892,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 66,
@@ -138,7 +138,7 @@ export const GpCta: React.FC = () => {
           fontWeight: 500,
           fontSize: 34,
           lineHeight: 1.38,
-          color: "#4E3210",
+          color: "#2B193D",
           opacity: interpolate(frame, [62, 84], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -170,7 +170,7 @@ export const GpCta: React.FC = () => {
           }),
         }}
       >
-        <Logo size={300} inkColor="#191A17" squareColor="#B0632C" jitter={jitter} />
+        <Logo size={300} inkColor="#2B193D" squareColor="#9660D8" jitter={jitter} />
       </Interactive.Div>
     </AbsoluteFill>
   );

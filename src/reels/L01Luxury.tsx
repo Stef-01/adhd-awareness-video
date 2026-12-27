@@ -72,9 +72,9 @@ const Wall: React.FC<{
 const TheWall: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="The wall" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The wall" style={{ backgroundColor: "#FFF0B5" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Wall open={0} wallColor="#191A17" figColor="#191A17" accent="#B0632C" />
+        <Wall open={0} wallColor="#2B193D" figColor="#2B193D" accent="#9660D8" />
       </svg>
       <Interactive.Div
         name="Hook"
@@ -88,7 +88,7 @@ const TheWall: React.FC = () => {
           fontSize: 104,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 16], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -110,9 +110,9 @@ const TheWall: React.FC = () => {
 const NotClinical: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="Not a clinical fact" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Not a clinical fact" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Wall open={0} wallColor="#E9D6B4" figColor="#E9D6B4" accent="#B0632C" />
+        <Wall open={0} wallColor="#FFF0B5" figColor="#FFF0B5" accent="#9660D8" />
       </svg>
       <Interactive.Div
         name="Beat"
@@ -126,7 +126,7 @@ const NotClinical: React.FC = () => {
           fontSize: 104,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [0, 18], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -152,7 +152,7 @@ const NotClinical: React.FC = () => {
           fontWeight: 700,
           fontSize: 68,
           lineHeight: 1.14,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: interpolate(frame, [58, 82], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -175,9 +175,9 @@ const PublicGood: React.FC = () => {
   const frame = useReelFrame();
   const open = smooth((frame - 34) / 60);
   return (
-    <AbsoluteFill name="Public good" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="Public good" style={{ backgroundColor: "#D4BCFF" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Wall open={open} wallColor="#191A17" figColor="#191A17" accent="#191A17" />
+        <Wall open={open} wallColor="#2B193D" figColor="#2B193D" accent="#2B193D" />
       </svg>
       <Interactive.Div
         name="Beat"
@@ -191,7 +191,7 @@ const PublicGood: React.FC = () => {
           fontSize: 110,
           lineHeight: 0.97,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -217,7 +217,7 @@ const PublicGood: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.26,
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [52, 76], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -233,7 +233,7 @@ const PublicGood: React.FC = () => {
 };
 
 export const L01Luxury: React.FC = () => (
-  <AbsoluteFill name="L01 Not a luxury" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="L01 Not a luxury" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={140} name="The wall">
         <TheWall />

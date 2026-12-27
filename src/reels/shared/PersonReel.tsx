@@ -91,9 +91,9 @@ const Reveal: React.FC<{ name: string; credential: string }> = ({ name, credenti
 const Moment: React.FC<{ age?: string; moment: string }> = ({ age, moment }) => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="The moment" style={{ backgroundColor: T.ember }}>
+    <AbsoluteFill name="The moment" style={{ backgroundColor: T.band }}>
       <Payoff gap={24}>
-        <Sub at={0} color={T.paper} size={age ? 52 : 68}>
+        <Sub at={0} color={T.deep} size={age ? 52 : 68}>
           {moment}
         </Sub>
       </Payoff>

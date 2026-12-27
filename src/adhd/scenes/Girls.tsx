@@ -14,7 +14,7 @@ export const Girls: React.FC = () => {
   const kick = Math.sin(frame * 0.19);
 
   return (
-    <AbsoluteFill name="Girls scene" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Girls scene" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -29,7 +29,7 @@ export const Girls: React.FC = () => {
               }) scale(2.0)`}
             >
               <Kid
-                color="#E9D6B4"
+                color="#FFF0B5"
                 armL={42 + Math.sin(frame * 0.24 + i * 2) * 34}
                 armR={-42 - Math.sin(frame * 0.24 + i * 2) * 34}
                 legL={-24 * Math.sin(frame * 0.24 + i * 2)}
@@ -41,12 +41,12 @@ export const Girls: React.FC = () => {
         </g>
 
         {/* The quiet one, sitting it out */}
-        <rect x={378} y={1650} width={390} height={52} rx={14} fill="#3A3A36" />
-        <rect x={404} y={1702} width={34} height={118} rx={10} fill="#3A3A36" />
-        <rect x={708} y={1702} width={34} height={118} rx={10} fill="#3A3A36" />
+        <rect x={378} y={1650} width={390} height={52} rx={14} fill="#4A3560" />
+        <rect x={404} y={1702} width={34} height={118} rx={10} fill="#4A3560" />
+        <rect x={708} y={1702} width={34} height={118} rx={10} fill="#4A3560" />
         <g transform="translate(556 1610) scale(2.4)">
           <Kid
-            color="#E9D6B4"
+            color="#FFF0B5"
             armL={-6 + sway * 4}
             armR={68}
             legL={-74 + kick * 8}
@@ -68,7 +68,7 @@ export const Girls: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: interpolate(frame, [0, 14], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -91,7 +91,7 @@ export const Girls: React.FC = () => {
           fontSize: 116,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [8, 28], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -118,7 +118,7 @@ export const Girls: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.3,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [36, 58], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

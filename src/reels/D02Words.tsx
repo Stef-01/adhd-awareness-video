@@ -27,10 +27,10 @@ const Explainer: React.FC = () => {
   const settle = smooth(frame / 26);
 
   return (
-    <AbsoluteFill name="The words" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The words" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         <g transform={`translate(540 ${1400 + Math.sin(frame * 0.1) * 6 * settle}) scale(2.4)`}>
-          <Kid color="#46453F" armL={16} armR={-16} legL={6} legR={-6} headTilt={-6} />
+          <Kid color="#553F6B" armL={16} armR={-16} legL={6} legR={-6} headTilt={-6} />
         </g>
         {WORDS.map((w) => {
           const inn = smooth((frame - w.start) / 22);
@@ -46,7 +46,7 @@ const Explainer: React.FC = () => {
               fontFamily={grotesk}
               fontWeight={700}
               fontSize={62 - collapse * 40}
-              fill="#E9D6B4"
+              fill="#FFF0B5"
               opacity={inn * (1 - collapse)}
               transform={`rotate(${w.r * (1 - collapse)} ${x} ${y})`}
             >
@@ -62,7 +62,7 @@ const Explainer: React.FC = () => {
           fontWeight={800}
           fontSize={150}
           letterSpacing={-4}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={smooth((frame - 336) / 30)}
         >
           ADHD
@@ -74,7 +74,7 @@ const Explainer: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#FBFAF7",
+          letterSpacing: -4, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 16, 196, 216], [0, 1, 1, 0], {
             extrapolateLeft: "clamp", extrapolateRight: "clamp",
             easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1)],
@@ -89,7 +89,7 @@ const Explainer: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#FBFAF7",
+          letterSpacing: -4, color: "#FFFDF8",
           opacity: interpolate(frame, [220, 242, 286, 306], [0, 1, 1, 0], {
             extrapolateLeft: "clamp", extrapolateRight: "clamp",
             easing: [Easing.bezier(0.16, 1, 0.3, 1), Easing.linear, Easing.bezier(0.16, 1, 0.3, 1)],
@@ -104,7 +104,7 @@ const Explainer: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#FBFAF7",
+          letterSpacing: -4, color: "#FFFDF8",
           opacity: interpolate(frame, [312, 334], [0, 1], {
             extrapolateLeft: "clamp", extrapolateRight: "clamp",
             easing: Easing.bezier(0.16, 1, 0.3, 1),
@@ -118,7 +118,7 @@ const Explainer: React.FC = () => {
 };
 
 export const D02Words: React.FC = () => (
-  <AbsoluteFill name="D02 The words they used" style={{ backgroundColor: "#191A17" }}>
+  <AbsoluteFill name="D02 The words they used" style={{ backgroundColor: "#2B193D" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={294} name="The words">
         <Explainer />

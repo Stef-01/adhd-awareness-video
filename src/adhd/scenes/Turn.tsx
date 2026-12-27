@@ -14,7 +14,7 @@ export const Turn: React.FC = () => {
     <AbsoluteFill
       name="Turn scene"
       style={{
-        backgroundColor: "#191A17",
+        backgroundColor: "#2B193D",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -28,7 +28,7 @@ export const Turn: React.FC = () => {
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <g fill="#26261F" fontFamily={slab} fontWeight={700} fontSize={190}>
+        <g fill="#33204A" fontFamily={slab} fontWeight={700} fontSize={190}>
           <text x={70} y={330} transform={`rotate(${-14 + Math.sin(frame * 0.16) * 5} 70 330)`}>
             A
           </text>
@@ -51,7 +51,7 @@ export const Turn: React.FC = () => {
           fontWeight: 700,
           fontSize: 76,
           lineHeight: 1.12,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           maxWidth: 900,
           opacity: interpolate(frame, [0, 16], [0, 1], {
             extrapolateLeft: "clamp",
@@ -76,7 +76,7 @@ export const Turn: React.FC = () => {
           fontSize: 132,
           lineHeight: 1.0,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           maxWidth: 900,
           opacity: interpolate(frame, [34, 50], [0, 1], {
             extrapolateLeft: "clamp",
@@ -98,7 +98,7 @@ export const Turn: React.FC = () => {
         name="Underline"
         style={{
           height: 12,
-          backgroundColor: "#B0632C",
+          backgroundColor: "#9660D8",
           width: interpolate(frame, [56, 86], ["0px", "520px"], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

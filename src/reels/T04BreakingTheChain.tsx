@@ -150,10 +150,10 @@ const TheTree: React.FC = () => {
 };
 
 const YouNameIt: React.FC = () => (
-  <AbsoluteFill name="You name it" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="You name it" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>You get to be the one who names it.</Beat>
-      <Sub at={44} color={T.paper} size={56}>
+      <Sub at={44} color={T.deep} size={56}>
         It was in the family. Nobody had the word.
       </Sub>
     </Payoff>

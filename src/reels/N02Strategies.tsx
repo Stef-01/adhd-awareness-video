@@ -126,12 +126,12 @@ const TheEqualFive: React.FC = () => {
 };
 
 const HalfTheJob: React.FC = () => (
-  <AbsoluteFill name="Half the job" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Half the job" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={84}>
         Anyone who only reaches for the prescription pad is doing half the job.
       </Beat>
-      <Sub at={52} color={T.paper} size={54}>
+      <Sub at={52} color={T.deep} size={54}>
         The Australian guideline recommends both together, not as alternatives.
       </Sub>
     </Payoff>

@@ -17,14 +17,14 @@ const TheClaim: React.FC = () => {
     <AbsoluteFill
       name="The claim"
       style={{
-        backgroundColor: "#E9D6B4", display: "flex", flexDirection: "column",
+        backgroundColor: "#FFF0B5", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 84, paddingRight: 84,
       }}
     >
       <Interactive.Div
         name="Quote"
         style={{
-          maxWidth: 780, backgroundColor: "#191A17", color: "#E9D6B4",
+          maxWidth: 780, backgroundColor: "#2B193D", color: "#FFF0B5",
           fontFamily: grotesk, fontWeight: 700, fontSize: 78, lineHeight: 1.14,
           paddingTop: 40, paddingBottom: 40, paddingLeft: 46, paddingRight: 46,
           borderRadius: 52, borderBottomLeftRadius: 6,
@@ -42,13 +42,13 @@ const TheClaim: React.FC = () => {
 const TheAnalogy: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="The analogy" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The analogy" style={{ backgroundColor: "#2B193D" }}>
       <Interactive.Div
         name="Line one"
         style={{
           position: "absolute", left: 90, top: 560, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 104, lineHeight: 0.99,
-          letterSpacing: -4, color: "#FBFAF7",
+          letterSpacing: -4, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -60,7 +60,7 @@ const TheAnalogy: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 800, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 104, lineHeight: 0.99,
-          letterSpacing: -4, color: "#E0A458",
+          letterSpacing: -4, color: "#D4BCFF",
           opacity: interpolate(frame, [56, 78], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [56, 90], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -75,7 +75,7 @@ const TheTest: React.FC = () => {
   const frame = useReelFrame();
   const items = ["Constant.", "Lifelong.", "Costing you things."];
   return (
-    <AbsoluteFill name="The test" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="The test" style={{ backgroundColor: "#D4BCFF" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         {items.map((_, i) => (
           <rect
@@ -85,7 +85,7 @@ const TheTest: React.FC = () => {
             width={900 * smooth((frame - (14 + i * 26)) / 24)}
             height={126}
             rx={20}
-            fill="#191A17"
+            fill="#2B193D"
           />
         ))}
       </svg>
@@ -95,7 +95,7 @@ const TheTest: React.FC = () => {
           name={`Test ${i + 1}`}
           style={{
             position: "absolute", left: 134, top: 1024 + i * 180, width: 820,
-            fontFamily: grotesk, fontWeight: 700, fontSize: 64, lineHeight: 1.2, color: "#E9D6B4",
+            fontFamily: grotesk, fontWeight: 700, fontSize: 64, lineHeight: 1.2, color: "#4F3076",
             opacity: interpolate(frame, [22 + i * 26, 44 + i * 26], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           }}
         >
@@ -107,7 +107,7 @@ const TheTest: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 300, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#191A17",
+          letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -119,7 +119,7 @@ const TheTest: React.FC = () => {
 };
 
 export const C01Narcolepsy: React.FC = () => (
-  <AbsoluteFill name="C01 Everyone's a bit ADHD" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="C01 Everyone's a bit ADHD" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={105} name="The claim"><TheClaim /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />

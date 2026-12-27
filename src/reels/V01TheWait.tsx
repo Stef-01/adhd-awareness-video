@@ -26,7 +26,7 @@ const ItVaries: React.FC = () => {
   const W = 720;
 
   return (
-    <AbsoluteFill name="It varies" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="It varies" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -36,14 +36,14 @@ const ItVaries: React.FC = () => {
           const y = 1148 + i * 78;
           return (
             <g key={i}>
-              <rect x={X0} y={y} width={W} height={44} rx={10} fill="#24251F" />
+              <rect x={X0} y={y} width={W} height={44} rx={10} fill="#3C2854" />
               <rect
                 x={X0}
                 y={y}
                 width={W * b * g}
                 height={44}
                 rx={10}
-                fill={b > 0.85 ? "#E0A458" : "#E9D6B4"}
+                fill={b > 0.85 ? "#D4BCFF" : "#FFF0B5"}
               />
               <text
                 x={X0 - 24}
@@ -52,7 +52,7 @@ const ItVaries: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={28}
-                fill="#898781"
+                fill="#8F829A"
                 opacity={g}
               >
                 {`clinic ${i + 1}`}
@@ -67,7 +67,7 @@ const ItVaries: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={34}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={smooth((frame - 124) / 26)}
         >
           same condition, same country
@@ -86,7 +86,7 @@ const ItVaries: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -109,7 +109,7 @@ const ItVaries: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.14,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 96, 26),
         }}
       >
@@ -125,7 +125,7 @@ const AnyoneWhoPromises: React.FC = () => {
   const strike = smooth((frame - 52) / 30);
 
   return (
-    <AbsoluteFill name="Anyone who promises" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Anyone who promises" style={{ backgroundColor: "#FFF0B5" }}>
       <div
         style={{
           position: "absolute",
@@ -144,7 +144,7 @@ const AnyoneWhoPromises: React.FC = () => {
             fontSize: 88,
             lineHeight: 1.02,
             letterSpacing: -3,
-            color: "#191A17",
+            color: "#2B193D",
             opacity: IN(frame, 0, 18),
           }}
         >
@@ -157,7 +157,7 @@ const AnyoneWhoPromises: React.FC = () => {
               height: 11,
               borderRadius: 6,
               width: `${strike * 100}%`,
-              backgroundColor: "#B0632C",
+              backgroundColor: "#9660D8",
             }}
           />
         </Interactive.Div>
@@ -171,7 +171,7 @@ const AnyoneWhoPromises: React.FC = () => {
             fontWeight: 500,
             fontSize: 54,
             lineHeight: 1.26,
-            color: "#6D3F1F",
+            color: "#4F3076",
             opacity: IN(frame, 84, 26),
             translate: interpolate(frame, [84, 116], ["0px 24px", "0px 0px"], {
               extrapolateLeft: "clamp",
@@ -194,7 +194,7 @@ const WhatTheListDoes: React.FC = () => {
     <AbsoluteFill
       name="What the list does"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -213,7 +213,7 @@ const WhatTheListDoes: React.FC = () => {
           fontSize: 96,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -234,7 +234,7 @@ const WhatTheListDoes: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 34, 24),
           translate: interpolate(frame, [34, 66], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -250,7 +250,7 @@ const WhatTheListDoes: React.FC = () => {
 };
 
 export const V01TheWait: React.FC = () => (
-  <AbsoluteFill name="V01 The wait, honestly" style={{ backgroundColor: "#191A17" }}>
+  <AbsoluteFill name="V01 The wait, honestly" style={{ backgroundColor: "#2B193D" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={168} name="It varies">
         <ItVaries />

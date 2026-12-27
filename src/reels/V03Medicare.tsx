@@ -28,7 +28,7 @@ const TwoColumns: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="Two columns" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Two columns" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -39,7 +39,7 @@ const TwoColumns: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill="#8A5A16"
+          fill="#7137B4"
           opacity={smooth((frame - 10) / 24)}
         >
           inside the system
@@ -52,8 +52,8 @@ const TwoColumns: React.FC = () => {
               width={800}
               height={88}
               rx={16}
-              fill="#FBFAF7"
-              stroke="#8A5A16"
+              fill="#FFFDF8"
+              stroke="#7137B4"
               strokeWidth={4}
             />
             <text
@@ -62,7 +62,7 @@ const TwoColumns: React.FC = () => {
               fontFamily={grotesk}
               fontWeight={600}
               fontSize={42}
-              fill="#191A17"
+              fill="#2B193D"
             >
               {t}
             </text>
@@ -75,7 +75,7 @@ const TwoColumns: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill="#B0632C"
+          fill="#9660D8"
           opacity={smooth((frame - 66) / 24)}
         >
           usually largely out of pocket
@@ -89,7 +89,7 @@ const TwoColumns: React.FC = () => {
               height={88}
               rx={16}
               fill="none"
-              stroke="#B0632C"
+              stroke="#9660D8"
               strokeWidth={4}
               strokeDasharray="16 12"
             />
@@ -99,7 +99,7 @@ const TwoColumns: React.FC = () => {
               fontFamily={grotesk}
               fontWeight={600}
               fontSize={42}
-              fill="#6D3F1F"
+              fill="#4F3076"
             >
               {t}
             </text>
@@ -119,7 +119,7 @@ const TwoColumns: React.FC = () => {
           fontSize: 90,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -142,7 +142,7 @@ const TwoColumns: React.FC = () => {
           fontWeight: 700,
           fontSize: 60,
           lineHeight: 1.14,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: IN(frame, 90, 26),
         }}
       >
@@ -164,19 +164,19 @@ const TheGap: React.FC = () => {
   const covered = FULL * 0.22;
 
   return (
-    <AbsoluteFill name="The gap" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The gap" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={LEFT} y={1240} width={FULL} height={104} rx={18} fill="#24251F" />
+        <rect x={LEFT} y={1240} width={FULL} height={104} rx={18} fill="#3C2854" />
         <rect
           x={LEFT}
           y={1240}
           width={covered * open}
           height={104}
           rx={18}
-          fill="#E0A458"
+          fill="#D4BCFF"
         />
         <text
           x={LEFT}
@@ -184,7 +184,7 @@ const TheGap: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={34}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={open}
         >
           rebate
@@ -196,7 +196,7 @@ const TheGap: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={34}
-          fill="#898781"
+          fill="#8F829A"
           opacity={smooth((frame - 68) / 26)}
         >
           the gap
@@ -208,7 +208,7 @@ const TheGap: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#898781"
+          fill="#8F829A"
           opacity={smooth((frame - 88) / 26)}
         >
           varies by clinician, by state, and by year
@@ -227,7 +227,7 @@ const TheGap: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -250,7 +250,7 @@ const TheGap: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 104, 26),
         }}
       >
@@ -267,7 +267,7 @@ const AskForTheNumber: React.FC = () => {
     <AbsoluteFill
       name="Ask for the number"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -286,7 +286,7 @@ const AskForTheNumber: React.FC = () => {
           fontSize: 104,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -307,7 +307,7 @@ const AskForTheNumber: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 32, 24),
           translate: interpolate(frame, [32, 64], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -328,7 +328,7 @@ const AskForTheNumber: React.FC = () => {
           fontWeight: 600,
           fontSize: 32,
           letterSpacing: 1,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 62, 24),
         }}
       >
@@ -341,7 +341,7 @@ const AskForTheNumber: React.FC = () => {
 export const V03Medicare: React.FC = () => (
   <AbsoluteFill
     name="V03 What Medicare actually does"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={166} name="Two columns">

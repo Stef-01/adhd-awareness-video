@@ -16,7 +16,7 @@ export const Referral: React.FC = () => {
   const gait = Math.sin(frame * 0.34) * settle;
 
   return (
-    <AbsoluteFill name="Knows where to send you" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="Knows where to send you" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -25,21 +25,21 @@ export const Referral: React.FC = () => {
         <g opacity={smooth((frame - 20) / 24)}>
           <path
             d="M 200 1700 L 200 1440 L 470 1440"
-            stroke="#191A17"
+            stroke="#2B193D"
             strokeWidth={14}
             strokeDasharray="22 20"
             fill="none"
             strokeLinecap="round"
             opacity={0.42}
           />
-          <rect x={470} y={1362} width={26} height={156} rx={10} fill="#191A17" opacity={0.42} />
+          <rect x={470} y={1362} width={26} height={156} rx={10} fill="#2B193D" opacity={0.42} />
           <text
             x={214}
             y={1372}
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={36}
-            fill="#191A17"
+            fill="#2B193D"
             opacity={0.5}
           >
             &ldquo;try mindfulness&rdquo;
@@ -49,7 +49,7 @@ export const Referral: React.FC = () => {
         {/* The route someone actually knows */}
         <path
           d="M 200 1700 L 640 1700 L 640 1590 L 900 1590"
-          stroke="#191A17"
+          stroke="#2B193D"
           strokeWidth={16}
           fill="none"
           strokeLinecap="round"
@@ -58,8 +58,8 @@ export const Referral: React.FC = () => {
           strokeDashoffset={820 * (1 - draw)}
         />
         <g opacity={smooth((frame - 108) / 22)}>
-          <circle cx={912} cy={1590} r={44} fill="#191A17" />
-          <circle cx={912} cy={1590} r={17} fill="#B0632C" />
+          <circle cx={912} cy={1590} r={44} fill="#2B193D" />
+          <circle cx={912} cy={1590} r={17} fill="#7137B4" />
           <text
             x={912}
             y={1508}
@@ -67,7 +67,7 @@ export const Referral: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={34}
-            fill="#191A17"
+            fill="#2B193D"
           >
             assessment
           </text>
@@ -75,7 +75,7 @@ export const Referral: React.FC = () => {
 
         <g transform={`translate(${180 + draw * 30} 1630) scale(1.7)`}>
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={34 + gait * 22}
             armR={-34 - gait * 22}
             legL={-18 * gait}
@@ -97,7 +97,7 @@ export const Referral: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -124,7 +124,7 @@ export const Referral: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [26, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

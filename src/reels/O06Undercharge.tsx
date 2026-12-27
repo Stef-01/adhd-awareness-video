@@ -151,10 +151,10 @@ const TheQuote: React.FC = () => {
 };
 
 const NeverTheProblem: React.FC = () => (
-  <AbsoluteFill name="Never the problem" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Never the problem" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>The work was never the problem.</Beat>
-      <Sub at={44} color={T.paper} size={56}>
+      <Sub at={44} color={T.deep} size={56}>
         Twenty years of being late, forgetting and apologising was.
       </Sub>
     </Payoff>

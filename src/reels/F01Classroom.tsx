@@ -128,10 +128,10 @@ const TheRoom: React.FC = () => (
 
 /** Scene two. The line the film has to carry and so does this. */
 const NotADiagnosis: React.FC = () => (
-  <AbsoluteFill name="Not a diagnosis" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Not a diagnosis" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>Signs are not a diagnosis.</Beat>
-      <Sub at={44} color={T.paper} size={56}>
+      <Sub at={44} color={T.deep} size={56}>
         Children are assessed by a paediatric specialist. That is not something
         we do — and we will point you to the right person.
       </Sub>

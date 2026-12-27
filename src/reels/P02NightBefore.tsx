@@ -116,13 +116,13 @@ const ThePlanner: React.FC = () => {
 };
 
 const BiggerThanOneNight: React.FC = () => (
-  <AbsoluteFill name="Bigger than one night" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Bigger than one night" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={84}>
         It worked, right up until the workload got bigger than one night could
         hold.
       </Beat>
-      <Sub at={52} color={T.paper} size={56}>
+      <Sub at={52} color={T.deep} size={56}>
         Not because you did not care.
       </Sub>
     </Payoff>

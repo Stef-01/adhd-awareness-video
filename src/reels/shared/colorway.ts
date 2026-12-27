@@ -1,11 +1,7 @@
-// Three complete colourways built from the adhdme.au tokens in ../../theme.
+// Five complete colourways built from the brand tokens in ../../theme.
 // Each reel gets a deterministic starting way from its code, and every scene
 // inside it steps to the next one — so no two reels in the grid open the same
 // way, and nothing drifts off brand.
-//
-// The three grounds are light / dark / hot, the same structure the old
-// yellow-ink-orange set had, so existing figure-on-ground artwork carries over
-// unchanged. Contrast on every in-use pair holds or improves; see theme.ts.
 import { T } from "../../theme";
 
 export type Way = {
@@ -18,27 +14,21 @@ export type Way = {
 };
 
 export const WAYS: Way[] = [
-  // Sand — warm light ground (--accent-tint).
+  // Custard — the brand's light ground.
   { base: T.tint, ink: T.ink, accent: T.ember, soft: T.deep, dim: T.bronze, panel: T.ink },
-  // Ground — the dark way, the register the site's own hero runs in. The accent
-  // is --on-band, the amber the site uses for text on dark (8.0:1), not the
-  // ember: ember on ink is only 3.9 and reads muddy at reel scale.
+  // Ink — the dark way. The accent is lilac, which carries type on it (9:1); purple would not.
   { base: T.ink, ink: T.paper, accent: T.band, soft: T.tint, dim: T.grey, panel: T.panel },
-  // Ember — the hot ground, from the hero artwork's middle hill.
-  { base: T.ember, ink: T.ink, accent: T.paper, soft: T.soft, dim: "#552E12", panel: T.ink },
-  // Stone — the cool light ground. Reads as paper next to Sand's warmth, so the
-  // two light grounds are distinguishable in a profile grid.
-  { base: T.stone, ink: T.ink, accent: T.bronze, soft: T.deep, dim: T.grey, panel: T.sInk },
-  // Dusk — the cool ground, the site's hero blue pulled toward petrol. The
-  // literal #5C78B6 was too saturated to sit with the bronzes and read almost
-  // identically to ember in luminance; this one carries small print too.
-  { base: T.blueDeep, ink: T.paper, accent: T.tint, soft: T.soft, dim: T.blueMist, panel: T.bluePanel },
+  // Lilac — the bright ground. Never full purple: see "go easy on purple" in theme.ts.
+  { base: T.band, ink: T.ink, accent: T.violet, soft: T.deep, dim: T.deep, panel: T.ink },
+  // Stone — the quiet light ground. Reads as paper next to custard, so the two
+  // light grounds are distinguishable in a profile grid.
+  { base: T.stone, ink: T.ink, accent: T.violet, soft: T.deep, dim: T.grey, panel: T.ink },
+  // Peach — the warm ground.
+  { base: T.peach, ink: T.ink, accent: T.violet, soft: T.deep, dim: T.muted, panel: T.ink },
 ];
 
 // Explicit rotation rather than a hash, so the split across the grid is even
-// and adjacent posts never share a ground colour. Five ways: two light (sand,
-// stone), one dark, one hot, one cool. The site's claret and rose were tried
-// here and cut — the pink fought everything else.
+// and adjacent posts never share a ground colour.
 const ORDER = [
   "D04", "E01", "L01", "M02", "K01", "J01", "D02", "C01", "J02", "A02",
   "B01", "H02", "A01", "B04", "M05", "L04", "J04", "H03", "D11", "D05",
@@ -50,7 +40,7 @@ const ORDER = [
   "S04", "S07", "Z06", "Q03", "X20", "K04", "J05", "S11", "Z02", "U05", "Q02", "S01", "Y09", "O04", "I05",
   "S03", "S14", "Y10",
   // The batch that closes out C, E, F, H and I. Seats 95-103, so the end cards
-  // land stone / dusk / sand / dark / ember / stone / dusk / sand / dark — and
+  // land stone / peach / custard / ink / lilac / stone / peach / custard / ink — and
   // each reel's last scene is set to a different ground from its own end card.
   "H01", "C02", "H04", "F01", "E03", "F02", "E05", "I01", "I03",
   // Closing the scattered gaps in L, M and N. Seats 104-110.
