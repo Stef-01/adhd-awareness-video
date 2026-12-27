@@ -134,12 +134,12 @@ const TheMap: React.FC = () => {
 };
 
 const NotAnnounced: React.FC = () => (
-  <AbsoluteFill name="Not announced" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Not announced" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={84}>
         The Northern Territory has not announced one.
       </Beat>
-      <Sub at={52} color={T.paper} size={54}>
+      <Sub at={52} color={T.deep} size={54}>
         Check what applies where you actually live before assuming you need a
         specialist.
       </Sub>

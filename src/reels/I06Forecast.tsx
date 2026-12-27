@@ -22,16 +22,16 @@ const Forecast: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) 
   return (
     <g>
       <rect x={110} y={880} width={860} height={800} rx={40} fill={w.panel} />
-      <text x={166} y={962} fontFamily={grotesk} fontWeight={600} fontSize={36} fill="#8F8D86">
+      <text x={166} y={962} fontFamily={grotesk} fontWeight={600} fontSize={36} fill="#9385A0">
         TODAY
       </text>
       <text x={166} y={1104} fontFamily={slab} fontWeight={700} fontSize={148} fill={w.accent}>
         12%
       </text>
-      <text x={166} y={1164} fontFamily={grotesk} fontWeight={700} fontSize={42} fill="#FBFAF7">
+      <text x={166} y={1164} fontFamily={grotesk} fontWeight={700} fontSize={42} fill="#FFFDF8">
         executive function
       </text>
-      <text x={166} y={1220} fontFamily={grotesk} fontWeight={500} fontSize={38} fill="#8F8D86">
+      <text x={166} y={1220} fontFamily={grotesk} fontWeight={500} fontSize={38} fill="#9385A0">
         feels like 4%
       </text>
       {HOURS.map(([h, v], i) => {
@@ -39,11 +39,11 @@ const Forecast: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) 
         const late = i === 4;
         return (
           <g key={h} opacity={on}>
-            <text x={196 + i * 168} y={1330} textAnchor="middle" fontFamily={grotesk} fontWeight={600} fontSize={34} fill="#8F8D86">
+            <text x={196 + i * 168} y={1330} textAnchor="middle" fontFamily={grotesk} fontWeight={600} fontSize={34} fill="#9385A0">
               {h}
             </text>
-            <rect x={166 + i * 168} y={1560 - v * 1.9} width={60} height={v * 1.9} rx={12} fill={late ? w.accent : "#46453F"} />
-            <text x={196 + i * 168} y={1614} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={32} fill={late ? w.accent : "#898781"}>
+            <rect x={166 + i * 168} y={1560 - v * 1.9} width={60} height={v * 1.9} rx={12} fill={late ? w.accent : "#553F6B"} />
+            <text x={196 + i * 168} y={1614} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={32} fill={late ? w.accent : "#8F829A"}>
               {`${v}%`}
             </text>
           </g>

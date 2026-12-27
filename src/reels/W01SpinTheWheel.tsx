@@ -61,7 +61,7 @@ const Wheel: React.FC<{ spin: number; won: number; scene: number }> = ({
             <g key={label}>
               <path
                 d={arc(i)}
-                fill={hit ? w.accent : dark ? "#191A17" : "#FBFAF7"}
+                fill={hit ? w.accent : dark ? "#2B193D" : "#FFFDF8"}
                 stroke={w.accent}
                 strokeWidth={5}
               />
@@ -72,7 +72,7 @@ const Wheel: React.FC<{ spin: number; won: number; scene: number }> = ({
                 fontFamily={grotesk}
                 fontWeight={700}
                 fontSize={30}
-                fill={hit || !dark ? "#191A17" : "#FBFAF7"}
+                fill={hit || !dark ? "#2B193D" : "#FFFDF8"}
                 transform={
                   hit
                     ? `rotate(${-angleAt(spin)} ${

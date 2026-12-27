@@ -25,7 +25,7 @@ const TheDate: React.FC = () => {
   const sway = Math.sin(frame * 0.1);
 
   return (
-    <AbsoluteFill name="The date" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The date" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -36,7 +36,7 @@ const TheDate: React.FC = () => {
           width={456}
           height={480}
           rx={26}
-          fill="#FBFAF7"
+          fill="#FFFDF8"
           opacity={smooth((frame - 8) / 24)}
         />
         <rect
@@ -45,7 +45,7 @@ const TheDate: React.FC = () => {
           width={456}
           height={92}
           rx={26}
-          fill={past ? "#8A8781" : "#B0632C"}
+          fill={past ? "#8F829A" : "#9660D8"}
           opacity={smooth((frame - 8) / 24)}
         />
         <text
@@ -55,7 +55,7 @@ const TheDate: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={44}
-          fill="#FBFAF7"
+          fill="#FFFDF8"
           opacity={smooth((frame - 16) / 24)}
         >
           MARCH
@@ -67,7 +67,7 @@ const TheDate: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={190}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={(1 - past * 0.62) * smooth((frame - 26) / 24)}
         >
           14
@@ -79,7 +79,7 @@ const TheDate: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={40}
-          fill="#8A5A16"
+          fill="#7137B4"
           opacity={(1 - past * 0.62) * smooth((frame - 40) / 24)}
         >
           her birthday
@@ -92,7 +92,7 @@ const TheDate: React.FC = () => {
           width={388 * past}
           height={11}
           rx={6}
-          fill="#8A8781"
+          fill="#8F829A"
         />
 
         <g
@@ -100,7 +100,7 @@ const TheDate: React.FC = () => {
           opacity={smooth((frame - 58) / 28)}
         >
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={-6 + sway * 3}
             armR={6 - sway * 3}
             legL={5}
@@ -122,7 +122,7 @@ const TheDate: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -145,7 +145,7 @@ const TheDate: React.FC = () => {
           fontWeight: 700,
           fontSize: 66,
           lineHeight: 1.12,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: IN(frame, 100, 26),
           translate: interpolate(frame, [100, 132], ["0px 22px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -169,14 +169,14 @@ const BothTrue: React.FC = () => {
   const up = smooth((frame - 26) / 34);
 
   return (
-    <AbsoluteFill name="Both true" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Both true" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
         {[
-          { x: 96, label: "you forgot", tone: "#E0A458" },
-          { x: 580, label: "you care", tone: "#E9D6B4" },
+          { x: 96, label: "you forgot", tone: "#D4BCFF" },
+          { x: 580, label: "you care", tone: "#FFF0B5" },
         ].map((p, i) => (
           <g key={p.label} opacity={smooth((frame - 26 - i * 18) / 30)}>
             <rect
@@ -185,7 +185,7 @@ const BothTrue: React.FC = () => {
               width={404}
               height={340}
               rx={22}
-              fill="#24251F"
+              fill="#3C2854"
               stroke={p.tone}
               strokeWidth={5}
             />
@@ -210,7 +210,7 @@ const BothTrue: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={800}
           fontSize={62}
-          fill="#FBFAF7"
+          fill="#FFFDF8"
           opacity={up}
         >
           &amp;
@@ -229,7 +229,7 @@ const BothTrue: React.FC = () => {
           fontSize: 100,
           lineHeight: 1.0,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -252,7 +252,7 @@ const BothTrue: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 96, 26),
         }}
       >
@@ -270,7 +270,7 @@ const NotAMeasure: React.FC = () => {
     <AbsoluteFill
       name="Not a measure"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -289,7 +289,7 @@ const NotAMeasure: React.FC = () => {
           fontSize: 100,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -310,7 +310,7 @@ const NotAMeasure: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.26,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 34, 24),
           translate: interpolate(frame, [34, 66], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -328,7 +328,7 @@ const NotAMeasure: React.FC = () => {
 export const K03NotBecauseYouDontCare: React.FC = () => (
   <AbsoluteFill
     name="K03 You didn't forget because you don't care"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={166} name="The date">

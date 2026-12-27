@@ -23,7 +23,7 @@ const WeWouldHaveKnown: React.FC = () => {
     <AbsoluteFill
       name="We would have known"
       style={{
-        backgroundColor: "#E9D6B4",
+        backgroundColor: "#FFF0B5",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -36,8 +36,8 @@ const WeWouldHaveKnown: React.FC = () => {
         name="Quote"
         style={{
           maxWidth: 820,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 82,
@@ -78,7 +78,7 @@ const NobodyWasLooking: React.FC = () => {
   const arrow = smooth((frame - 66) / 32);
 
   return (
-    <AbsoluteFill name="Nobody was looking" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Nobody was looking" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -90,7 +90,7 @@ const NobodyWasLooking: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={104}
-          fill="#35342E"
+          fill="#47325C"
           opacity={smooth((frame - 8) / 26)}
         >
           1996
@@ -99,7 +99,7 @@ const NobodyWasLooking: React.FC = () => {
         {/* The loud one, and the arrow that found him */}
         <g transform={`translate(348 ${1520 - Math.abs(Math.sin(frame * 0.22)) * 26}) scale(2.3)`} opacity={smooth((frame - 22) / 26)}>
           <Kid
-            color="#E9D6B4"
+            color="#FFF0B5"
             armL={42 + Math.sin(frame * 0.22) * 30}
             armR={-42 - Math.sin(frame * 0.22) * 30}
             legL={-24 * Math.sin(frame * 0.22)}
@@ -107,8 +107,8 @@ const NobodyWasLooking: React.FC = () => {
           />
         </g>
         <g opacity={arrow}>
-          <rect x={300} y={1240} width={14} height={110} rx={7} fill="#E0A458" />
-          <path d="M 307 1382 L 268 1330 L 346 1330 Z" fill="#E0A458" />
+          <rect x={300} y={1240} width={14} height={110} rx={7} fill="#D4BCFF" />
+          <path d="M 307 1382 L 268 1330 L 346 1330 Z" fill="#D4BCFF" />
           <text
             x={307}
             y={1208}
@@ -116,7 +116,7 @@ const NobodyWasLooking: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={700}
             fontSize={32}
-            fill="#E0A458"
+            fill="#D4BCFF"
           >
             referred
           </text>
@@ -125,7 +125,7 @@ const NobodyWasLooking: React.FC = () => {
         {/* Her. No arrow. */}
         <g transform={`translate(748 ${1530 + sway * 4}) scale(2.3)`} opacity={smooth((frame - 40) / 26)}>
           <Kid
-            color="#898781"
+            color="#8F829A"
             armL={-4 + sway * 3}
             armR={4 - sway * 3}
             legL={-5}
@@ -147,7 +147,7 @@ const NobodyWasLooking: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -170,7 +170,7 @@ const NobodyWasLooking: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 92, 26),
         }}
       >
@@ -187,7 +187,7 @@ const WithoutPermission: React.FC = () => {
     <AbsoluteFill
       name="Without permission"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -206,7 +206,7 @@ const WithoutPermission: React.FC = () => {
           fontSize: 96,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -227,7 +227,7 @@ const WithoutPermission: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 32, 24),
           translate: interpolate(frame, [32, 64], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -245,7 +245,7 @@ const WithoutPermission: React.FC = () => {
 export const U03TellingYourParents: React.FC = () => (
   <AbsoluteFill
     name="U03 Telling your parents"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={128} name="We would have known">

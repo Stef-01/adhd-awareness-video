@@ -19,19 +19,19 @@ export const Blame: React.FC = () => {
   const breath = Math.sin(frame * 0.11) * smooth(frame / 30);
 
   return (
-    <AbsoluteFill name="The blame" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The blame" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={0} y={1806} width={1080} height={12} fill="#191A17" />
+        <rect x={0} y={1806} width={1080} height={12} fill="#2B193D" />
         <g
           transform={`translate(540 ${1636 + weight * 20}) scale(${
             2.6 - weight * 0.14
           })`}
         >
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={9}
             armR={-9}
             legL={4}
@@ -49,8 +49,8 @@ export const Blame: React.FC = () => {
           left: 84,
           top: 236,
           maxWidth: 800,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 58,
@@ -84,8 +84,8 @@ export const Blame: React.FC = () => {
           right: 84,
           top: 500,
           maxWidth: 800,
-          backgroundColor: "#B0632C",
-          color: "#FBFAF7",
+          backgroundColor: "#9660D8",
+          color: "#FFFDF8",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 58,
@@ -119,8 +119,8 @@ export const Blame: React.FC = () => {
           left: 84,
           top: 764,
           maxWidth: 760,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 58,
@@ -159,7 +159,7 @@ export const Blame: React.FC = () => {
           fontSize: 76,
           lineHeight: 1.06,
           letterSpacing: -2,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [148, 172], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

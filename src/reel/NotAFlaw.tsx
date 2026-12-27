@@ -14,7 +14,7 @@ export const NotAFlaw: React.FC = () => {
     <AbsoluteFill
       name="Not a character flaw"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -32,7 +32,7 @@ export const NotAFlaw: React.FC = () => {
           fontSize: 34,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [0, 16], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -51,7 +51,7 @@ export const NotAFlaw: React.FC = () => {
           fontSize: 126,
           lineHeight: 0.95,
           letterSpacing: -5,
-          color: "#191A17",
+          color: "#2B193D",
           maxWidth: 900,
           opacity: interpolate(frame, [6, 26], [0, 1], {
             extrapolateLeft: "clamp",
@@ -77,7 +77,7 @@ export const NotAFlaw: React.FC = () => {
           fontWeight: 500,
           fontSize: 58,
           lineHeight: 1.26,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: interpolate(frame, [40, 64], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

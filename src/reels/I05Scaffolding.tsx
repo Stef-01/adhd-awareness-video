@@ -42,7 +42,7 @@ const TheScaffold: React.FC = () => {
   const lifts = 5;
 
   return (
-    <AbsoluteFill name="The scaffold" style={{ backgroundColor: T.ember }}>
+    <AbsoluteFill name="The scaffold" style={{ backgroundColor: T.band }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -80,7 +80,7 @@ const TheScaffold: React.FC = () => {
               y={BY + BH - (BH + 70) * t}
               width={12}
               height={(BH + 70) * t}
-              fill={T.soft}
+              fill={T.deep}
             />
           );
         })}
@@ -94,7 +94,7 @@ const TheScaffold: React.FC = () => {
               y={y - 5}
               width={(BW + 80) * t}
               height={10}
-              fill={T.soft}
+              fill={T.deep}
             />
           );
         })}
@@ -135,7 +135,7 @@ const TheScaffold: React.FC = () => {
           fontWeight: 700,
           fontSize: 54,
           lineHeight: 1.16,
-          color: T.paper,
+          color: T.deep,
           opacity: IN(frame, STRIP_AT + 24, 24),
         }}
       >
@@ -235,7 +235,7 @@ const SomeOfItHelps: React.FC = () => {
 };
 
 export const I05Scaffolding: React.FC = () => (
-  <AbsoluteFill name="I05 Scaffolding sold as a cure" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="I05 Scaffolding sold as a cure" style={{ backgroundColor: T.band }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={232} name="The scaffold">
         <TheScaffold />

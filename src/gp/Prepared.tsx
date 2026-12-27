@@ -20,7 +20,7 @@ export const Prepared: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Tells you what to bring" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Tells you what to bring" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -39,13 +39,13 @@ export const Prepared: React.FC = () => {
                 width={860}
                 height={124}
                 rx={20}
-                fill="#191A17"
+                fill="#2B193D"
               />
               <g transform={`translate(190 ${868 + i * 158})`}>
-                <circle cx={0} cy={0} r={32} fill="#B0632C" />
+                <circle cx={0} cy={0} r={32} fill="#9660D8" />
                 <path
                   d="M -14 1 L -4 13 L 15 -11"
-                  stroke="#191A17"
+                  stroke="#2B193D"
                   strokeWidth={8}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -70,7 +70,7 @@ export const Prepared: React.FC = () => {
             fontWeight: 700,
             fontSize: 46,
             lineHeight: 1.2,
-            color: "#E9D6B4",
+            color: "#FFF0B5",
             opacity: interpolate(frame, [b.start + 8, b.start + 28], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -94,7 +94,7 @@ export const Prepared: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -121,7 +121,7 @@ export const Prepared: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.28,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [22, 46], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

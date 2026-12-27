@@ -30,12 +30,12 @@ const TheMap: React.FC = () => {
   const bw = (X1 - X0) / density.length;
 
   return (
-    <AbsoluteFill name="The map" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The map" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <line x1={X0} y1={BASE} x2={X1} y2={BASE} stroke="#191A17" strokeWidth={7} />
+        <line x1={X0} y1={BASE} x2={X1} y2={BASE} stroke="#2B193D" strokeWidth={7} />
 
         {density.map((n, i) => {
           const on = smooth((frame - 22 - i * 9) / 26);
@@ -48,7 +48,7 @@ const TheMap: React.FC = () => {
                   cx={x + bw / 2}
                   cy={BASE - 22 - k * 26}
                   r={10}
-                  fill="#B0632C"
+                  fill="#9660D8"
                   opacity={smooth((frame - 22 - i * 9 - k * 2) / 22)}
                 />
               ))}
@@ -58,7 +58,7 @@ const TheMap: React.FC = () => {
                   y1={BASE - 22}
                   x2={x + bw - 10}
                   y2={BASE - 22}
-                  stroke="#8A5A16"
+                  stroke="#7137B4"
                   strokeWidth={5}
                   strokeDasharray="10 10"
                   opacity={on * 0.7}
@@ -76,7 +76,7 @@ const TheMap: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={36}
-          fill="#8A5A16"
+          fill="#7137B4"
           opacity={smooth((frame - 108) / 28)}
         >
           nobody
@@ -88,7 +88,7 @@ const TheMap: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#6D3F1F"
+          fill="#4F3076"
           opacity={smooth((frame - 40) / 24)}
         >
           regional and remote
@@ -100,7 +100,7 @@ const TheMap: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#6D3F1F"
+          fill="#4F3076"
           opacity={smooth((frame - 56) / 24)}
         >
           the capitals
@@ -119,7 +119,7 @@ const TheMap: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -142,7 +142,7 @@ const TheMap: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 96, 26),
         }}
       >
@@ -170,7 +170,7 @@ const CannotTell: React.FC = () => {
   const reveal = smooth((frame - 92) / 34);
 
   return (
-    <AbsoluteFill name="Cannot tell" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Cannot tell" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -185,18 +185,18 @@ const CannotTell: React.FC = () => {
                 width={780}
                 height={92}
                 rx={16}
-                fill="#24251F"
-                stroke={reveal > 0.4 && o.ok ? "#E0A458" : "#35342E"}
+                fill="#3C2854"
+                stroke={reveal > 0.4 && o.ok ? "#D4BCFF" : "#47325C"}
                 strokeWidth={4}
               />
-              <rect x={186} y={y + 26} width={40} height={40} rx={20} fill="#35342E" />
+              <rect x={186} y={y + 26} width={40} height={40} rx={20} fill="#47325C" />
               <text
                 x={252}
                 y={y + 60}
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={38}
-                fill="#898781"
+                fill="#8F829A"
               >
                 {o.label}
               </text>
@@ -207,7 +207,7 @@ const CannotTell: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={800}
                 fontSize={46}
-                fill={o.ok ? "#E0A458" : "#8A5A16"}
+                fill={o.ok ? "#D4BCFF" : "#7137B4"}
                 opacity={reveal}
               >
                 {o.ok ? "✓" : "?"}
@@ -229,7 +229,7 @@ const CannotTell: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -252,7 +252,7 @@ const CannotTell: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 116, 26),
         }}
       >
@@ -269,7 +269,7 @@ const ThatIsWhat: React.FC = () => {
     <AbsoluteFill
       name="That is what it is for"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -288,7 +288,7 @@ const ThatIsWhat: React.FC = () => {
           fontSize: 102,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -309,7 +309,7 @@ const ThatIsWhat: React.FC = () => {
           fontWeight: 700,
           fontSize: 60,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 34, 24),
           translate: interpolate(frame, [34, 66], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -327,7 +327,7 @@ const ThatIsWhat: React.FC = () => {
 export const V02Postcode: React.FC = () => (
   <AbsoluteFill
     name="V02 Postcode should not decide"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={162} name="The map">

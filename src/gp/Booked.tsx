@@ -15,27 +15,27 @@ export const Booked: React.FC = () => {
   const fidget = Math.sin(frame * 0.13) * settle;
 
   return (
-    <AbsoluteFill name="Booked the appointment" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Booked the appointment" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={0} y={1798} width={1080} height={12} fill="#191A17" />
+        <rect x={0} y={1798} width={1080} height={12} fill="#2B193D" />
 
         {/* Waiting room chairs */}
         {[150, 330, 510].map((x) => (
           <g key={x}>
-            <rect x={x} y={1620} width={150} height={26} rx={10} fill="#191A17" />
-            <rect x={x + 4} y={1450} width={26} height={172} rx={10} fill="#191A17" />
-            <rect x={x + 16} y={1646} width={22} height={152} rx={9} fill="#191A17" />
-            <rect x={x + 112} y={1646} width={22} height={152} rx={9} fill="#191A17" />
+            <rect x={x} y={1620} width={150} height={26} rx={10} fill="#2B193D" />
+            <rect x={x + 4} y={1450} width={26} height={172} rx={10} fill="#2B193D" />
+            <rect x={x + 16} y={1646} width={22} height={152} rx={9} fill="#2B193D" />
+            <rect x={x + 112} y={1646} width={22} height={152} rx={9} fill="#2B193D" />
           </g>
         ))}
 
         {/* The one who finally made the call */}
         <g transform={`translate(${404 + fidget * 5} 1574) scale(2.1)`}>
           <Adult
-            color="#B0632C"
+            color="#9660D8"
             armL={-64 + fidget * 6}
             armR={62 - fidget * 6}
             legL={-72}
@@ -45,9 +45,9 @@ export const Booked: React.FC = () => {
         </g>
 
         {/* Consulting room door */}
-        <rect x={790} y={1226} width={230} height={572} fill="#191A17" />
-        <rect x={812} y={1250} width={186} height={548} fill="#E9D6B4" />
-        <circle cx={840} cy={1520} r={13} fill="#191A17" />
+        <rect x={790} y={1226} width={230} height={572} fill="#2B193D" />
+        <rect x={812} y={1250} width={186} height={548} fill="#FFF0B5" />
+        <circle cx={840} cy={1520} r={13} fill="#2B193D" />
       </svg>
 
       <Interactive.Div
@@ -62,7 +62,7 @@ export const Booked: React.FC = () => {
           fontSize: 106,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -89,7 +89,7 @@ export const Booked: React.FC = () => {
           fontWeight: 500,
           fontSize: 56,
           lineHeight: 1.28,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [28, 52], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

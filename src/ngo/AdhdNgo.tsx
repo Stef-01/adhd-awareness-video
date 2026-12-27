@@ -994,7 +994,7 @@ const TheSwipe: React.FC = () => {
   const avatarCx = SWIPE_CARD.x + PAD + 48;
 
   return (
-    <AbsoluteFill name="The swipe" style={{ backgroundColor: T.ember }}>
+    <AbsoluteFill name="The swipe" style={{ backgroundColor: T.band }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -1027,7 +1027,7 @@ const TheSwipe: React.FC = () => {
                     fontFamily={slab}
                     fontWeight={700}
                     fontSize={TYPE.b1}
-                    fill={T.paper}
+                    fill={T.deep}
                   >
                     GP &middot; woman
                   </text>
@@ -1041,7 +1041,7 @@ const TheSwipe: React.FC = () => {
                       fontFamily={grotesk}
                       fontWeight={500}
                       fontSize={TYPE.b3}
-                      fill={T.tint}
+                      fill={T.deep}
                     >
                       {r}
                     </text>
@@ -1052,7 +1052,7 @@ const TheSwipe: React.FC = () => {
                     fontFamily={grotesk}
                     fontWeight={800}
                     fontSize={TYPE.h1}
-                    fill={T.band}
+                    fill={T.bronze}
                   >
                     $399
                   </text>
@@ -1068,7 +1068,7 @@ const TheSwipe: React.FC = () => {
         })}
       </svg>
 
-      <Line color={T.paper} at={128} size={TYPE.h1} top={480} centre name="Turn">
+      <Line color={T.deep} at={128} size={TYPE.h1} top={480} centre name="Turn">
         She picked one.
       </Line>
     </AbsoluteFill>
@@ -1454,7 +1454,7 @@ export const AdhdNgo: React.FC = () => {
           top: 0,
           width: 1080,
           height: 12,
-          backgroundColor: "rgba(25, 26, 23, 0.16)",
+          backgroundColor: "rgba(43, 25, 61, 0.16)",
         }}
       />
       <Interactive.Div

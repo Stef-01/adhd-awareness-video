@@ -24,7 +24,7 @@ const TheSample: React.FC = () => {
   const quiet = [16, 30];
 
   return (
-    <AbsoluteFill name="The sample" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The sample" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -42,7 +42,7 @@ const TheSample: React.FC = () => {
               opacity={smooth((frame - 8 - i * 2.2) / 20)}
             >
               <Kid
-                color={isQuiet ? "#8A5A16" : "#191A17"}
+                color={isQuiet ? "#7137B4" : "#2B193D"}
                 armL={isQuiet ? -4 : 40 + beat * 26}
                 armR={isQuiet ? 4 : -40 - beat * 26}
                 legL={isQuiet ? -5 : -22 * beat}
@@ -66,7 +66,7 @@ const TheSample: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -89,7 +89,7 @@ const TheSample: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 80, 26),
         }}
       >
@@ -117,7 +117,7 @@ const TheList: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="The list" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The list" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -128,7 +128,7 @@ const TheList: React.FC = () => {
           width={860}
           height={618}
           rx={26}
-          fill="#24251F"
+          fill="#3C2854"
           opacity={smooth((frame - 10) / 24)}
         />
 
@@ -145,7 +145,7 @@ const TheList: React.FC = () => {
                 opacity={1 - smooth((t - 0.55) / 0.4)}
               >
                 <Kid
-                  color="#E9D6B4"
+                  color="#FFF0B5"
                   armL={38 + beat * 22}
                   armR={-38 - beat * 22}
                   legL={-20 * beat}
@@ -160,12 +160,12 @@ const TheList: React.FC = () => {
                   height={46}
                   rx={8}
                   fill="none"
-                  stroke="#E0A458"
+                  stroke="#D4BCFF"
                   strokeWidth={6}
                 />
                 <path
                   d={`M ${175} ${y} L ${186} ${y + 12} L ${205} ${y - 14}`}
-                  stroke="#E0A458"
+                  stroke="#D4BCFF"
                   strokeWidth={8}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -177,7 +177,7 @@ const TheList: React.FC = () => {
                   fontFamily={grotesk}
                   fontWeight={600}
                   fontSize={44}
-                  fill="#FBFAF7"
+                  fill="#FFFDF8"
                 >
                   {item}
                 </text>
@@ -199,7 +199,7 @@ const TheList: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -222,7 +222,7 @@ const TheList: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 128, 26),
         }}
       >
@@ -238,7 +238,7 @@ const DidntCount: React.FC = () => {
   const sway = Math.sin(frame * 0.1);
 
   return (
-    <AbsoluteFill name="Did not count" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="Did not count" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -254,7 +254,7 @@ const DidntCount: React.FC = () => {
                 height={44}
                 rx={8}
                 fill="none"
-                stroke="#191A17"
+                stroke="#2B193D"
                 strokeWidth={6}
               />
               <rect
@@ -263,7 +263,7 @@ const DidntCount: React.FC = () => {
                 width={330 - ((i * 47) % 110)}
                 height={20}
                 rx={10}
-                fill="#191A17"
+                fill="#2B193D"
                 opacity={0.34}
               />
             </g>
@@ -275,7 +275,7 @@ const DidntCount: React.FC = () => {
           opacity={smooth((frame - 34) / 28)}
         >
           <Kid
-            color="#191A17"
+            color="#2B193D"
             armL={-4 + sway * 3}
             armR={4 - sway * 3}
             legL={-5}
@@ -298,7 +298,7 @@ const DidntCount: React.FC = () => {
           fontSize: 98,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -317,7 +317,7 @@ const DidntCount: React.FC = () => {
 export const D06WrittenWatchingBoys: React.FC = () => (
   <AbsoluteFill
     name="D06 The checklist was written watching boys"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={152} name="The sample">

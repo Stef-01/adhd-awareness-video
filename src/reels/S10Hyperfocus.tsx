@@ -129,10 +129,10 @@ const FourNumbers: React.FC = () => (
 );
 
 const SymptomBurden: React.FC = () => (
-  <AbsoluteFill name="Symptom burden" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Symptom burden" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>It travels with the symptom burden.</Beat>
-      <Sub at={44} color={T.paper} size={56}>
+      <Sub at={44} color={T.deep} size={56}>
         Not with achievement. And with flow — the thing it is always compared
         to — it barely correlates at all.
       </Sub>

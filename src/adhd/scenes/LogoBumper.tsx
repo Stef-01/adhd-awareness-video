@@ -20,7 +20,7 @@ export const LogoBumper: React.FC = () => {
     <AbsoluteFill
       name="Logo bumper"
       style={{
-        backgroundColor: "#E9D6B4",
+        backgroundColor: "#FFF0B5",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -33,7 +33,7 @@ export const LogoBumper: React.FC = () => {
       >
         <g transform={`translate(250 ${1566 + bobA * 13}) scale(2.6)`}>
           <Kid
-            color="#191A17"
+            color="#2B193D"
             armL={24 + bobA * 20}
             armR={-24 - bobA * 20}
             legL={9 - bobA * 8}
@@ -43,7 +43,7 @@ export const LogoBumper: React.FC = () => {
         </g>
         <g transform={`translate(840 ${1586 + bobB * 13}) scale(2.6)`}>
           <Kid
-            color="#B0632C"
+            color="#9660D8"
             armL={-20 - bobB * 19}
             armR={20 + bobB * 19}
             legL={-8 + bobB * 8}
@@ -73,8 +73,8 @@ export const LogoBumper: React.FC = () => {
       >
         <Logo
           size={430}
-          inkColor="#191A17"
-          squareColor="#B0632C"
+          inkColor="#2B193D"
+          squareColor="#9660D8"
           jitter={jitter}
           letterReveal={interpolate(frame, [8, 30], [0, 1], {
             extrapolateLeft: "clamp",

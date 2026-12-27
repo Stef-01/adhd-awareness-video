@@ -18,28 +18,28 @@ const Receipt: React.FC<{ rows: number; total: number }> = ({ rows, total }) => 
   const h = 250 + rows * 108 + total * 190;
   return (
     <g>
-      <rect x={230} y={860} width={620} height={h} fill="#FBFAF7" />
-      <text x={540} y={950} textAnchor="middle" fontFamily={slab} fontWeight={700} fontSize={44} fill="#191A17">
+      <rect x={230} y={860} width={620} height={h} fill="#FFFDF8" />
+      <text x={540} y={950} textAnchor="middle" fontFamily={slab} fontWeight={700} fontSize={44} fill="#2B193D">
         UNDIAGNOSED
       </text>
-      <rect x={274} y={992} width={532} height={5} fill="#C3C2B7" />
+      <rect x={274} y={992} width={532} height={5} fill="#CFC4B1" />
       {ITEMS.map((label, i) => {
         const on = Math.min(1, Math.max(0, rows - i));
         return (
           <g key={label} opacity={on}>
-            <text x={274} y={1080 + i * 108} fontFamily={grotesk} fontWeight={600} fontSize={38} fill="#191A17">
+            <text x={274} y={1080 + i * 108} fontFamily={grotesk} fontWeight={600} fontSize={38} fill="#2B193D">
               {label}
             </text>
-            <rect x={274} y={1104 + i * 108} width={532} height={3} fill="#E9D6B4" />
+            <rect x={274} y={1104 + i * 108} width={532} height={3} fill="#FFF0B5" />
           </g>
         );
       })}
       <g opacity={total}>
-        <rect x={274} y={1596} width={532} height={6} fill="#191A17" />
-        <text x={274} y={1682} fontFamily={grotesk} fontWeight={800} fontSize={54} fill="#191A17">
+        <rect x={274} y={1596} width={532} height={6} fill="#2B193D" />
+        <text x={274} y={1682} fontFamily={grotesk} fontWeight={800} fontSize={54} fill="#2B193D">
           TOTAL
         </text>
-        <text x={806} y={1690} textAnchor="end" fontFamily={grotesk} fontWeight={800} fontSize={72} fill="#B0632C">
+        <text x={806} y={1690} textAnchor="end" fontFamily={grotesk} fontWeight={800} fontSize={72} fill="#9660D8">
           years
         </text>
       </g>
@@ -50,7 +50,7 @@ const Receipt: React.FC<{ rows: number; total: number }> = ({ rows, total }) => 
 const Printing: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="Printing" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Printing" style={{ backgroundColor: "#2B193D" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         <Receipt rows={smooth((frame - 24) / 120) * 5} total={0} />
       </svg>
@@ -59,7 +59,7 @@ const Printing: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 108, lineHeight: 0.98,
-          letterSpacing: -4, color: "#FBFAF7",
+          letterSpacing: -4, color: "#FFFDF8",
           opacity: interpolate(frame, [0, 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 28], ["0px 28px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -73,7 +73,7 @@ const Printing: React.FC = () => {
 const TheTotal: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="The total" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The total" style={{ backgroundColor: "#FFF0B5" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
         <Receipt rows={5} total={smooth((frame - 30) / 40)} />
       </svg>
@@ -82,7 +82,7 @@ const TheTotal: React.FC = () => {
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 100, lineHeight: 0.99,
-          letterSpacing: -4, color: "#191A17",
+          letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -99,7 +99,7 @@ const NeverItemised: React.FC = () => {
     <AbsoluteFill
       name="Never itemised"
       style={{
-        backgroundColor: "#B0632C", display: "flex", flexDirection: "column",
+        backgroundColor: "#D4BCFF", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 90, paddingRight: 90, gap: 44,
       }}
     >
@@ -107,7 +107,7 @@ const NeverItemised: React.FC = () => {
         name="Beat"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 800, fontSize: 116,
-          lineHeight: 0.96, letterSpacing: -5, color: "#191A17",
+          lineHeight: 0.96, letterSpacing: -5, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           scale: interpolate(frame, [0, 34], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1), output: "perceptual-scale" }),
         }}
@@ -118,7 +118,7 @@ const NeverItemised: React.FC = () => {
         name="Sub"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 500, fontSize: 56,
-          lineHeight: 1.26, color: "#FBFAF7",
+          lineHeight: 1.26, color: "#4F3076",
           opacity: interpolate(frame, [30, 54], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [30, 62], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -130,7 +130,7 @@ const NeverItemised: React.FC = () => {
 };
 
 export const L04Receipt: React.FC = () => (
-  <AbsoluteFill name="L04 The bill you already pay" style={{ backgroundColor: "#191A17" }}>
+  <AbsoluteFill name="L04 The bill you already pay" style={{ backgroundColor: "#2B193D" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={140} name="Printing"><Printing /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />

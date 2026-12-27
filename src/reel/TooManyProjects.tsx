@@ -21,7 +21,7 @@ export const TooManyProjects: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Too many projects" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Too many projects" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -40,7 +40,7 @@ export const TooManyProjects: React.FC = () => {
                 cy={0}
                 r={74}
                 fill="none"
-                stroke="#191A17"
+                stroke="#2B193D"
                 strokeWidth={16}
                 opacity={0.22}
               />
@@ -49,7 +49,7 @@ export const TooManyProjects: React.FC = () => {
                 cy={0}
                 r={74}
                 fill="none"
-                stroke="#B0632C"
+                stroke="#9660D8"
                 strokeWidth={16}
                 strokeLinecap="round"
                 strokeDasharray={`${C * fill} ${C}`}
@@ -62,7 +62,7 @@ export const TooManyProjects: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={700}
                 fontSize={32}
-                fill="#6D3F1F"
+                fill="#4F3076"
               >
                 {p.label}
               </text>
@@ -83,7 +83,7 @@ export const TooManyProjects: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -110,7 +110,7 @@ export const TooManyProjects: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [24, 48], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -139,7 +139,7 @@ export const TooManyProjects: React.FC = () => {
           fontSize: 72,
           lineHeight: 1.06,
           letterSpacing: -2,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [138, 160], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

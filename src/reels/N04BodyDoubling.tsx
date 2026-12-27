@@ -43,14 +43,14 @@ const Alone: React.FC = () => {
   const done = smooth(frame / 60) * 0.04;
 
   return (
-    <AbsoluteFill name="Alone" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Alone" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <Desk x={540} ink="#191A17" sway={sway} />
-        <rect x={BAR_X} y={BAR_Y} width={BAR_W} height={40} rx={20} fill="#DFDDD6" />
-        <rect x={BAR_X} y={BAR_Y} width={BAR_W * done} height={40} rx={20} fill="#B0632C" />
+        <Desk x={540} ink="#2B193D" sway={sway} />
+        <rect x={BAR_X} y={BAR_Y} width={BAR_W} height={40} rx={20} fill="#EBE4D4" />
+        <rect x={BAR_X} y={BAR_Y} width={BAR_W * done} height={40} rx={20} fill="#9660D8" />
         <text
           x={BAR_X + BAR_W}
           y={BAR_Y + 84}
@@ -58,7 +58,7 @@ const Alone: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#8A5A16"
+          fill="#7137B4"
           opacity={smooth((frame - 40) / 24)}
         >
           ninety minutes in
@@ -77,7 +77,7 @@ const Alone: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -101,18 +101,18 @@ const SomeoneElse: React.FC = () => {
   const done = 0.04 + smooth((frame - 44) / 92) * 0.74;
 
   return (
-    <AbsoluteFill name="Someone else" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Someone else" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <Desk x={366} ink="#FBFAF7" sway={sway} />
+        <Desk x={366} ink="#FFFDF8" sway={sway} />
         <g opacity={arrive} transform={`translate(${(1 - arrive) * 120} 0)`}>
-          <Desk x={764} ink="#E0A458" sway={Math.sin(frame * 0.11 + 1.6)} />
+          <Desk x={764} ink="#D4BCFF" sway={Math.sin(frame * 0.11 + 1.6)} />
         </g>
 
-        <rect x={BAR_X} y={BAR_Y} width={BAR_W} height={40} rx={20} fill="#35342E" />
-        <rect x={BAR_X} y={BAR_Y} width={BAR_W * done} height={40} rx={20} fill="#E0A458" />
+        <rect x={BAR_X} y={BAR_Y} width={BAR_W} height={40} rx={20} fill="#47325C" />
+        <rect x={BAR_X} y={BAR_Y} width={BAR_W * done} height={40} rx={20} fill="#D4BCFF" />
         <text
           x={BAR_X + BAR_W}
           y={BAR_Y + 84}
@@ -120,7 +120,7 @@ const SomeoneElse: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#898781"
+          fill="#8F829A"
           opacity={smooth((frame - 68) / 24)}
         >
           same task, same room, someone else in it
@@ -139,7 +139,7 @@ const SomeoneElse: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -162,7 +162,7 @@ const SomeoneElse: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 120, 26),
         }}
       >
@@ -179,7 +179,7 @@ const NotACrutch: React.FC = () => {
     <AbsoluteFill
       name="Not a crutch"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -198,7 +198,7 @@ const NotACrutch: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.97,
           letterSpacing: -5,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.91, 1], {
             extrapolateLeft: "clamp",
@@ -219,7 +219,7 @@ const NotACrutch: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 30, 24),
           translate: interpolate(frame, [30, 62], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -235,7 +235,7 @@ const NotACrutch: React.FC = () => {
 };
 
 export const N04BodyDoubling: React.FC = () => (
-  <AbsoluteFill name="N04 Body doubling" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="N04 Body doubling" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={146} name="Alone">
         <Alone />

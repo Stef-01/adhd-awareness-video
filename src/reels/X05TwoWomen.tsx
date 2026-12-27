@@ -150,13 +150,13 @@ const TheReveal: React.FC = () => {
 
 /** Beat 4. Her words, in the moment it happened. */
 const TheMoment: React.FC = () => (
-  <AbsoluteFill name="The moment" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="The moment" style={{ backgroundColor: T.band }}>
     <Payoff gap={30}>
       <Beat color={T.ink} size={66}>
         &ldquo;Getting that diagnosis is a huge validation that you&rsquo;re not
         dumb.&rdquo;
       </Beat>
-      <Sub at={30} color={T.paper} size={40}>
+      <Sub at={30} color={T.deep} size={40}>
         Geraldine Hickey
       </Sub>
     </Payoff>

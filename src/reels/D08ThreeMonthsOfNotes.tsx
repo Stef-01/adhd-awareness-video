@@ -47,7 +47,7 @@ const TheQuiz: React.FC = () => {
   const tip = smooth((frame - 152) / 46);
 
   return (
-    <AbsoluteFill name="The quiz" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The quiz" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -62,7 +62,7 @@ const TheQuiz: React.FC = () => {
             width={720}
             height={440}
             rx={28}
-            fill="#FBFAF7"
+            fill="#FFFDF8"
             opacity={smooth((frame - 8) / 24)}
           />
           <text
@@ -72,7 +72,7 @@ const TheQuiz: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={600}
             fontSize={38}
-            fill="#8A5A16"
+            fill="#7137B4"
             opacity={smooth((frame - 20) / 24)}
           >
             your score
@@ -85,7 +85,7 @@ const TheQuiz: React.FC = () => {
             fontWeight={800}
             fontSize={150}
             letterSpacing={-6}
-            fill="#191A17"
+            fill="#2B193D"
             opacity={smooth((frame - 30) / 24)}
           >
             41 / 54
@@ -97,7 +97,7 @@ const TheQuiz: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={500}
             fontSize={38}
-            fill="#6D3F1F"
+            fill="#4F3076"
             opacity={smooth((frame - 44) / 24)}
           >
             &ldquo;high likelihood&rdquo;
@@ -117,7 +117,7 @@ const TheQuiz: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -140,7 +140,7 @@ const TheQuiz: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 118, 26),
         }}
       >
@@ -155,7 +155,7 @@ const TheNotes: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="The notes" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The notes" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -167,7 +167,7 @@ const TheNotes: React.FC = () => {
             cx={GX + Math.floor(i / DAYS) * CW}
             cy={GY + (i % DAYS) * CH}
             r={5}
-            fill="#35342E"
+            fill="#47325C"
             opacity={smooth((frame - 6) / 22)}
           />
         ))}
@@ -183,7 +183,7 @@ const TheNotes: React.FC = () => {
               cx={x}
               cy={y}
               r={17}
-              fill="#E0A458"
+              fill="#D4BCFF"
               opacity={smooth((frame - 26 - i * 2.4) / 20)}
             />
           );
@@ -195,7 +195,7 @@ const TheNotes: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#898781"
+          fill="#8F829A"
           opacity={smooth((frame - 40) / 24)}
         >
           week one
@@ -207,7 +207,7 @@ const TheNotes: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={600}
           fontSize={32}
-          fill="#898781"
+          fill="#8F829A"
           opacity={smooth((frame - 54) / 24)}
         >
           week twelve
@@ -226,7 +226,7 @@ const TheNotes: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -249,7 +249,7 @@ const TheNotes: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.14,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 96, 26),
           translate: interpolate(frame, [96, 128], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -273,7 +273,7 @@ const ThePattern: React.FC = () => {
   const snap = smooth((frame - 18) / 44);
 
   return (
-    <AbsoluteFill name="The pattern" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="The pattern" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -287,7 +287,7 @@ const ThePattern: React.FC = () => {
             width={68}
             height={DAYS * CH + 32}
             rx={16}
-            fill="#191A17"
+            fill="#2B193D"
             opacity={0.2 * smooth((frame - 62) / 30)}
           />
         ))}
@@ -303,7 +303,7 @@ const ThePattern: React.FC = () => {
               cx={tx + wob(i, 1) * 22 * (1 - snap)}
               cy={ty + wob(i, 2) * 18 * (1 - snap)}
               r={17}
-              fill="#191A17"
+              fill="#2B193D"
             />
           );
         })}
@@ -321,7 +321,7 @@ const ThePattern: React.FC = () => {
           fontSize: 98,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 60, 24),
           scale: interpolate(frame, [60, 94], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -340,7 +340,7 @@ const ThePattern: React.FC = () => {
 export const D08ThreeMonthsOfNotes: React.FC = () => (
   <AbsoluteFill
     name="D08 Three months of notes"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={150} name="The quiz">

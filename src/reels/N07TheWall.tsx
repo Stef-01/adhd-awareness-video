@@ -108,10 +108,10 @@ const TheWall: React.FC = () => {
 };
 
 const ChangesTheWeek: React.FC = () => (
-  <AbsoluteFill name="Changes the week" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Changes the week" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>That is what changes the week.</Beat>
-      <Sub at={44} color={T.paper} size={58}>
+      <Sub at={44} color={T.deep} size={58}>
         Not the concentration.
       </Sub>
     </Payoff>

@@ -20,7 +20,7 @@ const Clipboard: React.FC<{ ticks: number[]; board: string }> = ({
 }) => (
   <g>
     <rect x={130} y={820} width={600} height={820} rx={22} fill={board} />
-    <rect x={158} y={856} width={544} height={748} rx={10} fill="#FBFAF7" />
+    <rect x={158} y={856} width={544} height={748} rx={10} fill="#FFFDF8" />
     <rect x={370} y={794} width={120} height={46} rx={14} fill={board} />
     {ticks.map((t, i) => (
       <g key={i}>
@@ -40,12 +40,12 @@ const Clipboard: React.FC<{ ticks: number[]; board: string }> = ({
           width={360 - ((i * 53) % 130)}
           height={20}
           rx={10}
-          fill="#DAD3C2"
+          fill="#EBE4D4"
         />
         <g transform={`translate(224 ${950 + i * 118}) scale(${t})`}>
           <path
             d="M -16 1 L -5 13 L 17 -13"
-            stroke="#B0632C"
+            stroke="#9660D8"
             strokeWidth={9}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -62,15 +62,15 @@ const TheForm: React.FC = () => {
   const settle = smooth(frame / 26);
 
   return (
-    <AbsoluteFill name="The form" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The form" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="-135 20 1350 2400"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <Clipboard board="#191A17" ticks={[0, 0, 0, 0, 0, 0]} />
+        <Clipboard board="#2B193D" ticks={[0, 0, 0, 0, 0, 0]} />
         <g transform={`translate(890 ${1590 + Math.sin(frame * 0.2) * 8 * settle}) scale(2.0)`}>
           <Kid
-            color="#191A17"
+            color="#2B193D"
             armL={20 + Math.sin(frame * 0.2) * 14 * settle}
             armR={-20 - Math.sin(frame * 0.2) * 14 * settle}
             legL={8}
@@ -92,7 +92,7 @@ const TheForm: React.FC = () => {
           fontSize: 108,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 14], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -117,7 +117,7 @@ const Recognition: React.FC = () => {
   const seen = smooth((frame - 112) / 30);
 
   return (
-    <AbsoluteFill name="Recognition" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Recognition" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="-135 20 1350 2400"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -126,24 +126,24 @@ const Recognition: React.FC = () => {
             at screen y 619, under a headline that ran to 650. */}
         <g transform="translate(0 150)">
           <Clipboard
-            board="#E9D6B4"
+            board="#FFF0B5"
             ticks={[0, 1, 2, 3, 4, 5].map((i) => smooth((frame - (10 + i * 17)) / 14))}
           />
         </g>
         <g transform={`translate(830 ${1596 + Math.sin(frame * 0.2) * 7 * settle}) scale(1.7)`}>
-          <Kid color="#E9D6B4" armL={18} armR={-18} legL={7} legR={-7} />
+          <Kid color="#FFF0B5" armL={18} armR={-18} legL={7} legR={-7} />
         </g>
         <g
           transform={`translate(968 ${1572 + Math.sin(frame * 0.18 + 1.4) * 7 * settle}) scale(1.7)`}
           opacity={smooth((frame - 50) / 34)}
         >
-          <Adult color="#E9D6B4" armL={12} armR={-12} legL={5} legR={-5} />
+          <Adult color="#FFF0B5" armL={12} armR={-12} legL={5} legR={-5} />
         </g>
         <g
           transform={`translate(968 ${1572 + Math.sin(frame * 0.18 + 1.4) * 7 * settle}) scale(1.7)`}
           opacity={seen}
         >
-          <Adult color="#E0A458" armL={12} armR={-12} legL={5} legR={-5} />
+          <Adult color="#D4BCFF" armL={12} armR={-12} legL={5} legR={-5} />
         </g>
       </svg>
 
@@ -151,10 +151,10 @@ const Recognition: React.FC = () => {
           wrapped to four lines and ran to 650, so it collided with the turn and
           with the clipboard behind it. A flex stack cannot do that. */}
       <Copy>
-        <Beat color="#FBFAF7">
+        <Beat color="#FFFDF8">
           Halfway down, you stopped reading about them.
         </Beat>
-        <Turn at={116} color="#E0A458">
+        <Turn at={116} color="#D4BCFF">
           Every answer was about you.
         </Turn>
       </Copy>
@@ -166,7 +166,7 @@ const HowCommon: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="How common" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="How common" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="-135 20 1350 2400"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -180,7 +180,7 @@ const HowCommon: React.FC = () => {
               opacity={pop}
             >
               <Adult
-                color={i === 2 ? "#191A17" : "#9C4E1E"}
+                color={i === 2 ? "#2B193D" : "#7137B4"}
                 armL={12}
                 armR={-12}
                 legL={5}
@@ -203,7 +203,7 @@ const HowCommon: React.FC = () => {
           fontSize: 100,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 16], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -224,7 +224,7 @@ const HowCommon: React.FC = () => {
 
 export const D04Recognise: React.FC = () => {
   return (
-    <AbsoluteFill name="D04 Diagnosed after your child" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="D04 Diagnosed after your child" style={{ backgroundColor: "#FFF0B5" }}>
       <TransitionSeries>
         <TransitionSeries.Sequence durationInFrames={91} name="The form">
           <TheForm />

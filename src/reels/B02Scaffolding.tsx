@@ -25,12 +25,12 @@ const TheScaffold: React.FC = () => {
   const sway = Math.sin(frame * 0.09);
 
   return (
-    <AbsoluteFill name="The scaffold" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The scaffold" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <line x1={70} y1={FLOOR} x2={1010} y2={FLOOR} stroke="#191A17" strokeWidth={7} />
+        <line x1={70} y1={FLOOR} x2={1010} y2={FLOOR} stroke="#2B193D" strokeWidth={7} />
 
         {PROPS.map((label, i) => {
           const up = smooth((frame - 20 - i * 18) / 30);
@@ -43,7 +43,7 @@ const TheScaffold: React.FC = () => {
                 width={30}
                 height={(FLOOR - DECK) * up}
                 rx={8}
-                fill="#8A5A16"
+                fill="#7137B4"
               />
               <text
                 x={x}
@@ -52,7 +52,7 @@ const TheScaffold: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={32}
-                fill="#6D3F1F"
+                fill="#4F3076"
               >
                 {label}
               </text>
@@ -66,7 +66,7 @@ const TheScaffold: React.FC = () => {
           width={790}
           height={24}
           rx={10}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 70) / 26)}
         />
 
@@ -75,7 +75,7 @@ const TheScaffold: React.FC = () => {
           opacity={smooth((frame - 84) / 28)}
         >
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={10}
             armR={-10}
             legL={5}
@@ -97,7 +97,7 @@ const TheScaffold: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -120,7 +120,7 @@ const TheScaffold: React.FC = () => {
           fontWeight: 700,
           fontSize: 66,
           lineHeight: 1.12,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: IN(frame, 74, 26),
           translate: interpolate(frame, [74, 106], ["0px 22px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -150,12 +150,12 @@ const TheLoad: React.FC = () => {
   const sag = bow * 16 + gone(0) * 30 + gone(1) * 40;
 
   return (
-    <AbsoluteFill name="The load" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The load" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <line x1={70} y1={FLOOR} x2={1010} y2={FLOOR} stroke="#898781" strokeWidth={7} />
+        <line x1={70} y1={FLOOR} x2={1010} y2={FLOOR} stroke="#8F829A" strokeWidth={7} />
 
         {PROPS.map((label, i) => {
           const g = gone(i);
@@ -169,7 +169,7 @@ const TheLoad: React.FC = () => {
                 width={30}
                 height={FLOOR - DECK}
                 rx={8}
-                fill={g > 0.5 ? "#63381A" : "#E0A458"}
+                fill={g > 0.5 ? "#4F3076" : "#D4BCFF"}
                 transform={`rotate(${lean} ${x} ${FLOOR})`}
               />
             </g>
@@ -182,7 +182,7 @@ const TheLoad: React.FC = () => {
           width={790}
           height={24}
           rx={10}
-          fill="#FBFAF7"
+          fill="#FFFDF8"
         />
 
         {LOAD.map((label, i) => {
@@ -196,8 +196,8 @@ const TheLoad: React.FC = () => {
                 width={372}
                 height={h}
                 rx={12}
-                fill="#24251F"
-                stroke="#898781"
+                fill="#3C2854"
+                stroke="#8F829A"
                 strokeWidth={3}
               />
               <text
@@ -207,7 +207,7 @@ const TheLoad: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={30}
-                fill="#E9D6B4"
+                fill="#FFF0B5"
               >
                 {label}
               </text>
@@ -228,7 +228,7 @@ const TheLoad: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -251,7 +251,7 @@ const TheLoad: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 132, 26),
         }}
       >
@@ -268,7 +268,7 @@ const NothingChanged: React.FC = () => {
     <AbsoluteFill
       name="Nothing changed"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -287,7 +287,7 @@ const NothingChanged: React.FC = () => {
           fontSize: 108,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -308,7 +308,7 @@ const NothingChanged: React.FC = () => {
           fontWeight: 700,
           fontSize: 66,
           lineHeight: 1.12,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 32, 24),
           translate: interpolate(frame, [32, 64], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -326,7 +326,7 @@ const NothingChanged: React.FC = () => {
 export const B02Scaffolding: React.FC = () => (
   <AbsoluteFill
     name="B02 You didn't grow out of it"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={158} name="The scaffold">

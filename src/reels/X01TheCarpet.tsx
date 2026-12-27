@@ -29,7 +29,7 @@ const Carpet: React.FC = () => {
   const becomes = smooth((frame - 206) / 44);
 
   return (
-    <AbsoluteFill name="The carpet" style={{ backgroundColor: T.muted }}>
+    <AbsoluteFill name="The carpet" style={{ backgroundColor: "#756888" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -89,7 +89,7 @@ const Carpet: React.FC = () => {
 export const X01TheCarpet: React.FC = () => (
   <PersonReel
     code="X01"
-    ground={T.muted}
+    ground="#756888"
     artefact={<Carpet />}
     hook="A boy sprays deodorant on his shoe and sets it alight. The classroom carpet catches."
     hookColor={T.paper}

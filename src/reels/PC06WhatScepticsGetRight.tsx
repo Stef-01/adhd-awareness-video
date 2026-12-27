@@ -118,12 +118,12 @@ const FourThings: React.FC = () => {
 };
 
 const NoneOfThat: React.FC = () => (
-  <AbsoluteFill name="None of that" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="None of that" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={80}>
         None of that is evidence the condition is not real.
       </Beat>
-      <Sub at={52} color={T.paper} size={52}>
+      <Sub at={52} color={T.deep} size={52}>
         Properly made, ADHD diagnoses ranked among the most reliable of the
         childhood-onset disorders in the DSM-5 field trials.
       </Sub>

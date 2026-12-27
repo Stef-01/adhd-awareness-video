@@ -187,7 +187,7 @@ const AndYet: React.FC = () => {
     <AbsoluteFill
       name="And yet"
       style={{
-        backgroundColor: T.ember,
+        backgroundColor: T.band,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -205,7 +205,7 @@ const AndYet: React.FC = () => {
           fontWeight: 700,
           fontSize: 54,
           lineHeight: 1.18,
-          color: T.soft,
+          color: T.deep,
           opacity: IN(frame, 0, 18),
         }}
       >
@@ -242,7 +242,7 @@ const AndYet: React.FC = () => {
           fontWeight: 700,
           fontSize: 54,
           lineHeight: 1.18,
-          color: T.paper,
+          color: T.deep,
           opacity: IN(frame, 60, 22),
         }}
       >

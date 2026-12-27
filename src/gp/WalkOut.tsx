@@ -18,7 +18,7 @@ export const WalkOut: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="What you walk out with" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="What you walk out with" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -33,7 +33,7 @@ export const WalkOut: React.FC = () => {
                 width={12 + 60 * inn}
                 height={110}
                 rx={6}
-                fill="#191A17"
+                fill="#2B193D"
               />
               <text
                 x={112}
@@ -41,7 +41,7 @@ export const WalkOut: React.FC = () => {
                 fontFamily={slab}
                 fontWeight={700}
                 fontSize={54}
-                fill="#B0632C"
+                fill="#D4BCFF"
                 opacity={inn}
               >
                 {`0${i + 1}`}
@@ -65,7 +65,7 @@ export const WalkOut: React.FC = () => {
             fontSize: 72,
             lineHeight: 1.06,
             letterSpacing: -2,
-            color: "#191A17",
+            color: "#2B193D",
             opacity: interpolate(frame, [o.start + 10, o.start + 32], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -99,7 +99,7 @@ export const WalkOut: React.FC = () => {
           fontSize: 112,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -126,7 +126,7 @@ export const WalkOut: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [140, 164], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

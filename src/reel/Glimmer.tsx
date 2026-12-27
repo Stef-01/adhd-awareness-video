@@ -25,7 +25,7 @@ export const Glimmer: React.FC = () => {
   const lit = Math.max(...SPARKS.map(flare));
 
   return (
-    <AbsoluteFill name="The glimmer" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The glimmer" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -35,7 +35,7 @@ export const Glimmer: React.FC = () => {
           if (f <= 0.001) return null;
           return (
             <g key={t0}>
-              <circle cx={540} cy={1170} r={130 + f * 190} fill="#E9D6B4" opacity={f * 0.1} />
+              <circle cx={540} cy={1170} r={130 + f * 190} fill="#FFF0B5" opacity={f * 0.1} />
               {Array.from({ length: 12 }, (_, k) => {
                 const a = (k / 12) * Math.PI * 2;
                 const r1 = 74 + f * 52;
@@ -47,21 +47,21 @@ export const Glimmer: React.FC = () => {
                     y1={1170 + Math.sin(a) * r1}
                     x2={540 + Math.cos(a) * r2}
                     y2={1170 + Math.sin(a) * r2}
-                    stroke="#E9D6B4"
+                    stroke="#FFF0B5"
                     strokeWidth={11}
                     strokeLinecap="round"
                     opacity={f * 0.85}
                   />
                 );
               })}
-              <circle cx={540} cy={1170} r={26 + f * 40} fill="#E9D6B4" opacity={f} />
+              <circle cx={540} cy={1170} r={26 + f * 40} fill="#FFF0B5" opacity={f} />
             </g>
           );
         })}
 
         <g transform={`translate(540 ${1700 + breath * 4}) scale(2.3)`}>
           <Adult
-            color="#2F2E29"
+            color="#40295A"
             armL={11}
             armR={-11}
             legL={5}
@@ -71,7 +71,7 @@ export const Glimmer: React.FC = () => {
         </g>
         <g transform={`translate(540 ${1700 + breath * 4}) scale(2.3)`} opacity={lit}>
           <Adult
-            color="#E9D6B4"
+            color="#FFF0B5"
             armL={11}
             armR={-11}
             legL={5}
@@ -93,7 +93,7 @@ export const Glimmer: React.FC = () => {
           fontSize: 108,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -120,7 +120,7 @@ export const Glimmer: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [28, 50, 158, 176], [0, 1, 1, 0], {
             extrapolateRight: "clamp",
             extrapolateLeft: "clamp",
@@ -148,7 +148,7 @@ export const Glimmer: React.FC = () => {
           fontSize: 76,
           lineHeight: 1.08,
           letterSpacing: -2,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: interpolate(frame, [180, 200], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

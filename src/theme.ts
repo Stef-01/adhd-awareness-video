@@ -1,86 +1,73 @@
 /**
- * ADHDme. brand tokens — measured from https://www.adhdme.au/ on 30 Aug 2026.
+ * ADHDme. brand tokens: the "Custard lilac" palette with the butterfly logo,
+ * the same as adhdme.au since 27 Dec 2026 (DESIGN.md in Stef-01/revamped-adhd.me).
  *
- * Every value below was read off the live stylesheet
- * (`/_next/static/css/5400f26ffe5092b5.css`, authored custom properties) or off
- * the inline hero artwork, not eyeballed from a screenshot. The CSS variable it
- * came from is named next to each one. Derived values are marked `derived` and
- * exist only where the site has no token at that step of the ramp.
+ * The brand's own colours are ink #2B193D, purple #7137B4, lilac #D4BCFF, pale
+ * lilac #EFE8FF, custard #FFF0B5 and peach #F4D1BC. Values marked `derived` are
+ * steps between them, for reel type and artwork that needs a step the site has
+ * no colour for.
  *
- * This replaces the old three-hex campaign palette
- * (yellow #F2C718 / ink #1A1A1A / orange #E8492A).
+ * THE NAMES ARE ROLES, NOT HUES. They come from the first set (sand, ember,
+ * bronze, petrol) and hundreds of reels use them, so they stayed when the
+ * colours changed: `tint` is the light ground, `ember` the purple accent, `band`
+ * the accent on dark and the lilac ground, `blue` the second accent beside `ember`.
+ *
+ * GO EASY ON PURPLE (owner, 27 Dec 2026). It is for accents: text, marks and
+ * small shapes. No scene has a full purple ground; the lilac one takes ink type.
  */
 
 export const T = {
   // Surfaces --------------------------------------------------------------
-  paper: "#FBFAF7", // --paper      page ground
-  soft: "#F7EFE3", // --accent-soft warm wash
-  tint: "#E9D6B4", // --accent-tint warm sand — the campaign's light ground
-  stone: "#EEECE5", // --stone
-  line: "#DFDDD6", // --line        hairline
+  paper: "#FFFDF8", // page ground, and light type on dark
+  soft: "#FFF6D3", // light custard
+  tint: "#FFF0B5", // custard: the brand's light ground
+  stone: "#F7F1E1", // the quiet light ground
+  peach: "#F4D1BC", // the warm ground
+  line: "#EBE4D4", // hairline
 
   // Ink -------------------------------------------------------------------
-  ink: "#191A17", // --ink / --ground
-  sInk: "#1F221C", // --s-ink       panel one step off ink
-  panel: "#24251F", // derived       raised panel on ink
-  scrim: "#100C09", // hero scrim    the blackest black on the site
+  ink: "#2B193D",
+  sInk: "#33204A", // derived  panel one step off ink
+  panel: "#3C2854", // derived  raised panel on ink
+  scrim: "#1C0F2B", // derived  the darkest value in the set
 
-  // Warm ramp -------------------------------------------------------------
-  glow: "#F2A659", // --hero-glow
-  band: "#E0A458", // --on-band     amber that carries text on dark ground
-  mid: "#B98436", // --accent-mid
-  orange: "#DB772F", // --hero-orange-deep
-  ember: "#B0632C", // hero art, middle hill — the campaign's hot ground
-  bronze: "#8A5A16", // --accent      the brand's action colour
-  deep: "#6D3F1F", // hero art, back hill
+  // Accents ---------------------------------------------------------------
+  glow: "#F4D1BC", // peach, for paper notes and small lights
+  band: "#D4BCFF", // lilac: the accent that carries text on dark ground
+  mid: "#A678DE", // derived
+  orange: "#C4704B", // derived  deep peach
+  ember: "#9660D8", // derived  the accent on custard, and on ink
+  violet: "#8450C6", // derived  the accent that reads on every light ground AND on ink panels
+  bronze: "#7137B4", // purple: accent type on light grounds
+  deep: "#4F3076", // derived  dark purple type on light grounds
 
   // Neutrals --------------------------------------------------------------
-  axis: "#C3C2B7", // --chart-axis
-  grey: "#898781", // --chart-tick
-  muted: "#696B65", // --muted
-  slate: "#52514E", // --chart-end-label
+  axis: "#CFC4B1",
+  grey: "#8F829A",
+  muted: "#5E5269",
+  slate: "#4C3F58",
 
-  // The secondary theme's neutrals ------------------------------------------
-  // adhdme.au also has an `--s-*` set. Its neutrals are useful; its claret and
-  // rose accents (--s-accent #8B263E, --s-accent-soft #F3E2E6) were tried as
-  // colourways on 30 Aug 2026 and rejected — the pink read badly against the
-  // rest of the system. Deliberately not re-exported, so nobody reaches for
-  // them again by accident.
-  sPaper: "#F7F3EA", // --s-paper       (sInk is declared with the other inks above)
-  sMuted: "#63665D", // --s-muted
-  sLine: "#E0DDD2", // --s-line
+  // The secondary neutrals
+  sPaper: "#FAF5E7", // (sInk is declared with the other inks above)
+  sMuted: "#5E5269",
+  sLine: "#EBE4D4",
 
-  // Cool ---------------------------------------------------------------------
-  // The site's hero artwork has blue hills at #6F89C3 / #5C78B6. Taken literally
-  // they were wrong here: chroma 90 against a palette whose warm tones sit at 53
-  // (tint) fought everything, and the cornflower landed at 1.03 against ember —
-  // a flat cut between two grounds. These are the same hue pulled toward petrol
-  // and desaturated to chroma 40, which sits with the bronzes and, as a bonus,
-  // clears AA-body for light type instead of only AA-large.
-  blue: "#6E8E96", // lighter partner — an accent on the dark ground (4.97 on ink)
-  blueDeep: "#3E5A66", // the cool ground. paper 7.04 · tint 5.16 · band 3.36
-  blueInk: "#23383F", // recessed detail — unlit indicators, things not yet on
-  blueMist: "#8FA8B0", // the quiet tone on a blue ground (2.94)
-  bluePanel: "#334E59", // raised panel (1.20)
+  // The second accent, and the deep ground ------------------------------------
+  // `blue` sits beside `ember` wherever a reel compares two things, so it has to
+  // differ from it in hue, not only in depth: deep peach against purple.
+  blue: "#C4704B",
+  blueDeep: "#4F3076", // the deep ground
+  blueInk: "#2F1B49", // recessed detail: unlit indicators, things not yet on
+  blueMist: "#B9A5D6", // the quiet tone on the deep ground
+  bluePanel: "#5F3E88", // raised panel on the deep ground
 
-  // Green ---------------------------------------------------------------------
-  // Added 1 Sep 2026 for the pattern-card device (docs/adhdme-reel-slate-4.md).
-  // The recon's highest-sending post pairs a red "what this looks like" panel
-  // with a green "what helps" panel, and we had no green at all.
-  //
-  // Derived the same way the blues were: pulled off pure green toward sage and
-  // held to a low chroma so it sits with the bronzes instead of shouting over
-  // them. A saturated green next to ember would read as a traffic light, which
-  // is the one thing these panels must not look like — the ✗ panel is not a
-  // warning, it is a description.
-  //
-  // The two washes are only ~1.1 against stone, which is deliberate and is why
-  // PatternCard strokes them. They separate by hue, not by luminance, exactly as
-  // the panels in the recon do against white.
-  sage: "#8FA88C", // light green for the dark ground (6.78 on ink)
-  sageDeep: "#4E6650", // the green that carries text on a light ground
-  sageWash: "#DCE8D8", // the ✓ panel ground (sageDeep on it, 4.96)
-  emberWash: "#F3DFD0", // the ✗ panel ground (deep on it, 6.84)
+  // The pattern card's two panels ----------------------------------------------
+  // "What this looks like" is peach and "what helps" is pale lilac. They separate
+  // by hue, not by luminance, which is why PatternCard strokes them.
+  sage: "#D4BCFF", // the helping colour on the dark ground
+  sageDeep: "#4F3076", // the one that carries text on a light ground
+  sageWash: "#EFE8FF", // the ✓ panel ground
+  emberWash: "#FBE6DA", // the ✗ panel ground
 } as const;
 
 /**
@@ -88,8 +75,9 @@ export const T = {
  * Reel type is 44–100px, so AA-large (3.0) is the operative floor; captions
  * and disclaimers are held to AA-body (4.5).
  *
- *   ink   on tint    12.3    paper on ink      16.8    tint  on ink   12.3
- *   deep  on tint     6.2    band  on ink       8.6    grey  on ink    4.9
- *   bronze on tint    4.1    ember on ink       3.9    paper on ember  4.3
- *   ember on tint     3.2    soft  on ember     3.9    ink   on ember  3.9
+ *      ink on tint     14.0     paper on ink      15.8       ink on band      9.5
+ *     deep on tint      9.1      band on ink       9.5      deep on band      6.2
+ *   bronze on tint      6.3      grey on ink       4.5    violet on band      3.2
+ *    ember on tint      3.7     ember on ink       3.8    violet on ink       3.0
+ *      ink on peach    11.2    violet on peach     3.7     paper on blueDeep 10.2
  */

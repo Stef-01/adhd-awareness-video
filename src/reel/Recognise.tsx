@@ -19,7 +19,7 @@ export const Recognise: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Recognise" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Recognise" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -28,10 +28,10 @@ export const Recognise: React.FC = () => {
           const tick = smooth((frame - it.start) / 18);
           return (
             <g key={it.label} transform={`translate(140 ${it.y}) scale(${tick})`}>
-              <circle cx={0} cy={0} r={46} fill="#B0632C" />
+              <circle cx={0} cy={0} r={46} fill="#9660D8" />
               <path
                 d="M -20 2 L -6 18 L 22 -16"
-                stroke="#E9D6B4"
+                stroke="#FFF0B5"
                 strokeWidth={11}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -55,7 +55,7 @@ export const Recognise: React.FC = () => {
             fontWeight: 700,
             fontSize: 56,
             lineHeight: 1.2,
-            color: "#191A17",
+            color: "#2B193D",
             opacity: interpolate(frame, [it.start + 6, it.start + 26], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -89,7 +89,7 @@ export const Recognise: React.FC = () => {
           fontSize: 116,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -116,7 +116,7 @@ export const Recognise: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [108, 130], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

@@ -129,10 +129,10 @@ const TwoLines: React.FC = () => {
 };
 
 const TheRiseIsDetection: React.FC = () => (
-  <AbsoluteFill name="Detection" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Detection" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>The rise is detection.</Beat>
-      <Sub at={44} color={T.paper} size={56}>
+      <Sub at={44} color={T.deep} size={56}>
         Mostly adults. Mostly women. And it does not vary by country, which is
         also the end of the &ldquo;American cultural construct&rdquo; argument.
       </Sub>

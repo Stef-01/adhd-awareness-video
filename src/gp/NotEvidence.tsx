@@ -18,7 +18,7 @@ export const NotEvidence: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Not evidence against you" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Not evidence against you" style={{ backgroundColor: "#2B193D" }}>
       <Interactive.Div
         name="Headline"
         style={{
@@ -31,7 +31,7 @@ export const NotEvidence: React.FC = () => {
           fontSize: 106,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [0, 20], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -60,7 +60,7 @@ export const NotEvidence: React.FC = () => {
             fontWeight: 700,
             fontSize: 64,
             lineHeight: 1.1,
-            color: "#898781",
+            color: "#8F829A",
             opacity: interpolate(frame, [r.start, r.start + 18], [0, 1], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
@@ -76,7 +76,7 @@ export const NotEvidence: React.FC = () => {
               left: 0,
               top: 34,
               height: 9,
-              backgroundColor: "#B0632C",
+              backgroundColor: "#9660D8",
               borderRadius: 5,
               width: interpolate(
                 frame,
@@ -105,7 +105,7 @@ export const NotEvidence: React.FC = () => {
           fontSize: 82,
           lineHeight: 1.06,
           letterSpacing: -2,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [150, 174], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

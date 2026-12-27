@@ -26,7 +26,7 @@ const TheStack: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="The stack" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The stack" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -43,15 +43,15 @@ const TheStack: React.FC = () => {
                 width={800}
                 height={104}
                 rx={14}
-                fill="#FBFAF7"
-                stroke={overdue > 0.5 ? "#B0632C" : "#DFDDD6"}
+                fill="#FFFDF8"
+                stroke={overdue > 0.5 ? "#9660D8" : "#EBE4D4"}
                 strokeWidth={overdue > 0.5 ? 6 : 4}
               />
               {/* the envelope flap */}
               <path
                 d={`M 140 ${y} L 540 ${y + 52} L 940 ${y}`}
                 fill="none"
-                stroke="#DFDDD6"
+                stroke="#EBE4D4"
                 strokeWidth={4}
               />
               <text
@@ -60,7 +60,7 @@ const TheStack: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={40}
-                fill="#191A17"
+                fill="#2B193D"
               >
                 {t}
               </text>
@@ -71,7 +71,7 @@ const TheStack: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={700}
                 fontSize={34}
-                fill="#B0632C"
+                fill="#9660D8"
                 opacity={overdue}
               >
                 overdue
@@ -93,7 +93,7 @@ const TheStack: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -120,7 +120,7 @@ const NotHardUnstartable: React.FC = () => {
   const W = 780;
 
   return (
-    <AbsoluteFill name="Not hard, unstartable" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Not hard, unstartable" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -131,13 +131,13 @@ const NotHardUnstartable: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={36}
-          fill="#898781"
+          fill="#8F829A"
           opacity={a}
         >
           how hard it is
         </text>
-        <rect x={X} y={1244} width={W} height={72} rx={14} fill="#24251F" />
-        <rect x={X} y={1244} width={W * 0.08 * a} height={72} rx={14} fill="#E9D6B4" />
+        <rect x={X} y={1244} width={W} height={72} rx={14} fill="#3C2854" />
+        <rect x={X} y={1244} width={W * 0.08 * a} height={72} rx={14} fill="#FFF0B5" />
 
         <text
           x={X}
@@ -145,13 +145,13 @@ const NotHardUnstartable: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={36}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={b}
         >
           how startable it is
         </text>
-        <rect x={X} y={1444} width={W} height={72} rx={14} fill="#24251F" />
-        <rect x={X} y={1444} width={W * 0.05 * b} height={72} rx={14} fill="#E0A458" />
+        <rect x={X} y={1444} width={W} height={72} rx={14} fill="#3C2854" />
+        <rect x={X} y={1444} width={W * 0.05 * b} height={72} rx={14} fill="#D4BCFF" />
       </svg>
 
       <Interactive.Div
@@ -166,7 +166,7 @@ const NotHardUnstartable: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -189,7 +189,7 @@ const NotHardUnstartable: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 110, 26),
         }}
       >
@@ -206,7 +206,7 @@ const ThePenalty: React.FC = () => {
   const grow = smooth((frame - 24) / 44);
 
   return (
-    <AbsoluteFill name="The penalty" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="The penalty" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -217,7 +217,7 @@ const ThePenalty: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 16) / 24)}
         >
           the task
@@ -228,7 +228,7 @@ const ThePenalty: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={92}
-          fill="#191A17"
+          fill="#2B193D"
           opacity={smooth((frame - 22) / 24)}
         >
           11 minutes
@@ -240,7 +240,7 @@ const ThePenalty: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill="#FBFAF7"
+          fill="#4F3076"
           opacity={grow}
         >
           the late fee
@@ -251,7 +251,7 @@ const ThePenalty: React.FC = () => {
           fontFamily={slab}
           fontWeight={700}
           fontSize={112}
-          fill="#FBFAF7"
+          fill="#4F3076"
           opacity={grow}
         >
           every time
@@ -270,7 +270,7 @@ const ThePenalty: React.FC = () => {
           fontSize: 96,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -287,7 +287,7 @@ const ThePenalty: React.FC = () => {
 };
 
 export const O03AdminCliff: React.FC = () => (
-  <AbsoluteFill name="O03 The admin cliff" style={{ backgroundColor: "#E9D6B4" }}>
+  <AbsoluteFill name="O03 The admin cliff" style={{ backgroundColor: "#FFF0B5" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={170} name="The stack">
         <TheStack />

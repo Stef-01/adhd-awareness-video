@@ -20,7 +20,7 @@ export const Classroom: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Classroom scene" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Classroom scene" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -38,11 +38,11 @@ export const Classroom: React.FC = () => {
               opacity={pop}
             >
               {seat.flagged ? (
-                <circle cx={0} cy={-6} r={112 * halo} fill="#B0632C" />
+                <circle cx={0} cy={-6} r={112 * halo} fill="#9660D8" />
               ) : null}
               <g transform={`translate(${wig * 5} ${-Math.abs(wig) * 9})`}>
                 <Kid
-                  color="#191A17"
+                  color="#2B193D"
                   armL={20 + wig * 36}
                   armR={-20 - wig * 36}
                   legL={7 - wig * 16}
@@ -67,7 +67,7 @@ export const Classroom: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 14], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -90,7 +90,7 @@ export const Classroom: React.FC = () => {
           fontSize: 116,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [8, 26], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -117,7 +117,7 @@ export const Classroom: React.FC = () => {
           fontWeight: 500,
           fontSize: 34,
           lineHeight: 1.35,
-          color: "#4E3210",
+          color: "#2B193D",
           opacity: interpolate(frame, [96, 116], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

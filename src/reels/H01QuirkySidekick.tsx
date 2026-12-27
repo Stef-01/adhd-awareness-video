@@ -166,10 +166,10 @@ const InRealLife: React.FC = () => {
 
 /** Scene three. Why the honest version never gets made. */
 const NobodyWatches: React.FC = () => (
-  <AbsoluteFill name="Nobody watches" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Nobody watches" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink}>Nobody writes that character.</Beat>
-      <Sub at={44} color={T.paper} size={58}>
+      <Sub at={44} color={T.deep} size={58}>
         Because nobody would watch it.
       </Sub>
     </Payoff>

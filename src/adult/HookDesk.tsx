@@ -16,7 +16,7 @@ export const HookDesk: React.FC = () => {
   const tap = Math.sin(frame * 0.42) * settle;
 
   return (
-    <AbsoluteFill name="Hook: the capable adult" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Hook: the capable adult" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -24,7 +24,7 @@ export const HookDesk: React.FC = () => {
         {/* Drawn first so the desk in front of them cuts them off at the waist */}
         <g transform={`translate(452 ${1500 + rock * 4}) scale(2.1)`}>
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={158 + tap * 4}
             armR={-158 - tap * 4}
             legL={-76}
@@ -35,19 +35,19 @@ export const HookDesk: React.FC = () => {
         </g>
 
         {/* Desk */}
-        <rect x={150} y={1560} width={780} height={28} rx={8} fill="#191A17" />
-        <rect x={196} y={1588} width={32} height={216} rx={10} fill="#191A17" />
-        <rect x={852} y={1588} width={32} height={216} rx={10} fill="#191A17" />
+        <rect x={150} y={1560} width={780} height={28} rx={8} fill="#2B193D" />
+        <rect x={196} y={1588} width={32} height={216} rx={10} fill="#2B193D" />
+        <rect x={852} y={1588} width={32} height={216} rx={10} fill="#2B193D" />
 
         {/* Laptop */}
-        <rect x={646} y={1462} width={198} height={100} rx={8} fill="#191A17" />
-        <rect x={664} y={1480} width={162} height={64} rx={4} fill="#E9D6B4" />
+        <rect x={646} y={1462} width={198} height={100} rx={8} fill="#2B193D" />
+        <rect x={664} y={1480} width={162} height={64} rx={4} fill="#FFF0B5" />
 
         {/* The pile that never gets smaller */}
         <g transform={`rotate(${-4 + tap * 1.5} 296 1526)`}>
-          <rect x={228} y={1496} width={136} height={18} rx={4} fill="#B0632C" />
-          <rect x={238} y={1518} width={136} height={18} rx={4} fill="#B0632C" />
-          <rect x={230} y={1540} width={136} height={20} rx={4} fill="#B0632C" />
+          <rect x={228} y={1496} width={136} height={18} rx={4} fill="#9660D8" />
+          <rect x={238} y={1518} width={136} height={18} rx={4} fill="#9660D8" />
+          <rect x={230} y={1540} width={136} height={20} rx={4} fill="#9660D8" />
         </g>
       </svg>
 
@@ -58,8 +58,8 @@ export const HookDesk: React.FC = () => {
           left: 84,
           top: 250,
           maxWidth: 740,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 60,
@@ -98,8 +98,8 @@ export const HookDesk: React.FC = () => {
           right: 84,
           top: 500,
           maxWidth: 780,
-          backgroundColor: "#B0632C",
-          color: "#FBFAF7",
+          backgroundColor: "#9660D8",
+          color: "#FFFDF8",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 60,
@@ -143,7 +143,7 @@ export const HookDesk: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.02,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [96, 118], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

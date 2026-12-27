@@ -20,7 +20,7 @@ export const AdhdReel: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Outreach reel" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Outreach reel" style={{ backgroundColor: "#2B193D" }}>
       <TransitionSeries>
         <TransitionSeries.Sequence durationInFrames={165} name="NightHook">
           <NightHook />
@@ -84,7 +84,7 @@ export const AdhdReel: React.FC = () => {
           top: 0,
           width: 1080,
           height: 12,
-          backgroundColor: "rgba(233, 214, 180, 0.18)",
+          backgroundColor: "rgba(255, 240, 181, 0.18)",
         }}
       />
       <Interactive.Div
@@ -94,7 +94,7 @@ export const AdhdReel: React.FC = () => {
           left: 0,
           top: 0,
           height: 12,
-          backgroundColor: "#B0632C",
+          backgroundColor: "#9660D8",
           width: interpolate(frame, [0, 1349], ["0px", "1080px"], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

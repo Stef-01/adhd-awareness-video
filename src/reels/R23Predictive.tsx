@@ -16,18 +16,18 @@ const Keyboard: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) 
   return (
     <g>
       <rect x={130} y={1000} width={820} height={210} rx={22} fill={w.panel} />
-      <text x={182} y={1082} fontFamily={grotesk} fontWeight={500} fontSize={40} fill="#898781">
+      <text x={182} y={1082} fontFamily={grotesk} fontWeight={500} fontSize={40} fill="#8F829A">
         To: everyone
       </text>
       <rect x={182} y={1116} width={4} height={48} fill={w.accent} opacity={shown > 0.1 ? 1 : 0} />
       {/* the strip that knows you */}
-      <rect x={130} y={1250} width={820} height={124} rx={16} fill="#24251F" />
+      <rect x={130} y={1250} width={820} height={124} rx={16} fill="#3C2854" />
       {SUGGESTIONS.map((t, i) => {
         const on = smooth((shown * 200 - i * 30) / 26);
         const x = 168 + i * 268;
         return (
           <g key={t} opacity={on}>
-            <rect x={x} y={1278} width={248} height={68} rx={34} fill={i === 2 ? w.accent : "#46453F"} />
+            <rect x={x} y={1278} width={248} height={68} rx={34} fill={i === 2 ? w.accent : "#553F6B"} />
             <text
               x={x + 124}
               y={1322}
@@ -35,7 +35,7 @@ const Keyboard: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) 
               fontFamily={grotesk}
               fontWeight={700}
               fontSize={i === 2 ? 27 : 32}
-              fill={i === 2 ? "#191A17" : "#FBFAF7"}
+              fill={i === 2 ? "#2B193D" : "#FFFDF8"}
             >
               {t}
             </text>
@@ -53,7 +53,7 @@ const Keyboard: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) 
               width={64}
               height={78}
               rx={10}
-              fill="#35342E"
+              fill="#47325C"
             />
           ))}
         </g>

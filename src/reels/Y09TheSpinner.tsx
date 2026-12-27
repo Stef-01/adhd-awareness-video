@@ -237,7 +237,7 @@ const WholeBody: React.FC = () => {
     <AbsoluteFill
       name="Whole body"
       style={{
-        backgroundColor: T.ember,
+        backgroundColor: T.band,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -277,7 +277,7 @@ const WholeBody: React.FC = () => {
           fontWeight: 700,
           fontSize: 56,
           lineHeight: 1.18,
-          color: T.paper,
+          color: T.deep,
           opacity: IN(frame, 30, 22),
         }}
       >

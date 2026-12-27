@@ -17,7 +17,7 @@ export const CardAttention: React.FC = () => {
     <AbsoluteFill
       name="Section card: attention"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -32,7 +32,7 @@ export const CardAttention: React.FC = () => {
       >
         <g transform={`translate(760 ${1568 + Math.abs(wig) * 14}) scale(3.4)`}>
           <Kid
-            color="#E9D6B4"
+            color="#4F3076"
             armL={24 + wig * 30}
             armR={-24 - wig * 30}
             legL={10 - wig * 14}
@@ -49,7 +49,7 @@ export const CardAttention: React.FC = () => {
           fontWeight: 700,
           fontSize: 300,
           lineHeight: 0.9,
-          color: "#E9D6B4",
+          color: "#4F3076",
           opacity: interpolate(frame, [0, 10], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -73,7 +73,7 @@ export const CardAttention: React.FC = () => {
           fontSize: 108,
           lineHeight: 1,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [10, 24], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

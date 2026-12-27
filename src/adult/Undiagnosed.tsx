@@ -20,7 +20,7 @@ export const Undiagnosed: React.FC = () => {
   const frame = useCurrentFrame();
 
   return (
-    <AbsoluteFill name="Undiagnosed adults" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Undiagnosed adults" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -34,8 +34,8 @@ export const Undiagnosed: React.FC = () => {
               transform={`translate(${p.x} ${p.y}) scale(${0.72 * pop})`}
               opacity={pop}
             >
-              {p.found ? <circle cx={0} cy={-14} r={132 * lit} fill="#B0632C" /> : null}
-              <Adult color={p.found ? "#191A17" : "#35342E"} />
+              {p.found ? <circle cx={0} cy={-14} r={132 * lit} fill="#9660D8" /> : null}
+              <Adult color={p.found ? "#2B193D" : "#47325C"} />
             </g>
           );
         })}
@@ -52,7 +52,7 @@ export const Undiagnosed: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: interpolate(frame, [0, 14], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -75,7 +75,7 @@ export const Undiagnosed: React.FC = () => {
           fontSize: 106,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: interpolate(frame, [6, 26], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -102,7 +102,7 @@ export const Undiagnosed: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: interpolate(frame, [40, 64], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -129,7 +129,7 @@ export const Undiagnosed: React.FC = () => {
           fontWeight: 500,
           fontSize: 34,
           lineHeight: 1.35,
-          color: "#8F8D86",
+          color: "#9385A0",
           opacity: interpolate(frame, [88, 110], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

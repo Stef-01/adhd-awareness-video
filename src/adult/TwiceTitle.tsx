@@ -14,7 +14,7 @@ export const TwiceTitle: React.FC = () => {
     <AbsoluteFill
       name="Twice exceptional title"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -30,7 +30,7 @@ export const TwiceTitle: React.FC = () => {
           fontWeight: 700,
           fontSize: 300,
           lineHeight: 0.9,
-          color: "#E9D6B4",
+          color: "#4F3076",
           opacity: interpolate(frame, [0, 10], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -54,7 +54,7 @@ export const TwiceTitle: React.FC = () => {
           fontSize: 104,
           lineHeight: 1,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [10, 26], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -79,7 +79,7 @@ export const TwiceTitle: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.28,
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [30, 52], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

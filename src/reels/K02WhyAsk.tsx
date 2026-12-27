@@ -20,8 +20,8 @@ const Panels: React.FC<{ hidden: number; ink: string; paper: string; label: stri
     </text>
     <rect x={150} y={1050} width={330} height={266} rx={14} fill={paper} opacity={0.16} />
     <g transform="translate(315 1183)">
-      <rect x={-86} y={-62} width={172} height={124} rx={14} fill="#B0632C" />
-      <rect x={-50} y={-92} width={100} height={34} rx={12} fill="#B0632C" />
+      <rect x={-86} y={-62} width={172} height={124} rx={14} fill="#9660D8" />
+      <rect x={-50} y={-92} width={100} height={34} rx={12} fill="#9660D8" />
     </g>
     <g>
       <rect x={150} y={1050} width={330 * hidden} height={266} rx={14} fill={paper} />
@@ -35,8 +35,8 @@ const Panels: React.FC<{ hidden: number; ink: string; paper: string; label: stri
     </text>
     <rect x={600} y={1050} width={330} height={266} rx={14} fill={paper} opacity={0.16} />
     <g transform="translate(765 1183)" opacity={Math.max(0, 1 - (hidden - 0.45) / 0.5)}>
-      <rect x={-86} y={-62} width={172} height={124} rx={14} fill="#B0632C" />
-      <rect x={-50} y={-92} width={100} height={34} rx={12} fill="#B0632C" />
+      <rect x={-86} y={-62} width={172} height={124} rx={14} fill="#9660D8" />
+      <rect x={-50} y={-92} width={100} height={34} rx={12} fill="#9660D8" />
     </g>
   </g>
 );
@@ -47,14 +47,14 @@ const TheFight: React.FC = () => {
     <AbsoluteFill
       name="The fight"
       style={{
-        backgroundColor: "#191A17", display: "flex", flexDirection: "column",
+        backgroundColor: "#2B193D", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 84, paddingRight: 84,
       }}
     >
       <Interactive.Div
         name="Quote"
         style={{
-          maxWidth: 800, backgroundColor: "#E9D6B4", color: "#191A17",
+          maxWidth: 800, backgroundColor: "#FFF0B5", color: "#2B193D",
           fontFamily: grotesk, fontWeight: 700, fontSize: 76, lineHeight: 1.14,
           paddingTop: 40, paddingBottom: 40, paddingLeft: 44, paddingRight: 44,
           borderRadius: 52, borderBottomLeftRadius: 6,
@@ -72,16 +72,16 @@ const TheFight: React.FC = () => {
 const OutOfSight: React.FC = () => {
   const frame = useReelFrame();
   return (
-    <AbsoluteFill name="Out of sight" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Out of sight" style={{ backgroundColor: "#FFF0B5" }}>
       <svg viewBox="-135 20 1350 2400" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-        <Panels hidden={smooth((frame - 40) / 76)} ink="#191A17" paper="#E9D6B4" label="in your head" />
+        <Panels hidden={smooth((frame - 40) / 76)} ink="#2B193D" paper="#FFF0B5" label="in your head" />
       </svg>
       <Interactive.Div
         name="Beat"
         style={{
           position: "absolute", left: 90, top: 250, maxWidth: 780,
           fontFamily: grotesk, fontWeight: 800, fontSize: 96, lineHeight: 1.0,
-          letterSpacing: -3, color: "#191A17",
+          letterSpacing: -3, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -92,7 +92,7 @@ const OutOfSight: React.FC = () => {
         name="Sub"
         style={{
           position: "absolute", left: 90, top: 1330, maxWidth: 780,
-          fontFamily: grotesk, fontWeight: 500, fontSize: 52, lineHeight: 1.26, color: "#6D3F1F",
+          fontFamily: grotesk, fontWeight: 500, fontSize: 52, lineHeight: 1.26, color: "#4F3076",
           opacity: interpolate(frame, [110, 134], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
       >
@@ -108,7 +108,7 @@ const NotTheDishes: React.FC = () => {
     <AbsoluteFill
       name="Not the dishes"
       style={{
-        backgroundColor: "#B0632C", display: "flex", flexDirection: "column",
+        backgroundColor: "#D4BCFF", display: "flex", flexDirection: "column",
         justifyContent: "center", alignItems: "flex-start", paddingLeft: 90, paddingRight: 90, gap: 44,
       }}
     >
@@ -116,7 +116,7 @@ const NotTheDishes: React.FC = () => {
         name="Beat"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 800, fontSize: 108,
-          lineHeight: 0.97, letterSpacing: -4, color: "#191A17",
+          lineHeight: 0.97, letterSpacing: -4, color: "#2B193D",
           opacity: interpolate(frame, [0, 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           scale: interpolate(frame, [0, 34], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1), output: "perceptual-scale" }),
         }}
@@ -127,7 +127,7 @@ const NotTheDishes: React.FC = () => {
         name="Sub"
         style={{
           maxWidth: 780, fontFamily: grotesk, fontWeight: 500, fontSize: 54,
-          lineHeight: 1.26, color: "#FBFAF7",
+          lineHeight: 1.26, color: "#4F3076",
           opacity: interpolate(frame, [30, 54], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
           translate: interpolate(frame, [30, 62], ["0px 26px", "0px 0px"], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.16, 1, 0.3, 1) }),
         }}
@@ -140,7 +140,7 @@ const NotTheDishes: React.FC = () => {
 };
 
 export const K02WhyAsk: React.FC = () => (
-  <AbsoluteFill name="K02 Why do I have to ask" style={{ backgroundColor: "#191A17" }}>
+  <AbsoluteFill name="K02 Why do I have to ask" style={{ backgroundColor: "#2B193D" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={126} name="The fight"><TheFight /></TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: 6 })} />

@@ -45,7 +45,7 @@ const List: React.FC<{ shown: number; renew: number; scene: number }> = ({
       })}
       <g opacity={renew}>
         <rect x={130} y={1738} width={820} height={104} rx={22} fill={w.accent} />
-        <text x={172} y={1804} fontFamily={grotesk} fontWeight={800} fontSize={44} fill="#191A17">
+        <text x={172} y={1804} fontFamily={grotesk} fontWeight={800} fontSize={44} fill="#2B193D">
           all five renew on the 3rd
         </text>
       </g>

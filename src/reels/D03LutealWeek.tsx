@@ -51,7 +51,7 @@ const TheDip: React.FC = () => {
   const draw = smooth((frame - 24) / 96);
 
   return (
-    <AbsoluteFill name="The dip" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The dip" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -61,7 +61,7 @@ const TheDip: React.FC = () => {
           y1={BOT}
           x2={X1}
           y2={BOT}
-          stroke="#8A5A16"
+          stroke="#7137B4"
           strokeWidth={5}
           opacity={0.5}
         />
@@ -77,7 +77,7 @@ const TheDip: React.FC = () => {
               y={TOP - 44}
               width={w * 0.26}
               height={BOT - TOP + 44}
-              fill="#B0632C"
+              fill="#9660D8"
               opacity={0.16 * smooth((frame - 60 - m * 16) / 26)}
             />
           );
@@ -86,7 +86,7 @@ const TheDip: React.FC = () => {
         <polyline
           points={line(draw, 3)}
           fill="none"
-          stroke="#191A17"
+          stroke="#2B193D"
           strokeWidth={11}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -101,7 +101,7 @@ const TheDip: React.FC = () => {
             fontFamily={grotesk}
             fontWeight={600}
             fontSize={34}
-            fill="#6D3F1F"
+            fill="#4F3076"
             opacity={smooth((frame - 40 - m * 20) / 24)}
           >
             {["month one", "month two", "month three"][m]}
@@ -121,7 +121,7 @@ const TheDip: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -144,7 +144,7 @@ const TheDip: React.FC = () => {
           fontWeight: 700,
           fontSize: 58,
           lineHeight: 1.2,
-          color: "#B0632C",
+          color: "#9660D8",
           opacity: IN(frame, 96, 26),
         }}
       >
@@ -163,7 +163,7 @@ const TheMechanism: React.FC = () => {
   const draw = smooth((frame - 30) / 90);
 
   return (
-    <AbsoluteFill name="The mechanism" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The mechanism" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -173,7 +173,7 @@ const TheMechanism: React.FC = () => {
           y1={BOT}
           x2={X1}
           y2={BOT}
-          stroke="#898781"
+          stroke="#8F829A"
           strokeWidth={5}
         />
 
@@ -181,7 +181,7 @@ const TheMechanism: React.FC = () => {
         <polyline
           points={line(draw, 1.6)}
           fill="none"
-          stroke="#E9D6B4"
+          stroke="#FFF0B5"
           strokeWidth={11}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -189,7 +189,7 @@ const TheMechanism: React.FC = () => {
         <polyline
           points={line(draw, 1.6, 0.11, 0.7)}
           fill="none"
-          stroke="#E0A458"
+          stroke="#D4BCFF"
           strokeWidth={11}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -203,7 +203,7 @@ const TheMechanism: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill="#E9D6B4"
+          fill="#FFF0B5"
           opacity={smooth((frame - 84) / 26)}
         >
           oestrogen
@@ -215,7 +215,7 @@ const TheMechanism: React.FC = () => {
           fontFamily={grotesk}
           fontWeight={700}
           fontSize={38}
-          fill="#E0A458"
+          fill="#D4BCFF"
           opacity={smooth((frame - 98) / 26)}
         >
           dopamine
@@ -234,7 +234,7 @@ const TheMechanism: React.FC = () => {
           fontSize: 96,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -257,7 +257,7 @@ const TheMechanism: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E9D6B4",
+          color: "#FFF0B5",
           opacity: IN(frame, 104, 26),
           translate: interpolate(frame, [104, 138], ["0px 22px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -282,7 +282,7 @@ const TheGap: React.FC = () => {
     <AbsoluteFill
       name="The gap"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -301,7 +301,7 @@ const TheGap: React.FC = () => {
           fontSize: 98,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -322,7 +322,7 @@ const TheGap: React.FC = () => {
           fontWeight: 500,
           fontSize: 54,
           lineHeight: 1.26,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 34, 24),
           translate: interpolate(frame, [34, 68], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -340,7 +340,7 @@ const TheGap: React.FC = () => {
 export const D03LutealWeek: React.FC = () => (
   <AbsoluteFill
     name="D03 The week before your period"
-    style={{ backgroundColor: "#E9D6B4" }}
+    style={{ backgroundColor: "#FFF0B5" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={168} name="The dip">

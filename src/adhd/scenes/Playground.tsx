@@ -18,24 +18,24 @@ export const Playground: React.FC = () => {
   const stride = Math.sin(frame * 0.34);
 
   return (
-    <AbsoluteFill name="Playground scene" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Playground scene" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={0} y={1740} width={1080} height={14} fill="#191A17" />
+        <rect x={0} y={1740} width={1080} height={14} fill="#2B193D" />
 
         {/* Swing set */}
         <g>
-          <rect x={112} y={1080} width={18} height={664} fill="#191A17" />
-          <rect x={452} y={1080} width={18} height={664} fill="#191A17" />
-          <rect x={98} y={1064} width={386} height={20} rx={10} fill="#191A17" />
+          <rect x={112} y={1080} width={18} height={664} fill="#2B193D" />
+          <rect x={452} y={1080} width={18} height={664} fill="#2B193D" />
+          <rect x={98} y={1064} width={386} height={20} rx={10} fill="#2B193D" />
           <g transform={`rotate(${swing} 291 1078)`}>
-            <rect x={286} y={1078} width={11} height={352} fill="#191A17" />
-            <rect x={222} y={1430} width={138} height={20} rx={8} fill="#191A17" />
+            <rect x={286} y={1078} width={11} height={352} fill="#2B193D" />
+            <rect x={222} y={1430} width={138} height={20} rx={8} fill="#2B193D" />
             <g transform="translate(291 1396) scale(2.1)">
               <Kid
-                color="#B0632C"
+                color="#9660D8"
                 armL={158}
                 armR={-158}
                 legL={-82 + swing * 0.6}
@@ -48,15 +48,15 @@ export const Playground: React.FC = () => {
 
         {/* Monkey bars */}
         <g>
-          <rect x={636} y={1110} width={18} height={634} fill="#191A17" />
-          <rect x={982} y={1110} width={18} height={634} fill="#191A17" />
-          <rect x={624} y={1094} width={388} height={20} rx={10} fill="#191A17" />
-          <rect x={706} y={1114} width={16} height={16} rx={8} fill="#191A17" />
-          <rect x={810} y={1114} width={16} height={16} rx={8} fill="#191A17" />
-          <rect x={914} y={1114} width={16} height={16} rx={8} fill="#191A17" />
+          <rect x={636} y={1110} width={18} height={634} fill="#2B193D" />
+          <rect x={982} y={1110} width={18} height={634} fill="#2B193D" />
+          <rect x={624} y={1094} width={388} height={20} rx={10} fill="#2B193D" />
+          <rect x={706} y={1114} width={16} height={16} rx={8} fill="#2B193D" />
+          <rect x={810} y={1114} width={16} height={16} rx={8} fill="#2B193D" />
+          <rect x={914} y={1114} width={16} height={16} rx={8} fill="#2B193D" />
           <g transform={`translate(${812 + hang * 30} 1266) scale(2.1)`}>
             <Kid
-              color="#191A17"
+              color="#2B193D"
               armL={170}
               armR={-138}
               legL={-46 + hang * 54}
@@ -69,7 +69,7 @@ export const Playground: React.FC = () => {
         {/* Kid running with a footy */}
         <g transform={`translate(${run} ${1612 + Math.abs(stride) * 10}) scale(2.4)`}>
           <Kid
-            color="#191A17"
+            color="#2B193D"
             armL={48 + stride * 34}
             armR={-48 - stride * 34}
             legL={-30 * stride}
@@ -81,7 +81,7 @@ export const Playground: React.FC = () => {
             cy={-4}
             rx={26}
             ry={17}
-            fill="#B0632C"
+            fill="#9660D8"
             transform={`rotate(${-24 + stride * 30} 54 -4)`}
           />
         </g>
@@ -94,8 +94,8 @@ export const Playground: React.FC = () => {
           left: 84,
           top: 250,
           maxWidth: 720,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 60,
@@ -134,8 +134,8 @@ export const Playground: React.FC = () => {
           right: 84,
           top: 468,
           maxWidth: 760,
-          backgroundColor: "#B0632C",
-          color: "#FBFAF7",
+          backgroundColor: "#9660D8",
+          color: "#FFFDF8",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 60,
@@ -174,8 +174,8 @@ export const Playground: React.FC = () => {
           left: 84,
           top: 730,
           maxWidth: 700,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 60,

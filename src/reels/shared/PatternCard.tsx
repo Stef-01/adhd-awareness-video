@@ -13,7 +13,7 @@ import { useReelFrame } from "./tempo";
  *   ✗ WHAT THIS LOOKS LIKE   the behaviour, in the reader's own week
  *   ✓ WHAT HELPS             something they can do tonight
  *
- * The red panel earns the send and the green panel earns the save, and the
+ * The peach panel earns the send and the lilac panel earns the save, and the
  * reason it works is that one scroll gets both. Split them across two scenes
  * and the mechanism is gone.
  *
@@ -22,8 +22,8 @@ import { useReelFrame } from "./tempo";
  * the originals do against white. Without the stroke they disappear on a phone
  * at low brightness. See the note in theme.ts.
  *
- * WHY THE GREEN IS NOT GREEN. A saturated green beside ember reads as a traffic
- * light, and the ✗ panel is not a warning. It is a description of somebody's
+ * WHY THEY ARE NOT RED AND GREEN. That pair reads as a traffic light, and the
+ * ✗ panel is not a warning. It is a description of somebody's
  * Tuesday, offered without judgement. The whole device fails if the left panel
  * feels like a telling-off.
  *

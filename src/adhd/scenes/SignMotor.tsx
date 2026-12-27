@@ -23,7 +23,7 @@ export const SignMotor: React.FC = () => {
   const cycle = Math.sin(frame * 0.5) * vel;
 
   return (
-    <AbsoluteFill name="Sign: driven by a motor" style={{ backgroundColor: "#B0632C" }}>
+    <AbsoluteFill name="Sign: driven by a motor" style={{ backgroundColor: "#D4BCFF" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -31,14 +31,14 @@ export const SignMotor: React.FC = () => {
         <polyline
           points={pts.join(" ")}
           fill="none"
-          stroke="#191A17"
+          stroke="#2B193D"
           strokeWidth={16}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <g transform={`translate(${tipX} ${wave(tipX) - 140}) scale(2.6)`}>
           <Kid
-            color="#E9D6B4"
+            color="#4F3076"
             armL={58 + cycle * 40}
             armR={-58 - cycle * 40}
             legL={-34 * cycle}
@@ -60,7 +60,7 @@ export const SignMotor: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [0, 12], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -83,7 +83,7 @@ export const SignMotor: React.FC = () => {
           fontSize: 104,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [4, 22], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -110,7 +110,7 @@ export const SignMotor: React.FC = () => {
           fontWeight: 500,
           fontSize: 50,
           lineHeight: 1.3,
-          color: "#F7EFE3",
+          color: "#4F3076",
           opacity: interpolate(frame, [30, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

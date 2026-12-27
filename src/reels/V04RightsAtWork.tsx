@@ -24,7 +24,7 @@ const NotAFavour: React.FC = () => {
   const out = smooth((frame - 100) / 26);
 
   return (
-    <AbsoluteFill name="Not a favour" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Not a favour" style={{ backgroundColor: "#2B193D" }}>
       <Interactive.Div
         name="Beat"
         style={{
@@ -37,7 +37,7 @@ const NotAFavour: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -60,7 +60,7 @@ const NotAFavour: React.FC = () => {
             fontSize: 88,
             lineHeight: 1.0,
             letterSpacing: -3,
-            color: "#898781",
+            color: "#8F829A",
             opacity: IN(frame, 44, 20) * (1 - out * 0.55),
           }}
         >
@@ -73,7 +73,7 @@ const NotAFavour: React.FC = () => {
               height: 11,
               borderRadius: 6,
               width: `${strike * 100}%`,
-              backgroundColor: "#E0A458",
+              backgroundColor: "#D4BCFF",
             }}
           />
         </Interactive.Div>
@@ -88,7 +88,7 @@ const NotAFavour: React.FC = () => {
             fontSize: 92,
             lineHeight: 1.0,
             letterSpacing: -3,
-            color: "#E0A458",
+            color: "#D4BCFF",
             opacity: out,
             translate: interpolate(frame, [100, 132], ["0px 24px", "0px 0px"], {
               extrapolateLeft: "clamp",
@@ -119,7 +119,7 @@ const WhatItCovers: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="What it covers" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="What it covers" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -135,13 +135,13 @@ const WhatItCovers: React.FC = () => {
                 width={788}
                 height={92}
                 rx={46}
-                fill="#FBFAF7"
-                stroke="#8A5A16"
+                fill="#FFFDF8"
+                stroke="#7137B4"
                 strokeWidth={4}
               />
               <path
                 d={`M ${200} ${y + 48} L ${216} ${y + 66} L ${248} ${y + 28}`}
-                stroke="#B0632C"
+                stroke="#9660D8"
                 strokeWidth={9}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -153,7 +153,7 @@ const WhatItCovers: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={42}
-                fill="#191A17"
+                fill="#2B193D"
               >
                 {a}
               </text>
@@ -174,7 +174,7 @@ const WhatItCovers: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -197,7 +197,7 @@ const WhatItCovers: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 104, 26),
         }}
       >
@@ -215,7 +215,7 @@ const OnPaper: React.FC = () => {
     <AbsoluteFill
       name="On paper"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -234,7 +234,7 @@ const OnPaper: React.FC = () => {
           fontSize: 100,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -255,7 +255,7 @@ const OnPaper: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 32, 24),
           translate: interpolate(frame, [32, 64], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -273,7 +273,7 @@ const OnPaper: React.FC = () => {
 export const V04RightsAtWork: React.FC = () => (
   <AbsoluteFill
     name="V04 Your rights at work"
-    style={{ backgroundColor: "#191A17" }}
+    style={{ backgroundColor: "#2B193D" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={168} name="Not a favour">

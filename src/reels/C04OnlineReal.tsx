@@ -79,7 +79,7 @@ const YourChoice: React.FC = () => {
           <rect x={110} y={1080} width={400} height={420} rx={22} fill={w.panel} />
           <rect x={176} y={1160} width={268} height={190} rx={14} fill={w.accent} />
           <rect x={266} y={1350} width={88} height={22} rx={8} fill={w.accent} />
-          <text x={310} y={1444} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={44} fill="#FBFAF7">
+          <text x={310} y={1444} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={44} fill="#FFFDF8">
             on a screen
           </text>
         </g>
@@ -91,7 +91,7 @@ const YourChoice: React.FC = () => {
           <g transform="translate(842 1296) scale(1.4)">
             <Adult color={w.accent} armL={12} armR={-12} legL={5} legR={-5} />
           </g>
-          <text x={770} y={1444} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={44} fill="#FBFAF7">
+          <text x={770} y={1444} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={44} fill="#FFFDF8">
             in the room
           </text>
         </g>

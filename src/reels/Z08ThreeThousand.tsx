@@ -88,12 +88,12 @@ const TheQueue: React.FC = () => {
 };
 
 const WhatItFound: React.FC = () => (
-  <AbsoluteFill name="What it found" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="What it found" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={80}>
         250 pages. Over 100 findings. 31 recommendations.
       </Beat>
-      <Sub at={52} color={T.paper} size={54}>
+      <Sub at={52} color={T.deep} size={54}>
         Public paediatrician waits of six months to a year for children. Over
         two years for adults.
       </Sub>

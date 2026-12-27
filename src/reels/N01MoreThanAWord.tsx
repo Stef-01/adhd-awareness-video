@@ -31,7 +31,7 @@ const Cards: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) => 
         return (
           <g key={t} transform={`translate(0 ${(1 - on) * 46})`} opacity={on}>
             <rect x={210} y={1382 - i * 146} width={660} height={128} rx={18} fill={w.accent} />
-            <text x={540} y={1458 - i * 146} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={40} fill={w.base === "#191A17" ? "#191A17" : w.ink}>
+            <text x={540} y={1458 - i * 146} textAnchor="middle" fontFamily={grotesk} fontWeight={700} fontSize={40} fill={w.base === "#2B193D" ? "#2B193D" : w.ink}>
               {t}
             </text>
           </g>

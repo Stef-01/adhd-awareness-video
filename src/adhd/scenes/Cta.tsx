@@ -14,7 +14,7 @@ export const Cta: React.FC = () => {
   const jitter = Math.sin(frame * 0.24);
 
   return (
-    <AbsoluteFill name="Call to action" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Call to action" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -25,7 +25,7 @@ export const Cta: React.FC = () => {
             transform={`translate(${x} ${1786 + Math.sin(frame * 0.2 + i * 1.7) * 12}) scale(1.7)`}
           >
             <Kid
-              color="#191A17"
+              color="#2B193D"
               armL={32 + Math.sin(frame * 0.2 + i * 1.7) * 24}
               armR={-32 - Math.sin(frame * 0.2 + i * 1.7) * 24}
               legL={-11 * Math.sin(frame * 0.2 + i * 1.7)}
@@ -48,7 +48,7 @@ export const Cta: React.FC = () => {
           fontSize: 138,
           lineHeight: 0.94,
           letterSpacing: -5,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [0, 16], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -76,7 +76,7 @@ export const Cta: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [18, 38], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -99,8 +99,8 @@ export const Cta: React.FC = () => {
           position: "absolute",
           left: 90,
           top: 850,
-          backgroundColor: "#191A17",
-          color: "#E9D6B4",
+          backgroundColor: "#2B193D",
+          color: "#FFF0B5",
           fontFamily: grotesk,
           fontWeight: 700,
           fontSize: 50,
@@ -136,7 +136,7 @@ export const Cta: React.FC = () => {
           fontWeight: 500,
           fontSize: 34,
           lineHeight: 1.38,
-          color: "#4E3210",
+          color: "#2B193D",
           opacity: interpolate(frame, [56, 76], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -170,8 +170,8 @@ export const Cta: React.FC = () => {
       >
         <Logo
           size={300}
-          inkColor="#191A17"
-          squareColor="#B0632C"
+          inkColor="#2B193D"
+          squareColor="#9660D8"
           jitter={jitter}
           letterReveal={1}
         />

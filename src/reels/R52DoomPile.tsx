@@ -42,7 +42,7 @@ const Chair: React.FC<{ pile: number; scene: number }> = ({ pile, scene }) => {
               width={l.w * on}
               height={l.h}
               rx={l.h / 2}
-              fill={i % 2 ? w.accent : "#8A5A16"}
+              fill={i % 2 ? w.accent : "#7137B4"}
             />
           </g>
         );

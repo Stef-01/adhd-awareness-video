@@ -32,7 +32,7 @@ const TheFeed: React.FC = () => {
   const scroll = Math.max(0, frame - 16) * 3.1;
 
   return (
-    <AbsoluteFill name="The feed" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="The feed" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -42,15 +42,15 @@ const TheFeed: React.FC = () => {
           const y = 1120 + ((i * 178 - scroll) % span + span) % span;
           return (
             <g key={i} opacity={smooth((frame - 10 - i * 4) / 20)}>
-              <rect x={200} y={y} width={680} height={150} rx={18} fill="#24251F" />
-              <rect x={228} y={y + 34} width={82} height={82} rx={41} fill="#35342E" />
+              <rect x={200} y={y} width={680} height={150} rx={18} fill="#3C2854" />
+              <rect x={228} y={y + 34} width={82} height={82} rx={41} fill="#47325C" />
               <text
                 x={342}
                 y={y + 90}
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={40}
-                fill="#898781"
+                fill="#8F829A"
               >
                 {t}
               </text>
@@ -58,8 +58,8 @@ const TheFeed: React.FC = () => {
           );
         })}
         {/* Masks so the column reads as a scrolling window, not a list */}
-        <rect x={0} y={980} width={1080} height={160} fill="#191A17" />
-        <rect x={0} y={1660} width={1080} height={260} fill="#191A17" />
+        <rect x={0} y={980} width={1080} height={160} fill="#2B193D" />
+        <rect x={0} y={1660} width={1080} height={260} fill="#2B193D" />
       </svg>
 
       <Interactive.Div
@@ -74,7 +74,7 @@ const TheFeed: React.FC = () => {
           fontSize: 98,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -97,7 +97,7 @@ const TheFeed: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#E0A458",
+          color: "#D4BCFF",
           opacity: IN(frame, 92, 26),
         }}
       >
@@ -122,7 +122,7 @@ const TheSpread: React.FC = () => {
   const burst = smooth((frame - 20) / 54);
 
   return (
-    <AbsoluteFill name="The spread" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The spread" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -140,7 +140,7 @@ const TheSpread: React.FC = () => {
               cx={sx + (cx - sx) * burst}
               cy={sy + (cy - sy) * burst}
               r={12 + (r - 12) * burst}
-              fill={i % 5 === 0 ? "#B0632C" : "#191A17"}
+              fill={i % 5 === 0 ? "#9660D8" : "#2B193D"}
               opacity={(0.42 + rnd(i, 4) * 0.58) * smooth((frame - 14 - i) / 22)}
             />
           );
@@ -159,7 +159,7 @@ const TheSpread: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -182,7 +182,7 @@ const TheSpread: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 88, 26),
         }}
       >
@@ -199,7 +199,7 @@ const UseBoth: React.FC = () => {
     <AbsoluteFill
       name="Use both"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -218,7 +218,7 @@ const UseBoth: React.FC = () => {
           fontSize: 96,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.93, 1], {
             extrapolateLeft: "clamp",
@@ -240,7 +240,7 @@ const UseBoth: React.FC = () => {
           fontSize: 96,
           lineHeight: 0.99,
           letterSpacing: -4,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 34, 22),
           translate: interpolate(frame, [34, 66], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -258,7 +258,7 @@ const UseBoth: React.FC = () => {
 export const U02NotTheVideos: React.FC = () => (
   <AbsoluteFill
     name="U02 The internet's ADHD is not yours"
-    style={{ backgroundColor: "#191A17" }}
+    style={{ backgroundColor: "#2B193D" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={148} name="The feed">

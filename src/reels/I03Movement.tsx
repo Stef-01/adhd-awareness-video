@@ -166,12 +166,12 @@ const TheBalance: React.FC = () => {
 
 /** Scene two. The size of the claim, said out loud. */
 const HonestSize: React.FC = () => (
-  <AbsoluteFill name="Honest size" style={{ backgroundColor: T.ember }}>
+  <AbsoluteFill name="Honest size" style={{ backgroundColor: T.band }}>
     <Payoff>
       <Beat color={T.ink} size={86}>
         Real, useful, and about half an hour long.
       </Beat>
-      <Sub at={48} color={T.paper} size={56}>
+      <Sub at={48} color={T.deep} size={56}>
         Anyone selling it to you as the treatment is selling something.
       </Sub>
     </Payoff>

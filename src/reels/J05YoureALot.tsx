@@ -184,7 +184,7 @@ const NotAFix: React.FC = () => {
     <AbsoluteFill
       name="Not a fix"
       style={{
-        backgroundColor: T.ember,
+        backgroundColor: T.band,
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -224,7 +224,7 @@ const NotAFix: React.FC = () => {
           fontWeight: 700,
           fontSize: 66,
           lineHeight: 1.14,
-          color: T.paper,
+          color: T.deep,
           opacity: IN(frame, 30, 22),
         }}
       >

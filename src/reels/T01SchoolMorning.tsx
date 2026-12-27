@@ -23,7 +23,7 @@ const FourLanes: React.FC = () => {
   const frame = useReelFrame();
 
   return (
-    <AbsoluteFill name="Four lanes" style={{ backgroundColor: "#191A17" }}>
+    <AbsoluteFill name="Four lanes" style={{ backgroundColor: "#2B193D" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -31,7 +31,7 @@ const FourLanes: React.FC = () => {
         {/* The funnel walls */}
         <path
           d={`M 110 1180 L 476 ${NECK_Y} M 970 1180 L 604 ${NECK_Y}`}
-          stroke="#35342E"
+          stroke="#47325C"
           strokeWidth={8}
           strokeLinecap="round"
           opacity={smooth((frame - 8) / 24)}
@@ -49,7 +49,7 @@ const FourLanes: React.FC = () => {
           return (
             <g key={label} opacity={smooth((frame - 22 - i * 16) / 22)}>
               <g transform={`translate(${x} ${y})`}>
-                <rect x={-105} y={-30} width={210} height={60} rx={12} fill="#E9D6B4" />
+                <rect x={-105} y={-30} width={210} height={60} rx={12} fill="#FFF0B5" />
                 <text
                   x={0}
                   y={9}
@@ -57,7 +57,7 @@ const FourLanes: React.FC = () => {
                   fontFamily={grotesk}
                   fontWeight={600}
                   fontSize={24}
-                  fill="#191A17"
+                  fill="#2B193D"
                 >
                   {label}
                 </text>
@@ -68,7 +68,7 @@ const FourLanes: React.FC = () => {
 
         {/* The one brain everything has to pass through */}
         <g transform={`translate(540 ${NECK_Y + 150}) scale(2.2)`} opacity={smooth((frame - 40) / 26)}>
-          <Adult color="#E0A458" armL={16} armR={-16} legL={6} legR={-6} />
+          <Adult color="#D4BCFF" armL={16} armR={-16} legL={6} legR={-6} />
         </g>
       </svg>
 
@@ -84,7 +84,7 @@ const FourLanes: React.FC = () => {
           fontSize: 94,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#FBFAF7",
+          color: "#FFFDF8",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 28px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -105,14 +105,14 @@ const TheJam: React.FC = () => {
   const pile = smooth((frame - 30) / 60);
 
   return (
-    <AbsoluteFill name="The jam" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="The jam" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
         <path
           d={`M 110 1180 L 476 ${NECK_Y} M 970 1180 L 604 ${NECK_Y}`}
-          stroke="#8A5A16"
+          stroke="#7137B4"
           strokeWidth={8}
           strokeLinecap="round"
         />
@@ -128,7 +128,7 @@ const TheJam: React.FC = () => {
               transform={`translate(${436 + col * 220 + jitter} ${NECK_Y - 78 - row * 74})`}
               opacity={smooth((frame - 20 - i * 8) / 22)}
             >
-              <rect x={-104} y={-28} width={208} height={56} rx={11} fill="#FBFAF7" stroke="#B0632C" strokeWidth={3} />
+              <rect x={-104} y={-28} width={208} height={56} rx={11} fill="#FFFDF8" stroke="#9660D8" strokeWidth={3} />
               <text
                 x={0}
                 y={8}
@@ -136,7 +136,7 @@ const TheJam: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={600}
                 fontSize={24}
-                fill="#6D3F1F"
+                fill="#4F3076"
               >
                 {label}
               </text>
@@ -146,7 +146,7 @@ const TheJam: React.FC = () => {
 
         <g transform={`translate(540 ${NECK_Y + 150}) scale(2.2)`}>
           <Adult
-            color="#191A17"
+            color="#2B193D"
             armL={-4}
             armR={4}
             legL={5}
@@ -168,7 +168,7 @@ const TheJam: React.FC = () => {
           fontSize: 92,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           translate: interpolate(frame, [0, 30], ["0px 26px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -191,7 +191,7 @@ const TheJam: React.FC = () => {
           fontWeight: 500,
           fontSize: 52,
           lineHeight: 1.26,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: IN(frame, 92, 26),
         }}
       >
@@ -208,7 +208,7 @@ const HardMode: React.FC = () => {
     <AbsoluteFill
       name="Hard mode"
       style={{
-        backgroundColor: "#B0632C",
+        backgroundColor: "#D4BCFF",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -227,7 +227,7 @@ const HardMode: React.FC = () => {
           fontSize: 100,
           lineHeight: 0.98,
           letterSpacing: -4,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: IN(frame, 0, 18),
           scale: interpolate(frame, [0, 34], [0.92, 1], {
             extrapolateLeft: "clamp",
@@ -248,7 +248,7 @@ const HardMode: React.FC = () => {
           fontWeight: 700,
           fontSize: 62,
           lineHeight: 1.16,
-          color: "#FBFAF7",
+          color: "#4F3076",
           opacity: IN(frame, 32, 24),
           translate: interpolate(frame, [32, 64], ["0px 24px", "0px 0px"], {
             extrapolateLeft: "clamp",
@@ -266,7 +266,7 @@ const HardMode: React.FC = () => {
 export const T01SchoolMorning: React.FC = () => (
   <AbsoluteFill
     name="T01 Parenting with an undiagnosed brain"
-    style={{ backgroundColor: "#191A17" }}
+    style={{ backgroundColor: "#2B193D" }}
   >
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={166} name="Four lanes">

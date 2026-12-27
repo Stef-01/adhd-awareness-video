@@ -36,7 +36,7 @@ const Flips: React.FC<{ flip: number; scene: number }> = ({ flip, scene }) => {
                 fontFamily={grotesk}
                 fontWeight={700}
                 fontSize={46}
-                fill={turned ? w.base : "#FBFAF7"}
+                fill={turned ? w.base : "#FFFDF8"}
               >
                 {turned ? after : before}
               </text>

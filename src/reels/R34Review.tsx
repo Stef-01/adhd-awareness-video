@@ -21,13 +21,13 @@ const Reviews: React.FC<{ shown: number; scene: number }> = ({ shown, scene }) =
         return (
           <g key={y} opacity={on} transform={`translate(${(1 - on) * -30} 0)`}>
             <rect x={120} y={950 + i * 168} width={840} height={152} rx={16} fill={last ? w.accent : w.panel} />
-            <text x={172} y={1004 + i * 168} fontFamily={slab} fontWeight={700} fontSize={34} fill={last ? "#191A17" : w.accent}>
+            <text x={172} y={1004 + i * 168} fontFamily={slab} fontWeight={700} fontSize={34} fill={last ? "#2B193D" : w.accent}>
               {y}
             </text>
-            <text x={172} y={1048 + i * 168} fontFamily={grotesk} fontWeight={700} fontSize={30} fill={last ? "#191A17" : "#FBFAF7"}>
+            <text x={172} y={1048 + i * 168} fontFamily={grotesk} fontWeight={700} fontSize={30} fill={last ? "#2B193D" : "#FFFDF8"}>
               Exceeds expectations: ideas.
             </text>
-            <text x={172} y={1088 + i * 168} fontFamily={grotesk} fontWeight={700} fontSize={30} fill={last ? "#6D3F1F" : "#898781"}>
+            <text x={172} y={1088 + i * 168} fontFamily={grotesk} fontWeight={700} fontSize={30} fill={last ? "#4F3076" : "#8F829A"}>
               Needs improvement: follow-through.
             </text>
           </g>

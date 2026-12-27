@@ -21,7 +21,7 @@ export const SignUnfinished: React.FC = () => {
   const stride = Math.sin(frame * 0.28) * (1 - smooth((frame - 66) / 48));
 
   return (
-    <AbsoluteFill name="Sign: never finishes" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Sign: never finishes" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
@@ -36,7 +36,7 @@ export const SignUnfinished: React.FC = () => {
                 fontFamily={grotesk}
                 fontWeight={700}
                 fontSize={44}
-                fill="#191A17"
+                fill="#2B193D"
               >
                 {t.label}
               </text>
@@ -47,7 +47,7 @@ export const SignUnfinished: React.FC = () => {
                 height={54}
                 rx={27}
                 fill="none"
-                stroke="#191A17"
+                stroke="#2B193D"
                 strokeWidth={6}
                 strokeDasharray="4 22"
               />
@@ -57,14 +57,14 @@ export const SignUnfinished: React.FC = () => {
                 width={Math.max(54, 896 * p)}
                 height={54}
                 rx={27}
-                fill="#B0632C"
+                fill="#9660D8"
               />
             </g>
           );
         })}
         <g transform={`translate(${250 + walk * 600} 1760) scale(2.2)`}>
           <Kid
-            color="#191A17"
+            color="#2B193D"
             armL={36 + stride * 26}
             armR={-36 - stride * 26}
             legL={-22 * stride}
@@ -85,7 +85,7 @@ export const SignUnfinished: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#8A5A16",
+          color: "#7137B4",
           opacity: interpolate(frame, [0, 12], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -108,7 +108,7 @@ export const SignUnfinished: React.FC = () => {
           fontSize: 104,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [4, 22], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -135,7 +135,7 @@ export const SignUnfinished: React.FC = () => {
           fontWeight: 500,
           fontSize: 50,
           lineHeight: 1.3,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [30, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",

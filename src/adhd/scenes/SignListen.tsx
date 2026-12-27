@@ -21,12 +21,12 @@ export const SignListen: React.FC = () => {
   const tap = Math.sin(frame * 0.3);
 
   return (
-    <AbsoluteFill name="Sign: not listening" style={{ backgroundColor: "#E9D6B4" }}>
+    <AbsoluteFill name="Sign: not listening" style={{ backgroundColor: "#FFF0B5" }}>
       <svg
         viewBox="0 0 1080 1920"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
-        <rect x={0} y={1704} width={1080} height={12} fill="#191A17" />
+        <rect x={0} y={1704} width={1080} height={12} fill="#2B193D" />
 
         {[0, 1, 2].map((k) => {
           const t = ((frame * 1.5 + k * 42) % 126) / 126;
@@ -34,7 +34,7 @@ export const SignListen: React.FC = () => {
             <path
               key={k}
               d={arc(268, 1400, 120 + t * 380)}
-              stroke="#B0632C"
+              stroke="#9660D8"
               strokeWidth={22}
               strokeLinecap="round"
               fill="none"
@@ -44,12 +44,12 @@ export const SignListen: React.FC = () => {
         })}
 
         <g transform="translate(268 1553) scale(2.8)">
-          <Kid color="#191A17" armL={28} armR={-64} legL={6} legR={-6} headTilt={8} />
+          <Kid color="#2B193D" armL={28} armR={-64} legL={6} legR={-6} headTilt={8} />
         </g>
 
         <g transform={`translate(860 1574) scale(2.4)`}>
           <Kid
-            color="#191A17"
+            color="#2B193D"
             armL={12}
             armR={-14}
             legL={4 + tap * 11}
@@ -71,7 +71,7 @@ export const SignListen: React.FC = () => {
           fontSize: 32,
           letterSpacing: 5,
           textTransform: "uppercase",
-          color: "#8A5A16",
+          color: "#7137B4",
           opacity: interpolate(frame, [0, 12], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -94,7 +94,7 @@ export const SignListen: React.FC = () => {
           fontSize: 104,
           lineHeight: 1.0,
           letterSpacing: -3,
-          color: "#191A17",
+          color: "#2B193D",
           opacity: interpolate(frame, [4, 22], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
@@ -121,7 +121,7 @@ export const SignListen: React.FC = () => {
           fontWeight: 500,
           fontSize: 50,
           lineHeight: 1.3,
-          color: "#6D3F1F",
+          color: "#4F3076",
           opacity: interpolate(frame, [30, 50], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
